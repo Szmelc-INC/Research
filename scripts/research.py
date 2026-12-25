@@ -30,6 +30,15 @@ def categories() -> list[Path]:
 
 def md_title(path: Path) -> str | None:
     with path.open(encoding="utf-8", errors="replace") as fh:
+        first = fh.readline()
+        if first.strip() == "---":  # YAML frontmatter: prefer its title
+            for line in fh:
+                if line.strip() == "---":
+                    break
+                if line.startswith("title:"):
+                    return line[6:].strip().strip("\"'")
+        else:
+            fh.seek(0)
         for line in fh:
             if line.startswith("# "):
                 return line[2:].strip()
@@ -179,6 +188,8 @@ def check() -> int:
             elif md5(target) != digest:
                 errors.append(f"{manifest.relative_to(ROOT)}:{n}: md5 mismatch for {rel}")
             for src in sources.split(" | "):
+                if src.startswith(("http://", "https://")):
+                    continue  # remote provenance (e.g. moved from another repo)
                 sp = Path(src).expanduser()
                 if not sp.exists():
                     warnings.append(f"source gone (ok if moved on purpose): {src}")

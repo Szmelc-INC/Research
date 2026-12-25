@@ -21,7 +21,8 @@ make index   # rebuild the index below from the folders
 make check   # merge gate: index fresh, manifests match, no duplicates, no dangling symlinks
 ```
 
-Imports are copies: the original files stay where they were.
+Imports from local folders are copies (the original files stay where they were). `<Category>/Notes/` holds
+research notes moved here from `sernik77/ARTIFACTORY` on 2026-12-25; their `MANIFEST.tsv` links the source commit.
 
 ## Index
 
@@ -31,7 +32,16 @@ Imports are copies: the original files stay where they were.
 
 Control, feedback and systems design for autonomous agents and human–machine organizations.
 
-- *(no papers yet)*
+- **[Research Notes](Cybernetics/Notes/)** — Cybernetics synthesis notes moved from `sernik77/ARTIFACTORY` (2026-12-25); provenance per file in `MANIFEST.tsv`.
+  - [Assertion-Driven Architecture: Control Pattern for LLM Ops Agents](Cybernetics/Notes/ada-control-pattern-for-llm-ops-agents.md) `md`
+  - [ADA: Formal Control Pattern and Deterministic Runtime Specification](Cybernetics/Notes/ada-formal-runtime-specification.md) `md`
+  - [ADA for Operational Agents: State Verification, Orchestration and Inference](Cybernetics/Notes/ada-state-verification-and-inference.md) `md`
+  - [Architecture of Cognition and Systemic Collapse](Cybernetics/Notes/architecture-of-cognition-and-systemic-collapse.md) `md`
+  - [AROS: Autonomous Recursive Operations System](Cybernetics/Notes/aros-autonomous-recursive-operations-system.md) `md`
+  - [Decentralized Consensus and State Management](Cybernetics/Notes/decentralized-consensus-state-management.md) `md`
+  - [Infinite AI Agent Loops Architecture](Cybernetics/Notes/infinite-ai-agent-loops.md) `md`
+  - [JEV-Type Decision Models (System One)](Cybernetics/Notes/jev-system-one-decision-models.md) `md`
+  - [MRA-4: Minimal Recursive Agent Reference Architecture](Cybernetics/Notes/mra-4-reference-architecture.md) `md`
 
 ### [Cybersecurity](Cybersecurity/)
 
@@ -39,12 +49,34 @@ Coordinated-disclosure write-ups and root-cause analyses of security issues in w
 
 - [Anatomy of Security Theater](Cybersecurity/anatomy-of-security-theater.md) `md`
 - [Hades Sandbox Isolation Assessment](Cybersecurity/hades-sandbox-isolation.md) `md`
+- **[Research Notes](Cybersecurity/Notes/)** — Cybersecurity synthesis notes moved from `sernik77/ARTIFACTORY` (2026-12-25); provenance per file in `MANIFEST.tsv`.
+  - [Browser and JavaScript Exploitation Frameworks](Cybersecurity/Notes/browser-exploitation-frameworks.md) `md`
+  - [Browser Exploitation and JS Security Automation Taxonomy](Cybersecurity/Notes/browser-exploitation-taxonomy.md) `md`
+  - [Cryptographic Randomness, Bridges and Quantum Threats](Cybersecurity/Notes/cryptographic-randomness-and-bridge-security.md) `md`
+  - [Cybersecurity and Threat Intelligence Toolkit (2026)](Cybersecurity/Notes/cybersecurity-toolkit.md) `md`
+  - [Isolation Escape Analysis](Cybersecurity/Notes/isolation-escape-analysis.md) `md`
+
+### [Epistemology](Epistemology/)
+
+Knowledge, its limits and its failure modes: ladders of knowledge, epistemic collapse, origins.
+
+- **[Research Notes](Epistemology/Notes/)** — Epistemology synthesis notes moved from `sernik77/ARTIFACTORY` (2026-12-25); provenance per file in `MANIFEST.tsv`.
+  - [Core of Origins: The Ladder of Knowledge](Epistemology/Notes/core-of-origins.md) `md`
+  - [Ladder of Knowledge 2: From Systems to Society](Epistemology/Notes/ladder-of-knowledge-2.md) `md`
+  - [Ladder of Knowledge: From Logic to Epistemic Collapse in the AI Era](Epistemology/Notes/ladder-of-knowledge-epistemic-collapse.md) `md`
 
 ### [Machine Learning](Machine-Learning/)
 
 Model design, training, inference engines and quantization.
 
-- *(no papers yet)*
+- **[Research Notes](Machine-Learning/Notes/)** — Machine Learning synthesis notes moved from `sernik77/ARTIFACTORY` (2026-12-25); provenance per file in `MANIFEST.tsv`.
+  - [AI Slop Mitigation and Entropy Collapse Prevention](Machine-Learning/Notes/ai-slop-mitigation.md) `md`
+  - [The Architecture of Machine Intelligence](Machine-Learning/Notes/architecture-of-machine-intelligence.md) `md`
+  - [Designing ML Algorithms: From Concept to Math](Machine-Learning/Notes/designing-ml-algorithms.md) `md`
+  - [LLM Inference Engine Compendium](Machine-Learning/Notes/llm-inference-engine-compendium.md) `md`
+  - [Machine Learning Compendium](Machine-Learning/Notes/machine-learning-compendium.md) `md`
+  - [Micro LLMs: Optimization and Extreme Quantization](Machine-Learning/Notes/micro-llm-extreme-quantization.md) `md`
+  - [Depth of Machine Learning: From Semantics to Evolution](Machine-Learning/Notes/ml-from-semantics-to-evolution.md) `md`
 
 ### [Mathematics](Mathematics/)
 
@@ -90,9 +122,7 @@ Szmelc Inc lore and self-description: the organization, its repos and convention
 
 ## Open decisions
 
-- Publishing on GitHub (private/public, owner) — SZTAB Q-0018. Until then this repo is local only.
-- ARTIFACTORY research notes for Cybersecurity, Cybernetics, Machine-Learning, Epistemology:
-  copy or move — SZTAB T-0087.
+- `Semantics/`, `Semiotics/`, `Sernityka/`: what to import from `~/PROJECTS-X/FUNDAMENTALS` — SZTAB Q-0020 (1).
 
 ## License
 
