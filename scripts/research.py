@@ -60,7 +60,7 @@ def doc_title(path: Path) -> str:
     elif ext == ".tex":
         m = re.search(r"\\title\{(.+?)\}\s*$", path.read_text("utf-8", "replace"), re.M)
         title = re.sub(r"\\[a-zA-Z]+\s*|[{}]", "", m.group(1)).strip() if m else None
-    return title or path.stem
+    return title or path.stem.replace("-", " ").replace("_", " ").capitalize()
 
 
 def link(path: Path) -> str:
@@ -75,8 +75,10 @@ def render_dir(d: Path, depth: int) -> list[str]:
         if p.is_file() and not p.is_symlink()
         and p.suffix.lower() in DOC_EXT and p.name != "README.md"
     )
+    latest = {p.resolve() for p in d.iterdir() if p.is_symlink() and p.stem == "latest"}
     for f in files:
-        out.append(f"{pad}- [{doc_title(f)}]({link(f)}) `{f.suffix[1:]}`")
+        mark = " — **latest**" if f.resolve() in latest else ""
+        out.append(f"{pad}- [{doc_title(f)}]({link(f)}) `{f.suffix[1:]}`{mark}")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.is_symlink()):
         if sub.name.endswith("_files"):
             continue  # saved-page assets
@@ -100,8 +102,7 @@ def build_index() -> str:
     lines: list[str] = []
     for cat in categories():
         readme = cat / "README.md"
-        title = md_title(readme) if readme.is_file() else cat.name
-        lines.append(f"### [{title}]({link(cat)}/)")
+        lines.append(f"### [{cat.name.replace('-', ' ')}]({link(cat)}/)")
         lines.append("")
         summary = md_summary(readme) if readme.is_file() else ""
         if summary:

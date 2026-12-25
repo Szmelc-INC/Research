@@ -1,0 +1,3695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Equation v7.0 — Complete Equation Catalogue</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#5b6470; --rule:#d8dde4;
+    --accent:#0b4f6c; --accent-soft:#e7f0f4;
+    --v1:#0b4f6c; --v1-bg:#e7f0f4;
+    --v2:#0e6b8c; --v2-bg:#e3eff4;
+    --v3:#7a3e8f; --v3-bg:#f1e7f6;
+    --v4:#9a6a00; --v4-bg:#faf1da;
+    --v5:#22596c; --v5-bg:#e0eef2;
+    --v6:#1d5c3f; --v6-bg:#e4f2ea;
+    --v7:#7a4f1c; --v7-bg:#f2ecdf;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  html { font-size: 11pt; }
+
+  body {
+    font-family: var(--serif);
+    color: var(--ink);
+    line-height: 1.55;
+    max-width: 195mm;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead { border-bottom: 2.5px solid var(--accent); padding-bottom: 16px; margin-bottom: 20px; }
+  .journal {
+    font-family: var(--sans); font-size: 8.4pt; letter-spacing: .10em;
+    text-transform: uppercase; color: var(--accent); font-weight: 700;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  h1.title {
+    font-size: 23pt; line-height: 1.15; margin: 6px 0 10px;
+    font-weight: 700; letter-spacing: -0.015em; color: var(--ink);
+  }
+  .subtitle {
+    font-size: 12pt; color: var(--muted); font-style: italic; margin: 0 0 14px;
+    line-height: 1.4;
+  }
+  .authors { font-size: 10.4pt; margin: 0 0 6px; }
+  .authors sup { font-size: 7.6pt; }
+  .affil { font-size: 8.6pt; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- Part headings ---------- */
+  .part {
+    margin: 32px 0 0; padding: 12px 0 10px;
+    border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule);
+    font-family: var(--sans); font-size: 9.2pt; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); font-weight: 700;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .part .num { color: var(--accent); margin-right: 12px; font-weight: 800; }
+  .part .part-sub { color: var(--muted); font-weight: 500; letter-spacing: .06em; margin-left: 10px; }
+  .part.v4 { border-color: var(--v4); color: var(--v4); }
+  .part.v4 .num { color: var(--v4); }
+  .part.v5 { border-color: var(--v5); color: var(--v5); }
+  .part.v5 .num { color: var(--v5); }
+  .part.v6 { border-color: var(--v6); color: var(--v6); }
+  .part.v6 .num { color: var(--v6); }
+  .part.v7 { border-color: var(--v7); color: var(--v7); }
+  .part.v7 .num { color: var(--v7); }
+
+  h2 {
+    font-family: var(--sans); font-size: 12.8pt; color: var(--accent);
+    margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--rule);
+    page-break-after: avoid; break-after: avoid;
+  }
+  h2.v4 { color: var(--v4); border-color: var(--v4-bg); }
+  h2.v5 { color: var(--v5); border-color: var(--v5-bg); }
+  h2.v6 { color: var(--v6); border-color: var(--v6-bg); }
+  h2.v7 { color: var(--v7); border-color: var(--v7-bg); }
+  h3 {
+    font-family: var(--sans); font-size: 10.6pt; color: var(--accent);
+    margin: 18px 0 8px; page-break-after: avoid; break-after: avoid;
+    font-weight: 700;
+  }
+  h3.v4 { color: var(--v4); }
+  h3.v5 { color: var(--v5); }
+  h3.v6 { color: var(--v6); }
+  h3.v7 { color: var(--v7); }
+
+  p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 5px; text-align: justify; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+
+  /* ---------- Abstract ---------- */
+  .abstract {
+    background: linear-gradient(180deg, #f4f7f9 0%, #eaf0f4 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 22px; margin: 0 0 24px; font-size: 9.7pt;
+    line-height: 1.55;
+  }
+  .abstract h2 {
+    border: none; margin: 0 0 8px; padding: 0;
+    font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ============================================================
+     EQUATION ENTRY — number, name, math, description
+     ============================================================ */
+  .eq {
+    margin: 18px 0 20px;
+    border-left: 3px solid var(--v-color, var(--accent));
+    padding-left: 16px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .eq.v1 { --v-color: var(--v1); --v-bg: var(--v1-bg); }
+  .eq.v2 { --v-color: var(--v2); --v-bg: var(--v2-bg); }
+  .eq.v3 { --v-color: var(--v3); --v-bg: var(--v3-bg); }
+  .eq.v4 { --v-color: var(--v4); --v-bg: var(--v4-bg); }
+  .eq.v5 { --v-color: var(--v5); --v-bg: var(--v5-bg); }
+  .eq.v6 { --v-color: var(--v6); --v-bg: var(--v6-bg); }
+  .eq.v7 { --v-color: var(--v7); --v-bg: var(--v7-bg); }
+
+  .eq-head {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .eq-num {
+    font-family: var(--sans); font-size: 8.2pt; font-weight: 800;
+    color: var(--v-color); letter-spacing: .04em;
+    padding: 2px 9px; background: var(--v-bg);
+    border-radius: 10px; white-space: nowrap;
+  }
+  .eq-name {
+    font-family: var(--sans); font-size: 10pt; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.005em;
+  }
+
+  .eq-math {
+    margin: 8px 0 6px;
+    padding: 13px 18px;
+    background: linear-gradient(180deg, #fafcfd 0%, #eef3f7 100%);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .eq-math mjx-container {
+    display: block !important; max-width: 100% !important;
+    overflow: visible !important; margin: 0 !important;
+    text-align: center !important;
+  }
+  .eq-math mjx-container svg {
+    display: block; max-width: 100% !important;
+    height: auto !important; margin: 0 auto;
+  }
+
+  .eq-desc {
+    font-size: 9pt; color: var(--muted); font-style: italic;
+    line-height: 1.5; margin: 4px 0 0;
+  }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-family: var(--sans); font-size: 8.5pt;
+    margin: 12px 0 16px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  caption {
+    caption-side: top; text-align: left;
+    font-size: 8.5pt; color: var(--muted);
+    padding-bottom: 6px; font-style: italic;
+  }
+  th {
+    background: var(--accent); color: #fff; font-weight: 600;
+    padding: 6px 9px; text-align: left; border: 1px solid var(--accent);
+  }
+  td { padding: 5px 9px; border: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f9fbfc; }
+  tr.highlight td { background: var(--accent-soft); font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.ctr, th.ctr { text-align: center; }
+
+  /* ---------- Master Equation Index ---------- */
+  table.eq-index {
+    font-size: 8.2pt;
+  }
+  table.eq-index th {
+    font-size: 8pt; letter-spacing: .06em; text-transform: uppercase;
+    padding: 8px 10px;
+  }
+  table.eq-index td { padding: 5px 10px; }
+  table.eq-index td.num { text-align: right; font-weight: 700; color: var(--accent); width: 6%; }
+  table.eq-index td.ver { width: 7%; }
+  table.eq-index td.name { width: 27%; font-weight: 600; color: var(--ink); }
+  table.eq-index tr.group td {
+    background: #f0f4f7; font-weight: 700; font-size: 8pt;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+    padding: 6px 10px;
+  }
+  .ver-tag {
+    font-family: var(--sans); font-size: 7.4pt; font-weight: 800;
+    padding: 2px 7px; border-radius: 8px; letter-spacing: .04em;
+  }
+  .ver-tag.v1 { background: var(--v1-bg); color: var(--v1); }
+  .ver-tag.v2 { background: var(--v2-bg); color: var(--v2); }
+  .ver-tag.v3 { background: var(--v3-bg); color: var(--v3); }
+  .ver-tag.v4 { background: var(--v4-bg); color: var(--v4); }
+  .ver-tag.v5 { background: var(--v5-bg); color: var(--v5); }
+  .ver-tag.v6 { background: var(--v6-bg); color: var(--v6); }
+  .ver-tag.v7 { background: var(--v7-bg); color: var(--v7); }
+
+  /* ---------- Code ---------- */
+  pre {
+    background: #f7f8fa;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 5px;
+    padding: 12px 14px; overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 7.8pt; line-height: 1.42;
+    margin: 12px 0 16px;
+    page-break-inside: avoid; break-inside: avoid;
+    white-space: pre; tab-size: 4;
+  }
+  code {
+    font-family: var(--mono); font-size: 0.9em;
+    background: #eef2f5; padding: 1px 4px; border-radius: 3px;
+  }
+  pre code { background: none; padding: 0; font-size: 1em; }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    background: #fbfdfe;
+    padding: 11px 16px; margin: 14px 0;
+    font-size: 9.5pt; line-height: 1.5;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .callout .label {
+    font-family: var(--sans); font-size: 8.2pt; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 5px;
+  }
+  .callout.v4 { border-left-color: var(--v4); background: #fdf9ee; }
+  .callout.v4 .label { color: var(--v4); }
+  .callout.v5 { border-left-color: var(--v5); background: #eef5f7; }
+  .callout.v5 .label { color: var(--v5); }
+  .callout.v6 { border-left-color: var(--v6); background: #eef6f1; }
+  .callout.v6 .label { color: var(--v6); }
+  .callout.v7 { border-left-color: var(--v7); background: #f6f1e7; }
+  .callout.v7 .label { color: var(--v7); }
+
+  .note {
+    font-size: 8.6pt; color: var(--muted); font-style: italic;
+    margin: 6px 0 14px;
+  }
+
+  .companion {
+    background: linear-gradient(180deg, #eef5f7 0%, #e0eef2 100%);
+    border: 1px solid #b8ccd3;
+    border-left: 4px solid var(--v5);
+    border-radius: 6px;
+    padding: 14px 18px; margin: 18px 0;
+    font-size: 9.5pt;
+  }
+  .companion .label {
+    font-family: var(--sans); font-size: 8.2pt; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--v5); display: block; margin-bottom: 5px;
+  }
+  .companion code {
+    background: rgba(255,255,255,0.85);
+    padding: 2px 6px; border-radius: 3px;
+    font-size: 0.95em;
+  }
+  .companion.v6 { border-left-color: var(--v6); }
+  .companion.v6 .label { color: var(--v6); }
+  .companion.v7 { border-left-color: var(--v7); }
+  .companion.v7 .label { color: var(--v7); }
+
+  .docfooter {
+    margin-top: 40px; padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 8.2pt; color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media print {
+    body { padding: 0; max-width: none; font-size: 10pt;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pagebreak { page-break-before: always; break-before: page; }
+    a { color: inherit; text-decoration: none; }
+    .no-print { display: none !important; }
+    .abstract { background: #eff3f6; }
+    pre { font-size: 7.4pt; }
+    table { font-size: 7.9pt; }
+    table.eq-index { font-size: 7.6pt; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="masthead">
+  <div class="journal">
+    <span>Autonomous Systems &amp; Neuro-Symbolic Control Research</span>
+    <span>December 2026</span>
+  </div>
+  <h1 class="title">Final Equation v7.0</h1>
+  <p class="subtitle">The Complete Equation Catalogue — number, name, and description for every piece of mathematics in the framework; its physics and economy (v6.0); and its numéraire, bifurcation, and quantum and probabilistic foundations (v7.0)</p>
+  <p class="authors">Sernik<sup>1</sup> &nbsp;·&nbsp; Gemini 3 Flash<sup>2</sup> &nbsp;·&nbsp; DeepSeek<sup>3</sup> &nbsp;·&nbsp; GLM<sup>4</sup></p>
+  <p class="affil">
+    <sup>1</sup> Szmelc Research Lab (github.com/Szmelc-INC) &nbsp;·&nbsp;
+    <sup>2</sup> Google AI Research / Web &nbsp;·&nbsp;
+    <sup>3</sup> DeepSeek AI — meta-cybernetic, reflexive, concept-field, and instrumentation layers &nbsp;·&nbsp;
+    <sup>4</sup> GLM (Z.ai / ZCode) — thermodynamic and temporal-economic layers (v6.0); numéraire, emergence,
+    quantum, and probability layers (v7.0, deep-research edition)<br>
+    Revision 7.0, text edition — figures in companion documents <code>final-equation-v5-figures.html</code>, <code>final-equation-v6-figures.html</code>, and <code>final-equation-v7-figures.html</code>
+  </p>
+</header>
+
+<table>
+  <caption>Version history — every revision keeps what the previous one proved and adds a layer it could not see.</caption>
+  <thead>
+    <tr><th style="width:8%">Ver.</th><th style="width:38%">Core contribution</th><th style="width:28%">Central mathematical object</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>v1.0</strong></td><td>Separates numerical tensor optimization from guardrailed semantic synthesis.</td><td>Eq. 5 — Second-order objective</td><td>Surrogate benchmarks reported</td></tr>
+    <tr><td><strong>v2.0</strong></td><td>Meta-cybernetic self-regulation; metric admission; strategy portfolio; now-future leverage.</td><td>Eq. 9 — Meta-objective</td><td>Proposed</td></tr>
+    <tr><td><strong>v3.0</strong></td><td>Third-order jerk; reflexive self-coupling; option-space geometry; phase diagram.</td><td>Eq. 39 — Reflexive fixed point</td><td>Proposed</td></tr>
+    <tr><td><strong>v4.0</strong></td><td>Hyperspatial concept field: six-axis signatures, relation algebra, negation lattice, bidirectional compiler, reverse calculus.</td><td>Eq. 63 — Concept-field fixed point</td><td>Proposed</td></tr>
+    <tr><td><strong>v5.0</strong></td><td>Complete instrumentation of the entire stack: 69 equations catalogued with number, name, description; figures in companion document.</td><td>Eq. 69–70 — Instrumented objectives</td><td>Proposed</td></tr>
+    <tr><td><strong>v6.0</strong></td><td>Capability physics and temporal economy: free energy, Landauer floors, Carnot ceilings, conservation audit; compound curiosity, self-game equilibrium, internal futures market.</td><td>Eq. 74 — Capability free energy</td><td>Proposed</td></tr>
+    <tr><td><strong>v7.0</strong></td><td>The numéraire layer: entropy production as the unit of account; v6.0 physics audited and repaired (MaxCal temperature, fluctuation-corrected first law, anytime-valid audit); Carnot derived; one bifurcation object with two well-typed boundaries; quantum-isomorphic and probabilistic formal layers.</td><td>Eq. 89 — Entropy production (numéraire)</td><td>Proposed</td></tr>
+  </tbody>
+</table>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>
+    The <em>Final Equation</em> framework has evolved through seven revisions. v1.0 separated numerical tensor
+    optimization from guardrailed semantic synthesis and optimized second-order capability acceleration over a
+    bounded action manifold. v2.0 made the objective itself a control variable — a meta-cybernetic outer loop
+    adjusts weights, admits and retires metrics, and selects a portfolio of strategies. v3.0 made the controller
+    part of its own world model: third-order jerk, reflexive self-coupling, option-space geometry, and the phase
+    diagram of capability explosion. v4.0 made the paper's own vocabulary a <strong>hyperspatial concept field</strong>
+    with six-axis signatures, a relation algebra, a negation lattice, a bidirectional compiler, and a reverse
+    calculus that counts regressive and stagnant concepts. v5.0 makes the entire stack <strong>instrumented</strong>:
+    this document provides the complete equation catalogue — for every piece of mathematics, an explicit
+    <strong>number</strong>, <strong>name</strong>, and <strong>description</strong>. The eleven figures that
+    visualize the most load-bearing parameters live in a companion document
+    <code>final-equation-v5-figures.html</code>, to be built from the same diagnostic vector.
+  </p>
+  <p>
+    v6.0 gives the instrumented stack a <strong>physics</strong> and an <strong>economy</strong>. Capability
+    becomes a thermodynamic quantity — internal energy, entropy, temperature, and free energy — subject to
+    a first-law balance ledger (Eq. 75), a Landauer floor on every act of forgetting (Eq. 76), and a Carnot
+    ceiling on every fast extraction (Eq. 77), with a conservation audit that turns reward hacking into a
+    visible crime (Eq. 78). The controller’s temporal selves become players of a commitment game whose
+    solution concept is a Markov-perfect equilibrium (Eq. 80–81); the discount factor becomes the compound
+    curiosity rate at which the present borrows from the future (Eq. 79); and the framework’s forecasts
+    become prices on an internal futures market in which calibration error is arbitrage (Eq. 82–83). The
+    catalogue grows from 69 to 84 numbered equations; every entry keeps its number, name, and description.
+  </p>
+  <p>
+    v7.0 subjects the entire stack to a research audit — stochastic thermodynamics, emergence and criticality,
+    quantum structure, probability and information theory — and converts the findings into a new layer.
+    <strong>Entropy production</strong> becomes the numéraire: a purely probabilistic quantity
+    $\Sigma_t = D_{\mathrm{KL}}(P^F_t\|P^R_t)$ in which every cost, price, floor, and alarm is denominated
+    (Eq. 89). Three v6.0 statements are repaired as wrong as stated — the temperature (Eq. 86), the first
+    law (Eq. 89), and the calibration–arbitrage link (Eq. 107) — and the conservation audit is
+    rebuilt as an anytime-valid e-process with a thermodynamic detection floor (Eq. 90). The Carnot ceiling
+    is <strong>derived</strong> from the information cycle rather than postulated (Eq. 92); technical debt
+    receives its first formal thermodynamic treatment (Eq. 93). <strong>Emergence</strong> is reduced to one
+    bifurcation object with two well-typed boundaries — a continuous onset at $\eta_c = 1$ and a hybrid
+    k-core collapse (Eqs. 95–97). A <strong>quantum layer</strong> enters only where it is exactly
+    isomorphic (the binding algebra, the self-model as a reduced density operator, conditional erasure) or
+    explicitly cognitive (order effects, the self-game). A <strong>probability layer</strong> makes the option
+    metric a Fisher metric, the internal market an LMSR with a strike ladder, the objective ergodic, and the
+    gates extreme-value budgets. The catalogue grows from 84 to 112 numbered equations.
+  </p>
+</section>
+
+<!-- ==================== MASTER EQUATION INDEX ==================== -->
+<h2>Master Equation Index</h2>
+
+<p>
+  Every piece of mathematics in this paper is listed below, grouped by version, with its number, name, and a
+  one-line description. Each entry links to the fuller treatment in the body, where the same number and name are
+  repeated above the equation itself, together with the extended description.
+</p>
+
+<table class="eq-index">
+  <thead>
+    <tr>
+      <th style="width:6%">Eq.</th>
+      <th style="width:7%">Ver.</th>
+      <th style="width:27%">Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="group"><td colspan="4">Part I — Foundations (v1.0)</td></tr>
+    <tr><td class="num">2</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">State Vector</td><td>Six-dimensional telemetry state (cap, res, qual, vel, reach, debt).</td></tr>
+    <tr><td class="num">3</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Logarithmic Compression</td><td>Log-space mapping avoiding multiplicative collapse.</td></tr>
+    <tr><td class="num">4</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Capability Potential</td><td>Scalar potential combining linear preference, synergy, and debt penalty.</td></tr>
+    <tr><td class="num">5</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Second-Order Objective</td><td>RL objective weighting velocity and acceleration over the horizon.</td></tr>
+    <tr><td class="num">6</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Acceleration Summation by Parts</td><td>Decomposition into terminal momentum plus weighted velocity.</td></tr>
+    <tr><td class="num">7</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Debt-Cliff Threshold</td><td>Critical debt beyond which reach scaling degrades potential.</td></tr>
+    <tr><td class="num">8</td><td class="ver"><span class="ver-tag v1">v1</span></td><td class="name">Pointer-Attention Selection</td><td>Masked scaled dot-product attention over the DAG frontier.</td></tr>
+
+    <tr class="group"><td colspan="4">Part II — Meta-Cybernetic Extension (v2.0)</td></tr>
+    <tr><td class="num">9</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Meta-Objective</td><td>Extended objective adding now-value, future-value, debt service, calibration.</td></tr>
+    <tr><td class="num">10</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Extended Telemetry Vector</td><td>Twelve-dimensional vector adding optionality, leverage, transferability.</td></tr>
+    <tr><td class="num">11</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Extended Potential</td><td>Potential with optionality bonus and uncertainty / hack penalties.</td></tr>
+    <tr><td class="num">12</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Extended Node Vector</td><td>Ten-dimensional node vector with option, reversibility, blast radius.</td></tr>
+    <tr><td class="num">13</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Strategy Portfolio</td><td>Eight strategies the meta-controller selects from.</td></tr>
+    <tr><td class="num">14</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Meta-Parameter Vector</td><td>Controller's own objective weights (λ, β, μ, ν, ρ, ξ, ε, w).</td></tr>
+    <tr><td class="num">15</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Meta-Update Rule</td><td>Projected meta-gradient descent on the meta-parameters.</td></tr>
+    <tr><td class="num">16</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Metric Admission Score</td><td>Score for admitting or retiring a candidate metric.</td></tr>
+    <tr><td class="num">17</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Now-Future Leverage</td><td>Composite score: now-value + future-value + acceleration − debt − CE.</td></tr>
+    <tr><td class="num">18</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Explosion Gate</td><td>Four conditions under which EXPLOIT_FAST is permitted.</td></tr>
+    <tr><td class="num">19</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Option Value</td><td>Expected value of the reachable future set above exploration cost.</td></tr>
+    <tr><td class="num">20</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Constrained Meta-MDP</td><td>Meta-objective with debt and quality constraints.</td></tr>
+    <tr><td class="num">21</td><td class="ver"><span class="ver-tag v2">v2</span></td><td class="name">Lyapunov Margin</td><td>Safety margin functional over debt, quality, optionality floors.</td></tr>
+
+    <tr class="group"><td colspan="4">Part III — Reflexive Capability Field (v3.0)</td></tr>
+    <tr><td class="num">22</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Third-Order Capability Jerk</td><td>Third-order finite difference of capability potential.</td></tr>
+    <tr><td class="num">23</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Jerk-Augmented Objective</td><td>Objective adding jerk term weighted by κ.</td></tr>
+    <tr><td class="num">24</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Jerk Summation by Parts</td><td>Discounted jerk decomposition into terminal and weighted acceleration.</td></tr>
+    <tr><td class="num">25</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Reflexive Potential</td><td>Potential augmented with the controller's own parameter contribution.</td></tr>
+    <tr><td class="num">26</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Reflexive Coupling Tensor</td><td>Low-rank self-coupling B_self(θ) = UUᵀ.</td></tr>
+    <tr><td class="num">27</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Reflexive Fixed Point</td><td>Controller parameters at the fixed point of the reflexive operator.</td></tr>
+    <tr><td class="num">28</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Contraction Bound</td><td>Sufficient condition for reflexive fixed-point existence.</td></tr>
+    <tr><td class="num">29</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Option-Space Metric</td><td>Metric g^opt on the space of future trajectories.</td></tr>
+    <tr><td class="num">30</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Option Geodesic</td><td>Minimum exploration cost between trajectory points.</td></tr>
+    <tr><td class="num">31</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Option Volume</td><td>Volume of the reachable trajectory set in the option metric.</td></tr>
+    <tr><td class="num">32</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Option Curvature</td><td>Ricci curvature sign of the option metric.</td></tr>
+    <tr><td class="num">33</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Linearized Dynamics</td><td>Perturbation evolution along the top eigendirection.</td></tr>
+    <tr><td class="num">34</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Lyapunov Exponent</td><td>Maximal Lyapunov exponent of capability dynamics.</td></tr>
+    <tr><td class="num">35</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Safe Explosion Corridor</td><td>States with positive Lyapunov exponent under safety floors.</td></tr>
+    <tr><td class="num">36</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Order Parameter</td><td>η_t = ρ(B̃_P) / (1 + 0.65·s_debt).</td></tr>
+    <tr><td class="num">37</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Phase Diagram</td><td>Three phases: frozen, explosion, percolation.</td></tr>
+    <tr><td class="num">38</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Reflexive Bellman Operator</td><td>Bellman backup with self-evaluation term Λ(θ; V).</td></tr>
+    <tr><td class="num">39</td><td class="ver"><span class="ver-tag v3">v3</span></td><td class="name">Reflexive Fixed Point (Value)</td><td>Fixed point V* of the reflexive Bellman operator.</td></tr>
+
+    <tr class="group"><td colspan="4">Part IV — Hyperspatial Concept Field (v4.0)</td></tr>
+    <tr><td class="num">40</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Concept Field Embedding</td><td>φ : C ↪ R^D with D ≥ 10⁵.</td></tr>
+    <tr><td class="num">41</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Logical Filtration</td><td>C₀ ⊂ C₁ ⊂ … ⊂ C₅ = C by logical level L0–L5.</td></tr>
+    <tr><td class="num">42</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Structured Embedding</td><td>Six one-hot axis blocks plus dense residual.</td></tr>
+    <tr><td class="num">43</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Kernel View</td><td>Sum of axis kernels plus residual kernel.</td></tr>
+    <tr><td class="num">44</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Binding</td><td>Holographic reduced representation binding via circular convolution.</td></tr>
+    <tr><td class="num">45</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Unbinding</td><td>Inverse of binding up to noise via Fourier division.</td></tr>
+    <tr><td class="num">46</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Relation Algebra</td><td>Bilinear relation form ρ(c₁,c₂) = φ(c₁)ᵀ M φ(c₂) + b.</td></tr>
+    <tr><td class="num">47</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Relation Type Signature</td><td>Axis decomposition ρ = Σ ρ_ab + ρ_res.</td></tr>
+    <tr><td class="num">48</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Higher-Order Relation</td><td>k-ary relation tensor over the concept field.</td></tr>
+    <tr><td class="num">49</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Negation Involution</td><td>N : R^D → R^D with N² = I.</td></tr>
+    <tr><td class="num">50</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Negation Ladder</td><td>Per-level N₀–N₅; classical at L0, paraconsistent at L5.</td></tr>
+    <tr><td class="num">51</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Negation Closure</td><td>Closure under negation; nearest-neighbor computation.</td></tr>
+    <tr><td class="num">52</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Bidirectional Functors</td><td>F : C → R⁶⁴ and G : R⁶⁴ → C.</td></tr>
+    <tr><td class="num">53</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Cycle Consistency Loss</td><td>Loss enforcing F and G are approximate inverses.</td></tr>
+    <tr><td class="num">54</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Concept Coefficient</td><td>First-order attribution coeff_F(c) = ⟨∂F/∂φ, φ(c)⟩.</td></tr>
+    <tr><td class="num">55</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Sign Extraction</td><td>Partition concepts into positive, negative, stagnant.</td></tr>
+    <tr><td class="num">56</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Regression and Stagnation Index</td><td>Sum of negative coeffs and count of near-zero coeffs.</td></tr>
+    <tr><td class="num">57</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Concept Expansion</td><td>Taylor expansion of F in concept weights, up to second order.</td></tr>
+    <tr><td class="num">58</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Reverse Problem</td><td>Regularized quadratic program for optimal concept weights.</td></tr>
+    <tr><td class="num">59</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Reverse Attribution</td><td>Top-k responsible concepts for a regression event.</td></tr>
+    <tr><td class="num">60</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">Stagnation Detector</td><td>Concepts with near-zero coefficient across a time window.</td></tr>
+    <tr><td class="num">61</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">v4 Reflexive Bellman</td><td>Bellman indexed by state and concept field.</td></tr>
+    <tr><td class="num">62</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">v4 Reward</td><td>Reward realized through the concept field's bilinear form.</td></tr>
+    <tr><td class="num">63</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">v4 Fixed Point</td><td>V*(s,c) = T_ref^(4) V*(s,c).</td></tr>
+    <tr><td class="num">64</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">v4 Final Equation</td><td>Combined final equation for v4.</td></tr>
+    <tr><td class="num">65</td><td class="ver"><span class="ver-tag v4">v4</span></td><td class="name">v4 Constraints</td><td>Three constraints: reflexivity, contraction, cycle.</td></tr>
+
+    <tr class="group"><td colspan="4">Part V — Instrumented Layer (v5.0)</td></tr>
+    <tr><td class="num">66</td><td class="ver"><span class="ver-tag v5">v5</span></td><td class="name">Diagnostic Vector</td><td>14-dimensional vector δ_t of observables across all layers.</td></tr>
+    <tr><td class="num">67</td><td class="ver"><span class="ver-tag v5">v5</span></td><td class="name">Visualization Operator</td><td>Π : R¹⁴ → V (chart tuple).</td></tr>
+    <tr><td class="num">68</td><td class="ver"><span class="ver-tag v5">v5</span></td><td class="name">Visual Information Term</td><td>Scalar reading VisInfo(Π(δ_t)) for feedback.</td></tr>
+    <tr><td class="num">69</td><td class="ver"><span class="ver-tag v5">v5</span></td><td class="name">v5 Objective</td><td>Meta-objective + visual info + cycle + reflexive loss.</td></tr>
+    <tr><td class="num">70</td><td class="ver"><span class="ver-tag v5">v5</span></td><td class="name">v5 Constraints</td><td>Five constraints: reflexivity, contraction, cycle, observability, visual consistency.</td></tr>
+
+    <tr class="group"><td colspan="4">Part VI — Thermodynamic &amp; Temporal-Economic Layer (v6.0)</td></tr>
+    <tr><td class="num">71</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Capability Internal Energy</td><td>Realized extended potential plus latent option value.</td></tr>
+    <tr><td class="num">72</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Concept-Field Entropy</td><td>Von Neumann entropy of the normalized relation operator.</td></tr>
+    <tr><td class="num">73</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Capability Temperature</td><td>Entropy of the strategy mixture; the annealing knob and the missing phase axis.</td></tr>
+    <tr><td class="num">74</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Capability Free Energy</td><td>U − TS; only free energy does work. CONSOLIDATE is cooling, PROBE is heating.</td></tr>
+    <tr><td class="num">75</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Capability Balance Law</td><td>First-law ledger over capability transitions.</td></tr>
+    <tr><td class="num">76</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Landauer Erasure Floor</td><td>Minimum thermodynamic price of forgetting bits (metrics, concepts, debt).</td></tr>
+    <tr><td class="num">77</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Carnot Efficiency Ceiling</td><td>Hard physical ceiling on fast extraction between exploration and exploitation reservoirs.</td></tr>
+    <tr><td class="num">78</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Ledger Residual</td><td>Conservation audit; a nonzero residual is a hack alarm.</td></tr>
+    <tr><td class="num">79</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Compound Curiosity Rate</td><td>Discount γ promoted to control variable; the internal borrowing rate ι_t.</td></tr>
+    <tr><td class="num">80</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Intra-Agent Self-Game</td><td>Successive temporal selves as players with drifting preferences.</td></tr>
+    <tr><td class="num">81</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Time-Consistency</td><td>Self-enforcing plan; Markov-perfect equilibrium strengthening of the reflexive fixed point.</td></tr>
+    <tr><td class="num">82</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">Internal Futures Market</td><td>Strictly-proper prices for capability claims; replaces the raw expectation of Eq. 19.</td></tr>
+    <tr><td class="num">83</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">No-Arbitrage Calibration Link</td><td>Calibration error as internal arbitrage; capture or correct.</td></tr>
+    <tr><td class="num">84</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">v6 Objective</td><td>v5 objective + free-energy flow − borrowing charge + robustness bonus.</td></tr>
+    <tr><td class="num">85</td><td class="ver"><span class="ver-tag v6">v6</span></td><td class="name">v6 Global Constraints</td><td>Nine closure conditions: five inherited plus ledger, Landauer, equilibrium, no-arbitrage.</td></tr>
+
+    <tr class="group"><td colspan="4">Part VII — The Numéraire Layer (v7.0)</td></tr>
+    <tr><td class="num">86</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">MaxCal–Gibbs Strategy Selection</td><td>Temperature as inverse payoff multiplier; repairs Eq. 73; dual entropy-target update.</td></tr>
+    <tr><td class="num">87</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Expected Free Energy Score</td><td>Regime score unifying Eqs. 5, 13, 19; PROBE = epistemic term, EXPLOIT = pragmatic.</td></tr>
+    <tr><td class="num">88</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Non-Equilibrium Free Energy</td><td>Free energy on the actual distribution; only KL-from-reference excess is harvestable.</td></tr>
+    <tr><td class="num">89</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Entropy Production (Numéraire)</td><td>$\Sigma_t = D_{\mathrm{KL}}(P^F_t\|P^R_t)$; fluctuation-corrected first law; redefines the ledger residual.</td></tr>
+    <tr><td class="num">90</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Anytime-Valid Hack Audit</td><td>e-process $W_n$ with Ville bound; TUR detection floor; unpublished anywhere else.</td></tr>
+    <tr><td class="num">91</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Conditional Landauer Floor</td><td>Erasure priced by retained content, mismatch, reconstructibility; consolidation = compression.</td></tr>
+    <tr><td class="num">92</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Information-Cycle Carnot</td><td>Sagawa–Ueda credit nets to Carnot; Eq. 77 derived, not postulated.</td></tr>
+    <tr><td class="num">93</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Debt Thermodynamics</td><td>Maintenance tax and debt-avalanche rate function; first formal debt-as-entropy.</td></tr>
+    <tr><td class="num">94</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Thermodynamic Speed Limits</td><td>Annealing and transition costs; optimal protocols linger at the phase interface.</td></tr>
+    <tr><td class="num">95</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Single Bifurcation Object</td><td>Order parameter $q_t$, Landau functional, derived $\eta_c = 1$ and spinodal $\eta_{\mathrm{safe}}$.</td></tr>
+    <tr><td class="num">96</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">k-Core Collapse Margin</td><td>Graph-level core margin for the hybrid, nucleation-driven collapse boundary.</td></tr>
+    <tr><td class="num">97</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">SOC Avalanche Detector</td><td>Power-law bursts with growing cutoff; online criticality estimation on $\delta_t$.</td></tr>
+    <tr><td class="num">98</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Slaving Reduction</td><td>Two slow coordinates given the spectral gap; gap closure predicts regime change.</td></tr>
+    <tr><td class="num">99</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Metric Admission Cluster</td><td>Prediction floor, RG relevance, causal-emergence scale selection; anti-mirage guard.</td></tr>
+    <tr><td class="num">100</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Depth Audit</td><td>Provenance-depth alarm complementing the conservation audit.</td></tr>
+    <tr><td class="num">101</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Strategy Density Operator</td><td>Coherence discount; committing is cooling, mechanized. [isomorphism]</td></tr>
+    <tr><td class="num">102</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Self-Model Entanglement</td><td>$B_{\mathrm{self}}$ as reduced density operator; self-model richness = entanglement entropy. [isomorphism]</td></tr>
+    <tr><td class="num">103</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Non-Commuting Relations</td><td>Born-rule strengths, SCOP ambiguity, order effects; QQ-equality grounded. [cognition]</td></tr>
+    <tr><td class="num">104</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Field Operations, Repaired</td><td>Ordered binding via permutation tags; resonator MAP unbinding. [isomorphism]</td></tr>
+    <tr><td class="num">105</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Interference-Corrected Self-Game</td><td>QDT attraction term; commutator floor on dynamic inconsistency. [cognition]</td></tr>
+    <tr><td class="num">106</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">LMSR Internal Market</td><td>Bounded-subsidy market maker; strike-ladder option price; settlement firewall.</td></tr>
+    <tr><td class="num">107</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Coherence ≠ Calibration</td><td>Martingale measure vs. Murphy reliability; Cramér–Rao floor on $\mathrm{CE}^\star$.</td></tr>
+    <tr><td class="num">108</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Ergodic Objective and Kelly</td><td>Log-growth time-average objective; Kelly bet bound; Ramsey curiosity peg.</td></tr>
+    <tr><td class="num">109</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">EVT Gates</td><td>GPD exceedance budgets; joint (reach, debt) tail; phase signature $\hat\xi$.</td></tr>
+    <tr><td class="num">110</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Fisher Lemma and Natural Gradient</td><td>Option metric = Fisher metric; Ollivier curvature; parametrization-invariant meta-update.</td></tr>
+    <tr><td class="num">111</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">Quasipotential and Entropic Geodesics</td><td>Freidlin–Wentzell exploration cost; Schrödinger-bridge option distance.</td></tr>
+    <tr><td class="num">112</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">v7 Objective</td><td>v6 objective with ergodic core, non-equilibrium free energy, and audit term.</td></tr>
+    <tr><td class="num">113</td><td class="ver"><span class="ver-tag v7">v7</span></td><td class="name">v7 Global Constraints</td><td>Twelve closure conditions: five inherited plus numéraire, fluctuation, audit, Landauer, coherence, Kelly.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PART I ==================== -->
+<div class="part"><span class="num">Part I</span>Foundations <span class="part-sub">· v1.0</span></div>
+
+<h2>1. Introduction: The Fallacy of Linear Execution</h2>
+
+<p>
+  Modern autonomous coding agents operate predominantly as sequential task processors. Given a high-level
+  specification, an agent generates a hierarchical plan and executes subtasks in topological or lexical order.
+  In complex software and systems engineering this linear paradigm exhibits three systemic failure modes:
+</p>
+
+<ol>
+  <li><strong>Context Saturation via Premature Polish.</strong> Exhaustive edge-case validation, CLI flags, UI styling, and boilerplate configuration are invested before end-to-end data flow is verified; downstream architectural mismatches discard thousands of lines.</li>
+  <li><strong>Myopic Gradient Traps.</strong> Greedy step-by-step heuristics favor immediate visible progress while accumulating hidden structural entropy (technical debt, interface coupling, brittle dependencies) that eventually drives marginal velocity to zero.</li>
+  <li><strong>Semantic vs. Numerical Mismatch.</strong> Frontier LLMs possess semantic priors and syntactic synthesis but lack calibrated internal world models for multi-step compounding across heterogeneous metrics.</li>
+</ol>
+
+<p>Three engineering invariants counter the failure modes:</p>
+
+<ul>
+  <li><strong>Contract-First Interface Locking</strong> — freeze strict data schemas and module boundaries prior to logic implementation so subsequent components assemble without upstream refactoring.</li>
+  <li><strong>Tracer-Bullet Vertical Slicing</strong> — prioritize the thinnest executable end-to-end pipeline over isolated, fully polished subsystems.</li>
+  <li><strong>Second-Order Leverage Compounding</strong> — allocate early compute to meta-actions (reusable tooling, code generators, automated verifiers) that multiply downstream throughput.</li>
+</ul>
+
+<div class="callout">
+  <span class="label">Architectural separation of concerns</span>
+  Restrict the numerical RL controller to a non-semantic, bounded action manifold (selecting verified DAG nodes,
+  execution regimes, and compute budgets); delegate actual synthesis to a guardrailed LLM executor. Aggressive
+  mathematical optimality without unconstrained prompt synthesis.
+</div>
+
+<h2>2. State, Potential, and Second-Order Objective</h2>
+
+<div class="eq v1" id="eq-2">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 2</span>
+    <span class="eq-name">State Vector</span>
+  </div>
+  <div class="eq-math">
+    $$ s_t = \left[\, s_{\text{cap},t}\;\; s_{\text{res},t}\;\; s_{\text{qual},t}\;\; s_{\text{vel},t}\;\; s_{\text{reach},t}\;\; s_{\text{debt},t} \,\right]^{\top} \in \mathbb{R}_+^{6} $$
+  </div>
+  <div class="eq-desc">
+    The six-dimensional telemetry state at decision epoch $t$. Components encode reusable tool capability
+    ($s_{\text{cap}}$), liquid compute/capital resources ($s_{\text{res}}$), architectural integrity and test
+    coverage ($s_{\text{qual}}$), iteration throughput ($s_{\text{vel}}$), external deployment reach
+    ($s_{\text{reach}}$), and accumulated technical debt ($s_{\text{debt}}$).
+  </div>
+</div>
+
+<div class="eq v1" id="eq-3">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 3</span>
+    <span class="eq-name">Logarithmic Compression</span>
+  </div>
+  <div class="eq-math">
+    $$ z_t = \ln(1 + s_t) \in \mathbb{R}_+^n, \qquad z_{i,t} = \ln(1 + s_{i,t}) $$
+  </div>
+  <div class="eq-desc">
+    Log-space mapping of the raw state. Linear aggregation induces single-metric farming; raw multiplicative
+    aggregation collapses to zero when any nascent metric is near zero. The log transformation avoids both.
+  </div>
+</div>
+
+<div class="eq v1" id="eq-4">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 4</span>
+    <span class="eq-name">Capability Potential</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \Phi(s_t) &= \alpha^{\top} z_t + z_t^{\top} B z_t - \Psi_{\text{cliff}}(s_t) \\
+    &= \sum_{i=1}^{n} \alpha_i \ln(1+s_{i,t}) + \sum_{i,j} B_{ij} \ln(1+s_{i,t})\ln(1+s_{j,t}) - \kappa\, s_{\text{debt},t}^{\,p}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Scalar capability potential. Combines a linear preference term $\alpha^\top z$, cross-metric synergy
+    $z^\top B z$, and a convex debt-cliff penalty $\Psi_{\text{cliff}}$ with exponent $p \ge 2$. Off-diagonal $B$
+    entries capture positive compounding couplings (e.g., cap×vel) and negative scaling couplings
+    (e.g., reach×debt).
+  </div>
+</div>
+
+<div class="eq v1" id="eq-5">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 5</span>
+    <span class="eq-name">Second-Order Capability Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\Bigg[ \sum_{t=1}^{H} \gamma^{t-1} \sigma_r \Big( & \Delta\Phi_t + \lambda \Delta^2\Phi_t \\
+    & - \eta_t(s_{t-1}, a_t) \Big) \Bigg]
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The v1.0 RL objective. $\Delta\Phi_t$ is first-order capability velocity, $\Delta^2\Phi_t$ is second-order
+    acceleration, $\lambda > 0$ weights curvature preference, $\gamma$ is the temporal discount, $\sigma_r$ is a
+    gradient-stabilizing scale factor, and $\eta_t$ penalizes infeasible resource overdraws.
+  </div>
+</div>
+
+<div class="eq v1" id="eq-6">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 6</span>
+    <span class="eq-name">Acceleration Summation by Parts</span>
+  </div>
+  <div class="eq-math">
+    $$ \sum_{t=1}^{H} \gamma^{t-1} \Delta^2\Phi_t = \gamma^{H-1}\Delta\Phi_H - \Delta\Phi_0 + (1-\gamma)\sum_{t=1}^{H-1}\gamma^{t-1}\Delta\Phi_t $$
+  </div>
+  <div class="eq-desc">
+    Discrete summation by parts applied to the acceleration term. The acceleration weight $\lambda\Delta^2\Phi$
+    rewards both early positive curvature (escaping the resource valley) and terminal momentum $\Delta\Phi_H$.
+  </div>
+</div>
+
+<div class="eq v1" id="eq-7">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 7</span>
+    <span class="eq-name">Debt-Cliff Critical Threshold</span>
+  </div>
+  <div class="eq-math">
+    $$ s_{\mathrm{debt}}^{*} = \exp\!\left( \frac{\alpha_{\mathrm{reach}} + 2\sum_{j \ne \mathrm{debt}} \tilde{B}_{\mathrm{reach},j}\ln(1+s_j)}{2\,|\tilde{B}_{\mathrm{reach,debt}}|} \right) - 1 $$
+  </div>
+  <div class="eq-desc">
+    Critical debt beyond which reach scaling actively degrades total potential ($\partial\Phi/\partial s_{\mathrm{reach}} < 0$).
+    Derived by solving $\partial\Phi/\partial s_{\mathrm{reach}} = 0$ in the symmetrized tensor $\tilde B$.
+  </div>
+</div>
+
+<h2>3. Architecture and Reference Implementation</h2>
+
+<div class="eq v1" id="eq-8">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 8</span>
+    <span class="eq-name">Pointer-Attention Selection</span>
+  </div>
+  <div class="eq-math">
+    $$ l_{i,t} = \frac{(W_Q h_t)^{\top}(W_K e_{i,t})}{\sqrt{d}} + m_{i,t}, \qquad \pi_\theta(v_i \mid o_t, \mathcal{U}_t) = \frac{\exp(l_{i,t})}{\sum_{j=1}^{K_t}\exp(l_{j,t})} $$
+  </div>
+  <div class="eq-desc">
+    Masked scaled dot-product attention over the unblocked DAG frontier $\mathcal U_t$ of size $K_t$. Mask
+    $m_{i,t} = -\infty$ excludes tasks whose estimated cost exceeds the current liquid resource $s_{\mathrm{res},t}$.
+  </div>
+</div>
+
+<table>
+  <caption>Table 3.1 — v1.0 five-stage closed loop.</caption>
+  <thead>
+    <tr><th style="width:24%">Stage</th><th>Function &amp; data flow</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Live Repo &amp; DAG State</strong></td><td>Git AST diffs, unit/integration tests, token/USD spend, dependency graph $\mathcal G_t$.</td></tr>
+    <tr><td><strong>2. Telemetry Encoder</strong></td><td>Numerical observation tensor $o_t \in \mathbb R^{32}$ — no LLM involvement.</td></tr>
+    <tr><td><strong>3. RL Meta-Controller</strong></td><td>Pointer-attention + value network (&lt; 0.3 ms CPU inference) selects structural action $a_t$.</td></tr>
+    <tr><td><strong>4. Action Manifold Gate</strong></td><td>Validates $v^* \in \mathcal U_t$, regime $r_t$, compute tier $c_t$ — emits a bounded task spec.</td></tr>
+    <tr><td><strong>5. Guardrailed LLM &amp; Verifier</strong></td><td>Sandbox Verifier compiles tools, commits to $\mathcal G_{t+1}$, logs calibration replay.</td></tr>
+  </tbody>
+</table>
+
+<h3>3.1 Reference implementation (surrogate environment)</h3>
+
+<pre><code>import numpy as np
+import torch
+import torch.nn as nn
+
+class ProjectMDP:
+    """Surrogate MDP simulating non-linear project growth with cross-metric synergy matrix B."""
+    # Metrics: [0: cap, 1: res, 2: qual, 3: vel, 4: reach, 5: debt]
+    ACTION_NAMES = ["BUILD_TOOL", "SHIP_CORE", "MONETIZE", "CONSOLIDATE", "QUICK_HACK"]
+
+    def __init__(self, horizon: int = 30, accel_lambda: float = 0.5):
+        self.horizon = horizon
+        self.accel_lambda = accel_lambda
+        self.alpha = np.array([0.05, 0.60, 0.40, 0.05, 1.50, -0.10], dtype=np.float32)
+        self.B = np.zeros((6, 6), dtype=np.float32)
+        self.B[0, 3] = 2.0   # cap x vel
+        self.B[0, 1] = 1.0   # cap x res
+        self.B[2, 4] = 1.8   # qual x reach
+        self.B[3, 4] = 1.5   # vel x reach
+        self.B[0, 2] = 1.0   # cap x qual
+        self.B[4, 5] = -1.6  # reach x debt
+        self.B[3, 5] = -1.3  # vel x debt
+        self.reset()
+
+    def potential(self, s: np.ndarray) -> float:
+        z = np.log1p(np.maximum(s, 0.0))
+        return float(np.dot(self.alpha, z) + (z @ self.B @ z) - 0.25 * (s[5] ** 2.0))
+
+    def reset(self) -> np.ndarray:
+        self.s = np.array([1.0, 5.0, 2.0, 1.0, 0.5, 0.2], dtype=np.float32)
+        self.step_idx = 0
+        self.prev_phi = self.potential(self.s)
+        self.prev_delta_phi = 0.0
+        return self._obs()
+
+    def _obs(self) -> np.ndarray:
+        z = np.log1p(self.s) / 6.0
+        tel = np.array([np.tanh(self.prev_delta_phi / 10.0),
+                        self.step_idx / self.horizon], dtype=np.float32)
+        return np.concatenate([z, tel])
+
+    def step(self, action: int):
+        cap, res, qual, vel, reach, debt = self.s
+        penalty = 0.0
+        friction = 1.0 + 0.65 * debt
+        leverage = ((1.0 + 0.75 * cap) * (1.0 + 0.65 * vel)) / friction
+
+        if action == 0:    # BUILD_TOOL
+            if res &lt; 1.8:
+                penalty -= 2.0
+            else:
+                res -= 1.8
+                cap += 1.40 * (1.0 + 0.15 * qual)
+                vel += 0.80 * (1.0 + 0.20 * cap)
+                debt += 0.30
+
+        elif action == 1:  # SHIP_CORE
+            if res &lt; 1.1:
+                penalty -= 2.0
+            else:
+                res -= 1.1
+                reach += 1.00 * leverage
+                cap += 0.25 * leverage
+                debt += 0.55 / (1.0 + 0.25 * qual)
+
+        elif action == 2:  # MONETIZE
+            if res &lt; 0.4:
+                penalty -= 2.0
+            else:
+                res = res - 0.4 + 1.45 * reach * (1.0 + 0.30 * qual) * (1.0 + 0.20 * cap) / friction
+                debt += 0.20
+
+        elif action == 3:  # CONSOLIDATE
+            if res &lt; 0.8:
+                penalty -= 2.0
+            else:
+                res -= 0.8
+                debt = max(0.0, debt * 0.22 - 0.35)
+                qual += 1.10 * (1.0 + 0.15 * cap)
+
+        elif action == 4:  # QUICK_HACK
+            if res &lt; 0.2:
+                penalty -= 2.0
+            else:
+                res = max(0.0, res - 0.2) + 1.50
+                reach += 2.20
+                vel += 0.40
+                debt += 1.35
+                qual = max(0.1, qual - 0.50)
+
+        self.s = np.clip(np.array([cap, res, qual, vel, reach, debt], dtype=np.float32), 0.0, 1e6)
+        self.step_idx += 1
+        phi = self.potential(self.s)
+        delta_phi = phi - self.prev_phi
+        accel_phi = delta_phi - self.prev_delta_phi
+        reward = (delta_phi + self.accel_lambda * accel_phi + penalty) * 0.05
+        self.prev_phi = phi
+        self.prev_delta_phi = delta_phi
+        done = self.step_idx &gt;= self.horizon
+        return self._obs(), float(reward), done, {"phi": phi,
+                                                  "accel_phi": accel_phi,
+                                                  "metrics": self.s.copy()}</code></pre>
+
+<h2>4. Benchmarks</h2>
+
+<table>
+  <caption>Table 4.1 — Canonical synergy matrix $B$ used in the surrogate (upper-triangular entries).</caption>
+  <thead>
+    <tr><th>Metric</th><th class="num">cap</th><th class="num">res</th><th class="num">qual</th><th class="num">vel</th><th class="num">reach</th><th class="num">debt</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>cap</strong></td><td class="num">0.0</td><td class="num">+1.0</td><td class="num">+1.0</td><td class="num">+2.0</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+    <tr><td><strong>res</strong></td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+    <tr><td><strong>qual</strong></td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">+1.8</td><td class="num">0.0</td></tr>
+    <tr><td><strong>vel</strong></td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">+1.5</td><td class="num">−1.3</td></tr>
+    <tr><td><strong>reach</strong></td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">−1.6</td></tr>
+    <tr><td><strong>debt</strong></td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 4.2 — Reported v1.0 policy benchmarks ($H = 30$; single-run figures as published).</caption>
+  <thead>
+    <tr><th>Control policy</th><th class="num">Terminal $\Phi_{30}$</th><th class="num">Peak $\Delta^2\Phi$</th><th class="num">Final $s_{\text{cap}}$</th><th class="num">Final $s_{\text{qual}}$</th><th class="num">Final $s_{\text{reach}}$</th><th class="num">Final $s_{\text{debt}}$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Myopic Greedy 1-Step</td><td class="num">16.10</td><td class="num">4.12</td><td class="num">5.68</td><td class="num">3.37</td><td class="num">10.80</td><td class="num">2.05</td></tr>
+    <tr><td>Random Action Baseline</td><td class="num">112.57</td><td class="num">14.85</td><td class="num">41.20</td><td class="num">18.45</td><td class="num">194.30</td><td class="num">3.84</td></tr>
+    <tr><td>Linear-Additive PPO ($B = 0$)</td><td class="num">294.80</td><td class="num">31.40</td><td class="num">312.50</td><td class="num">142.10</td><td class="num">$2.45\times10^3$</td><td class="num">1.42</td></tr>
+    <tr><td>First-Order Synergy PPO ($\lambda = 0$)</td><td class="num">782.40</td><td class="num">118.65</td><td class="num">$1.84\times10^5$</td><td class="num">$4.12\times10^3$</td><td class="num">$4.90\times10^5$</td><td class="num">0.88</td></tr>
+    <tr class="highlight"><td>Second-Order Synergy PPO (v1.0)</td><td class="num">1091.44</td><td class="num">261.91</td><td class="num">$1.00\times10^6$</td><td class="num">$1.18\times10^4$</td><td class="num">$1.00\times10^6$</td><td class="num">0.60</td></tr>
+  </tbody>
+</table>
+
+<p class="note">
+  The second-order synergy policy reaches $\Phi_{30} = 1091.44$ with peak acceleration $\Delta^2\Phi = 261.91$,
+  outperforming myopic one-step greedy lookahead ($\Phi_{30} = 16.10$) by $67.8\times$ while keeping technical
+  debt bounded at $s_{\text{debt}} = 0.60$.
+</p>
+
+<table>
+  <caption>Table 4.3 — Ablation of v1.0 components.</caption>
+  <thead>
+    <tr><th style="width:28%">Configuration variant</th><th>Behavioral failure mode / effect</th><th class="num">Terminal $\Phi_{30}$</th><th class="num">Rel. gain</th></tr>
+  </thead>
+  <tbody>
+    <tr class="highlight"><td>Full Final Equation PPO ($\lambda = 0.5$)</td><td>Discovers CONSOLIDATE → BUILD_TOOL → MONETIZE → SHIP_CORE flywheel</td><td class="num">1091.44</td><td class="num">1.00×</td></tr>
+    <tr><td>Remove acceleration ($\lambda = 0$)</td><td>Delays initial tool investment by 4 steps; lower terminal compounding</td><td class="num">782.40</td><td class="num">0.72×</td></tr>
+    <tr><td>Shared actor-critic backbone</td><td>Critic value explosion ($10^3$ scale) destabilizes policy logits</td><td class="num">182.72</td><td class="num">0.17×</td></tr>
+    <tr><td>Remove entropy annealing</td><td>Premature collapse onto MONETIZE loop without core delivery</td><td class="num">48.90</td><td class="num">0.04×</td></tr>
+    <tr><td>Remove debt-cliff penalty ($\kappa = 0$)</td><td>Exploits QUICK_HACK; accumulates $s_{\text{debt}} > 38$</td><td class="num">310.15*</td><td class="num">Invalid</td></tr>
+  </tbody>
+</table>
+
+<p class="note">*Invalid policy: unbounded technical debt accumulation renders the resulting codebase unmaintainable.</p>
+
+<!-- ==================== PART II ==================== -->
+<div class="pagebreak"></div>
+<div class="part"><span class="num">Part II</span>Meta-Cybernetic Extension <span class="part-sub">· v2.0</span></div>
+
+<h2>5. From Fixed Objective to Control Variable</h2>
+
+<p>
+  The v1.0 controller optimizes a <em>fixed</em> objective over a <em>fixed</em> metric set. Any fixed objective is
+  itself a reward-hacking surface: once the policy discovers the metric, the metric stops measuring the goal.
+  v2.0 adds an outer loop that treats the controller's own objective, metric set, state vectors, and strategy
+  inventory as <em>control variables</em>.
+</p>
+
+<table>
+  <caption>Table 5.1 — v1.0 vs. v2.0.</caption>
+  <thead>
+    <tr><th style="width:40%">v1.0</th><th>v2.0 extension</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fixed 6-metric state $s_t$</td><td>Extended telemetry $x_t \in \mathbb R^{12}$ plus meta-state $m_t$</td></tr>
+    <tr><td>Fixed synergy matrix $B$</td><td>Online $\hat B_t$ plus metric admission/retirement loop</td></tr>
+    <tr><td>Fixed action set</td><td>Strategy portfolio with bandit / meta-gradient adaptation</td></tr>
+    <tr><td>Objective weights fixed</td><td>Meta-cybernetic weight regulator $\phi_t$</td></tr>
+    <tr><td>Safety via action-manifold gate</td><td>Gate + Lyapunov/CVaR governor + circuit breakers</td></tr>
+    <tr><td>Optimizes acceleration</td><td>Acceleration + now-value + option value − debt service − calibration error</td></tr>
+    <tr><td>One-timescale PPO</td><td>Three-timescale control: fast action, medium calibration, slow meta-evolution</td></tr>
+  </tbody>
+</table>
+
+<div class="eq v2" id="eq-9">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 9</span>
+    <span class="eq-name">Meta-Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}_{\mathrm{meta}}(\theta,\psi) = \mathbb{E}_{\tau \sim \pi_{\theta,\psi}} \Bigg[ \sum_{t=1}^{H} \gamma^{t-1} \sigma_r \bigg( & \Delta\tilde{\Phi}_t + \lambda \Delta^2\tilde{\Phi}_t \\
+    & + \mu G_t^{\mathrm{now}} + \nu O_t^{\mathrm{future}} \\
+    & - \rho D_t^{\mathrm{service}} - \xi\,\mathrm{CE}_t - \eta_t \bigg) \Bigg]
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The v2.0 meta-objective. Adds bounded immediate value $G^{\mathrm{now}}$, option value $O^{\mathrm{future}}$,
+    debt-service drag $D^{\mathrm{service}}$, and calibration error $\mathrm{CE}_t$ to the v1.0 objective. The
+    controller is no longer merely optimizing capability; it is optimizing the reliability and future leverage of
+    its own optimization process.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-10">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 10</span>
+    <span class="eq-name">Extended Telemetry Vector</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    x_t = \big[\, & s_{\mathrm{cap}}, s_{\mathrm{res}}, s_{\mathrm{qual}}, s_{\mathrm{vel}}, s_{\mathrm{reach}}, s_{\mathrm{debt}}, \\
+    & O_t, L_t, D_t^{\mathrm{service}}, V_t^{\mathrm{ver}}, U_t, \mathrm{TR}_t \,\big]^{\top} \in \mathbb{R}_+^{12}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Twelve-dimensional telemetry vector: the six original metrics plus optionality $O_t$, leverage density $L_t$,
+    debt-service ratio $D_t^{\mathrm{service}}$, verification coverage $V_t^{\mathrm{ver}}$, epistemic uncertainty
+    $U_t$, and transferability $\mathrm{TR}_t$.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-11">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 11</span>
+    <span class="eq-name">Extended Potential</span>
+  </div>
+  <div class="eq-math">
+    $$ \tilde{\Phi}(x_t, m_t) = \Phi(s_t) + \beta O_t - \rho D_t^{\mathrm{service}} - \chi U_t - \psi_{\mathrm{hack}}(x_t) $$
+  </div>
+  <div class="eq-desc">
+    Potential augmented with an optionality bonus $\beta O_t$, a debt-service penalty $\rho D^{\mathrm{service}}$,
+    an uncertainty penalty $\chi U_t$, and a reward-hacking penalty $\psi_{\mathrm{hack}}$ that fires on detected
+    metric-farming patterns.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-12">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 12</span>
+    <span class="eq-name">Extended Node Vector</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    e_{i,t} \in \mathbb{R}^{10} = \big[\, & \mathrm{out\_degree}, \mathrm{token\_cost}, \mathrm{e2e\_proximity}, \mathrm{interface\_lock}, \mathrm{rework\_risk}, \\
+    & \mathrm{tool\_reusability}, \mathrm{option\_value}, \mathrm{reversibility}, \mathrm{blast\_radius}, \mathrm{testability} \,\big]^{\top}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Ten-dimensional DAG node feature vector. Adds option value, reversibility, blast radius, and testability to
+    the v1.0 six-feature node encoding.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-13">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 13</span>
+    <span class="eq-name">Strategy Portfolio</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{R} = \{ & \mathrm{EXPLOIT\_FAST},\; \mathrm{COMPOUND\_TOOL},\; \mathrm{PROBE},\; \mathrm{ARBITRAGE\_REUSE},\\
+    & \mathrm{HEDGE\_OPTION},\; \mathrm{CONSOLIDATE},\; \mathrm{PRUNE},\; \mathrm{PARALLEL\_SWARM} \}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The eight-strategy portfolio the meta-controller selects from. Each strategy is an executable regime, not a
+    single action. EXPLOIT_FAST carries a capture requirement; PROBE triggers epistemic micro-experiments;
+    HEDGE_OPTION invests in future optionality.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-14">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 14</span>
+    <span class="eq-name">Meta-Parameter Vector</span>
+  </div>
+  <div class="eq-math">
+    $$ \phi_t = \left[ \lambda_t,\; \beta_t,\; \mu_t,\; \nu_t,\; \rho_t,\; \xi_t,\; \epsilon_t^{\mathrm{risk}},\; w_t^{\mathrm{metric}} \right] $$
+  </div>
+  <div class="eq-desc">
+    The controller's own objective weights, collected into a single vector. Updating $\phi_t$ updates what the
+    controller is trying to achieve, not merely how it achieves it.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-15">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 15</span>
+    <span class="eq-name">Meta-Update Rule</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \phi_{t+1} = \Pi_{\mathcal{C}} \Big[ \phi_t + \eta_\phi \, \nabla_\phi \big( & \hat{J}_{\mathrm{calib}} + \alpha_1 \Delta R^2_{\mathrm{metric}} \\
+    & - \alpha_2\,\mathrm{CE}_t - \alpha_3\,\mathrm{Hack}_t - \alpha_4\,\mathrm{Viol}_t \big) \Big]
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Projected meta-gradient descent on the meta-parameter vector. $\Pi_\mathcal{C}$ is the projection onto the
+    safety constraint set; $\mathrm{Hack}_t$ is the reward-hacking detector score; $\mathrm{Viol}_t$ is the
+    safety-violation count.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-16">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 16</span>
+    <span class="eq-name">Metric Admission Score</span>
+  </div>
+  <div class="eq-math">
+    $$ \mathrm{Score}(g) = \Delta R^2_{\mathrm{oos}}(g) + \zeta_1\,\mathrm{Fisher}(g) - \zeta_2\,\mathrm{Redundancy}(g) - \zeta_3\,\mathrm{HackRisk}(g) - \zeta_4\,\mathrm{TelemetryCost}(g) $$
+  </div>
+  <div class="eq-desc">
+    Score function for admitting or retiring a candidate metric $g$. Combines out-of-sample predictive value,
+    Fisher informativeness, redundancy penalty, reward-hacking risk, and telemetry cost. Admit if
+    $\mathrm{Score}(g) > \theta_{\mathrm{admit}}$; retire if predictive value drops below threshold for $K$
+    consecutive windows or the metric becomes gameable.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-17">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 17</span>
+    <span class="eq-name">Now-Future Leverage</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathrm{NFL}_t = {} & \mu G_t^{\mathrm{now}} + \nu O_t^{\mathrm{future}} + \Delta\tilde{\Phi}_t + \lambda \Delta^2\tilde{\Phi}_t \\
+    & - \rho D_t^{\mathrm{service}} - \xi\,\mathrm{CE}_t
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Composite score combining now-value, future-value, acceleration, debt service, and calibration error. The
+    "lucrative now <em>and</em> future" gate: high NFL requires both immediate payoff and future leverage.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-18">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 18</span>
+    <span class="eq-name">Explosion Gate</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    & \mathrm{NFL}_t > \theta_{\mathrm{explode}}, \quad D_t^{\mathrm{service}} < D_{\max}, \\
+    & s_{\mathrm{qual}} \ge q_{\min}, \quad O_t \ge O_{\min} \;\text{ or action creates reusable option}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Four conditions under which EXPLOIT_FAST is permitted. Prevents debt-financed myopia: a fast explosive action
+    must have positive NFL, bounded debt service, adequate quality, and either sufficient optionality or a capture
+    requirement satisfied.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-19">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 19</span>
+    <span class="eq-name">Option Value</span>
+  </div>
+  <div class="eq-math">
+    $$ O_t = \mathbb{E}\left[ \max\left( 0,\; \tilde{\Phi}_{t+H} - \tilde{\Phi}_t - C_{\mathrm{explore}} \right) \;\middle|\; x_t, m_t \right] $$
+  </div>
+  <div class="eq-desc">
+    Expected value of the reachable future set above the exploration cost, conditioned on extended telemetry $x_t$
+    and meta-state $m_t$. A payoff-function style estimate that captures future optionality without exact
+    infinite-horizon reasoning.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-20">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 20</span>
+    <span class="eq-name">Constrained Meta-MDP</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \max_{\theta,\psi} \mathcal{J}_{\mathrm{meta}} \quad \text{s.t.} \quad & \mathbb{E}\left[ \sum_t \max(0,\, s_{\mathrm{debt},t} - s_{\mathrm{debt}}^{*}) \right] \le \epsilon, \\
+    & s_{\mathrm{qual},t} \ge q_{\min}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Formal statement of the constrained meta-MDP. Maximizes the meta-objective subject to expected excess debt
+    bounded by $\epsilon$ and a quality floor $q_{\min}$ at every step.
+  </div>
+</div>
+
+<div class="eq v2" id="eq-21">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 21</span>
+    <span class="eq-name">Lyapunov Safety Margin</span>
+  </div>
+  <div class="eq-math">
+    $$ V_{\mathrm{safe}}(x_t) = \max(0, s_{\mathrm{debt}} - s_{\mathrm{debt}}^{*}) + \max(0, q_{\min} - s_{\mathrm{qual}}) + \max(0, O_{\min} - O_t) $$
+  </div>
+  <div class="eq-desc">
+    Safety margin functional aggregating three violations: excess debt, quality below floor, and optionality below
+    minimum. Used as a Lyapunov-style control certificate in the governor.
+  </div>
+</div>
+
+<!-- ==================== PART III ==================== -->
+<div class="pagebreak"></div>
+<div class="part"><span class="num">Part III</span>Reflexive Capability Field <span class="part-sub">· v3.0</span></div>
+
+<h2>6. Third-Order Capability Jerk</h2>
+
+<p>
+  Second-order acceleration tells us that a capability explosion is happening. It does not tell us whether the
+  explosion is <em>about to happen</em> or <em>has just happened and is decelerating</em>. The third-order term
+  — the <em>jerk</em> — is the leading indicator that distinguishes them.
+</p>
+
+<div class="eq v3" id="eq-22">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 22</span>
+    <span class="eq-name">Third-Order Capability Jerk</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \Delta^3\Phi_t &= \Delta^2\Phi_t - \Delta^2\Phi_{t-1} \\
+    &= \Phi(s_t) - 3\Phi(s_{t-1}) + 3\Phi(s_{t-2}) - \Phi(s_{t-3})
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Third-order finite difference of capability potential. Positive jerk means acceleration is still growing;
+    negative jerk means the explosion has already crested.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-23">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 23</span>
+    <span class="eq-name">Jerk-Augmented Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}_3(\theta) = \mathbb{E}\Bigg[ \sum_{t=1}^{H} \gamma^{t-1}\sigma_r \Big( & \Delta\Phi_t + \lambda\Delta^2\Phi_t + \kappa\Delta^3\Phi_t - \eta_t \Big) \Bigg]
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Objective that weights the jerk term with $\kappa$. The controller reallocates toward high-leverage actions
+    during the <em>run-up</em>, before the crest is visible in $\Delta^2\Phi$.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-24">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 24</span>
+    <span class="eq-name">Jerk Summation by Parts</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \sum_{t=1}^{H}\gamma^{t-1}\Delta^3\Phi_t = {} & \gamma^{H-1}\Delta^2\Phi_H - \Delta^2\Phi_0 \\
+    & + (1-\gamma)\sum_{t=1}^{H-1}\gamma^{t-1}\Delta^2\Phi_t
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Discrete summation by parts applied to jerk. Places a boundary weight on terminal acceleration and a
+    discounted accumulation of acceleration along the trajectory.
+  </div>
+</div>
+
+<h2>7. Reflexive Coupling and the Fixed Point</h2>
+
+<p>
+  The controller is not outside its world model; it is one of its terms. The choices it makes — how it calibrates,
+  how accurately it estimates $B$, how conservatively it treats debt — change the capability potential itself.
+  v3.0 makes this dependence explicit.
+</p>
+
+<div class="eq v3" id="eq-25">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 25</span>
+    <span class="eq-name">Reflexive Potential</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \Phi(s_t; \theta) &= \alpha^{\top} z_t \\
+    &\quad + z_t^{\top}\big( B + B_{\mathrm{self}}(\theta) \big) z_t \\
+    &\quad - \Psi_{\mathrm{cliff}}(s_t)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Potential augmented with the controller's own parameter contribution $B_{\mathrm{self}}(\theta)$. The
+    controller is now inside the potential it optimizes.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-26">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 26</span>
+    <span class="eq-name">Reflexive Coupling Tensor</span>
+  </div>
+  <div class="eq-math">
+    $$ B_{\mathrm{self}}(\theta) = U(\theta) U(\theta)^{\top}, \qquad U(\theta) \in \mathbb{R}^{n \times k}, \qquad k \ll n $$
+  </div>
+  <div class="eq-desc">
+    Low-rank positive-semidefinite self-coupling tensor. Captures how the controller's own parameters modulate
+    cross-metric compounding; a well-calibrated controller has a larger $B_{\mathrm{self}}$.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-27">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 27</span>
+    <span class="eq-name">Reflexive Fixed Point</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \theta^{\star} \in \arg\max_{\theta}\ \mathbb{E}_{\tau\sim\pi_\theta}\Bigg[ \sum_{t=1}^{H} & \gamma^{t-1}\sigma_r \, r\big(s_t, a_t; \theta\big) \Bigg]
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The reflexive optimization problem: $\theta$ appears both in the policy and in the potential. A
+    <strong>reflexive fixed point</strong> is a $\theta^\star$ consistent with the potential it induces.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-28">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 28</span>
+    <span class="eq-name">Contraction Bound</span>
+  </div>
+  <div class="eq-math">
+    $$ \left\| \frac{\partial B_{\mathrm{self}}}{\partial \theta} \right\|_F \le \epsilon < 1 $$
+  </div>
+  <div class="eq-desc">
+    Sufficient condition for existence and uniqueness of the reflexive fixed point. Under this Frobenius-norm
+    contraction, the reflexive operator converges geometrically at rate $\epsilon$.
+  </div>
+</div>
+
+<h2>8. Option-Space Geometry</h2>
+
+<p>
+  In v1.0 and v2.0, optionality $O_t$ is a scalar. It answers "how much future optionality do we have?" but not
+  "in which directions, and how fast are the directions disappearing?". v3.0 makes optionality geometric.
+</p>
+
+<div class="eq v3" id="eq-29">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 29</span>
+    <span class="eq-name">Option-Space Metric</span>
+  </div>
+  <div class="eq-math">
+    $$ g_{ij}^{\mathrm{opt}}(x) = \mathbb{E}_{\tau\sim\pi}\!\left[ \frac{\partial\tilde{\Phi}(\tau)}{\partial\gamma_i} \frac{\partial\tilde{\Phi}(\tau)}{\partial\gamma_j} \right] $$
+  </div>
+  <div class="eq-desc">
+    Riemannian metric on the space of future trajectories $\Gamma$. Measures how sensitive future capability is
+    to changes in the plan: two states are close if small plan-changes suffice to move between them.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-30">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 30</span>
+    <span class="eq-name">Option Geodesic</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    d_{\mathrm{opt}}(x, y) = \min_{\gamma:\, x\to y}\ \int_0^1 \sqrt{ g_{ij}^{\mathrm{opt}}\,\dot{\gamma}^i\dot{\gamma}^j }\, ds
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Minimum exploration cost to redirect the plan from trajectory $x$ to trajectory $y$ in the option metric.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-31">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 31</span>
+    <span class="eq-name">Option Volume</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    O_t = \mathrm{vol}_{g^{\mathrm{opt}}}(\mathcal{F}_t) = \int_{\mathcal{F}_t} \sqrt{\det g^{\mathrm{opt}}}\, d\gamma
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Optionality as the volume of the reachable set $\mathcal F_t$ in the option metric. Replaces the scalar proxy
+    of v2.0 with a quantity the controller can differentiate.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-32">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 32</span>
+    <span class="eq-name">Option Curvature</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    R_{ij}^{\mathrm{opt}} > 0 \ \Rightarrow\ & \text{paths converging; optionality is being lost} \\
+    R_{ij}^{\mathrm{opt}} < 0 \ \Rightarrow\ & \text{paths diverging; optionality is growing}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Ricci curvature sign of the option metric. Positive curvature means paths are converging (future options
+    collapsing); negative curvature means paths are diverging (options proliferating). EXPLORE is a request to
+    keep the reachable set negatively curved.
+  </div>
+</div>
+
+<h2>9. The Explosion Corridor and Lyapunov Stability</h2>
+
+<div class="eq v3" id="eq-33">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 33</span>
+    <span class="eq-name">Linearized Capability Dynamics</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \delta\Phi_{t+1} = M_t\,\delta\Phi_t + \nu_t, \qquad M_t = \frac{\partial \tilde{\Phi}(s_{t+1})}{\partial \tilde{\Phi}(s_t)}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Linearization of the capability dynamics around the top eigenvector $v_1$ of $\tilde B_\mathcal{P}$. The
+    perturbation $\delta\Phi$ evolves under the time-varying Jacobian $M_t$ with additive noise $\nu_t$.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-34">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 34</span>
+    <span class="eq-name">Maximal Lyapunov Exponent</span>
+  </div>
+  <div class="eq-math">
+    $$ \lambda_L = \lim_{T\to\infty}\ \frac{1}{T}\log\frac{\|\delta\Phi_T\|}{\|\delta\Phi_0\|} $$
+  </div>
+  <div class="eq-desc">
+    Maximal Lyapunov exponent of the linearized capability dynamics. Positive $\lambda_L$ means the top
+    direction is genuinely unstable — an explosion is in progress.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-35">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 35</span>
+    <span class="eq-name">Safe Explosion Corridor</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{E}_{\mathrm{safe}} = \Big\{ x\ :\ & \lambda_L(x) > 0, \\
+    & D^{\mathrm{service}}(x) < D_{\max}, \\
+    & s_{\mathrm{qual}}(x) \ge q_{\min} \Big\}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Set of states where the Lyapunov exponent is positive (the direction is genuinely unstable) but safety floors
+    still hold. Inside the corridor, EXPLOIT_FAST is permitted with the capture requirement; outside, the governor
+    overrides.
+  </div>
+</div>
+
+<h2>10. Phase Diagram of Capability Explosion</h2>
+
+<div class="eq v3" id="eq-36">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 36</span>
+    <span class="eq-name">Order Parameter</span>
+  </div>
+  <div class="eq-math">
+    $$ \eta_t = \frac{\rho(\tilde B_{\mathcal P})}{1 + 0.65\, s_{\mathrm{debt},t}} $$
+  </div>
+  <div class="eq-desc">
+    Ratio of productive coupling to debt friction. Below the critical value $\eta_c = 1$ the productive
+    eigendirection is damped faster than it can grow; above $\eta_c$ it dominates.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-37">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 37</span>
+    <span class="eq-name">Phase Diagram</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \eta_t < 1 &:\ \text{frozen phase (stagnation)} \\
+    1 < \eta_t < \eta_{\mathrm{safe}} &:\ \text{capability explosion phase} \\
+    \eta_t > \eta_{\mathrm{safe}} &:\ \text{debt percolation phase (collapse)}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Three phases in the $(\rho(\tilde B_\mathcal P), s_{\mathrm{debt}})$ plane. The governor keeps the trajectory
+    inside the middle band; the explosion gate fires only inside the middle band.
+  </div>
+</div>
+
+<h2>11. The Reflexive Bellman Equation</h2>
+
+<div class="eq v3" id="eq-38">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 38</span>
+    <span class="eq-name">Reflexive Bellman Operator</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    (\mathcal{T}_{\mathrm{ref}} V)(s) = \max_a \Big[ r(s,a) + \gamma\,\mathbb{E}\big[ V(s') \big] \Big] + \Lambda(\theta; V)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Bellman backup with self-evaluation term $\Lambda(\theta; V)$ summarizing calibration error, safety margin,
+    optionality curvature, and phase-band membership. These determine whether the value can be realized in the
+    future.
+  </div>
+</div>
+
+<div class="eq v3" id="eq-39">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 39</span>
+    <span class="eq-name">Reflexive Fixed Point</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    V^{\star} = \mathcal{T}_{\mathrm{ref}}\, V^{\star}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Fixed point of the reflexive Bellman operator. Under the contraction condition of Eq. 28, $V^\star$ exists
+    and is unique. This is the v3.0 final equation.
+  </div>
+</div>
+
+<div class="callout">
+  <span class="label">Why it is a fixed point, not a supremum</span>
+  A supremum is a quantity that is being approached. A fixed point is a quantity the system <em>is</em>. The
+  controller is not moving toward a value function that exists independently of it; it is moving toward a value
+  function whose existence depends on the controller continuing to choose well.
+</div>
+
+<!-- ==================== PART IV ==================== -->
+<div class="pagebreak"></div>
+<div class="part v4"><span class="num">Part IV</span>Hyperspatial Concept Field <span class="part-sub">· v4.0</span></div>
+
+<h2 class="v4">12. From Capability Field to Concept Field</h2>
+
+<div class="eq v4" id="eq-40">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 40</span>
+    <span class="eq-name">Concept Field Embedding</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \phi : \mathcal{C} \hookrightarrow \mathbb{R}^{D}, \qquad D = \sum_{a \in \text{axes}} D_a + D_{\mathrm{res}}, \qquad D_{\mathrm{res}} \ge 10^{5}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Hyperspatial embedding of the paper's concept lexicon into $\mathbb R^D$ with $D \ge 10^5$. The total
+    dimension is the sum of the six axis-block dimensions plus a dense residual.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-41">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 41</span>
+    <span class="eq-name">Logical Filtration</span>
+  </div>
+  <div class="eq-math">
+    $$ \mathcal{C}_0 \subset \mathcal{C}_1 \subset \mathcal{C}_2 \subset \mathcal{C}_3 \subset \mathcal{C}_4 \subset \mathcal{C}_5 = \mathcal{C} $$
+  </div>
+  <div class="eq-desc">
+    Filtration of the concept space by logical level L0–L5: atomic, predicative, structural, modal-temporal,
+    reflective, trans-logical. Each level has its own composition, negation, and validation regime.
+  </div>
+</div>
+
+<table>
+  <caption>Table 12.1 — The six axes of the concept field, populated from the paper's own vocabulary.</caption>
+  <thead>
+    <tr><th style="width:15%">Axis</th><th style="width:42%">Values (excerpt)</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Epistemological</strong> $\mathcal E$</td><td>empirical, deductive, inductive, abductive, intuitive, reflexive, constructive, tacit</td><td>Mode of knowing.</td></tr>
+    <tr><td><strong>Ontological</strong> $\mathcal O$</td><td>substance, process, property, relation, structure, field, meta-structure</td><td>Mode of being.</td></tr>
+    <tr><td><strong>Logical</strong> $\{0,\dots,5\}$</td><td>L0 atomic, L1 predicative, L2 structural, L3 modal-temporal, L4 reflective, L5 trans-logical</td><td>Logical ladder.</td></tr>
+    <tr><td><strong>Cybernetic</strong> $\mathcal K$</td><td>sensor, effector, setpoint, controller, feedback, homeostat, variety-reducer, variety-amplifier</td><td>Control role.</td></tr>
+    <tr><td><strong>Methodological</strong> $\mathcal M$</td><td>measure, build, consolidate, probe, ship, abstract, reuse, prune, compound, regulate</td><td>Operational verb.</td></tr>
+    <tr><td><strong>Mathematical</strong> $\mathbb M$</td><td>scalar, vector, matrix, tensor, operator, field, fixed-point, category, functor, natural-transformation</td><td>Mathematical type.</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 12.2 — The L0–L5 logical ladder. Each level has its own composition, negation, and validation regime.</caption>
+  <thead>
+    <tr><th style="width:7%">Level</th><th style="width:22%">Character</th><th style="width:36%">Example</th><th>Negation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="ctr"><strong>L0</strong></td><td>Propositional / atomic</td><td>"$s_{\mathrm{debt}} > 0.5$"</td><td>Classical complement</td></tr>
+    <tr><td class="ctr"><strong>L1</strong></td><td>Predicative / first-order</td><td>"∀ reachable states, $s_{\mathrm{qual}} \ge q_{\min}$"</td><td>Quantifier dual</td></tr>
+    <tr><td class="ctr"><strong>L2</strong></td><td>Structural / second-order</td><td>"the policy is stable"</td><td>Property dual</td></tr>
+    <tr><td class="ctr"><strong>L3</strong></td><td>Modal / temporal</td><td>"eventually debt must consolidate"</td><td>Modal dual ($\Box \leftrightarrow \Diamond$)</td></tr>
+    <tr><td class="ctr"><strong>L4</strong></td><td>Reflective / meta-logical</td><td>"$\mathrm{CE}_t < \theta_{\mathrm{CE}}$"</td><td>Reflective dual</td></tr>
+    <tr><td class="ctr"><strong>L5</strong></td><td>Trans-logical / self-referential</td><td>"the controller is trustworthy because it evaluates its own trustworthiness"</td><td>Paraconsistent</td></tr>
+  </tbody>
+</table>
+
+<div class="eq v4" id="eq-42">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 42</span>
+    <span class="eq-name">Structured Embedding</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \phi(c) &= \phi_{\mathcal{E}}(c) \oplus \phi_{\mathcal{O}}(c) \oplus \phi_{\mathrm{L}}(c) \\
+    &\quad \oplus \phi_{\mathcal{K}}(c) \oplus \phi_{\mathcal{M}}(c) \oplus \phi_{\mathbb{M}}(c) \\
+    &\quad \oplus \phi_{\mathrm{res}}(c)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Concatenation of six one-hot axis blocks and a dense residual. The structured coordinates are recoverable;
+    the residual holds whatever meaning lies beyond the axes.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-43">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 43</span>
+    <span class="eq-name">Kernel View</span>
+  </div>
+  <div class="eq-math">
+    $$ k(c_1, c_2) = \langle \phi(c_1), \phi(c_2) \rangle = k_{\mathcal{E}} + k_{\mathcal{O}} + \dots + k_{\mathrm{res}} $$
+  </div>
+  <div class="eq-desc">
+    Sum of axis kernels. In the infinite-dimensional kernel view, the concept field is a reproducing kernel
+    Hilbert space and the bilinear form of §13 becomes an operator on that space.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-44">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 44</span>
+    <span class="eq-name">Binding</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \phi(c_1 \star c_2) &= \phi(c_1) \circledast \phi(c_2) \\
+    \widehat{\phi(c_1 \star c_2)} &= \hat{\phi}(c_1) \odot \hat{\phi}(c_2)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Holographic reduced representation binding via circular convolution. In the Fourier domain, binding is
+    pointwise multiplication. Composite concepts ("contract-first locking with tracer-bullet slicing") are formed
+    this way.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-45">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 45</span>
+    <span class="eq-name">Unbinding</span>
+  </div>
+  <div class="eq-math">
+    $$ \phi(c_1) \approx \phi(c_1 \star c_2) \oslash \phi(c_2), \qquad \widehat{\bullet \oslash \bullet} = \frac{\hat{\phi}(\mathrm{composite})}{\hat{\phi}(c_2) + \varepsilon} $$
+  </div>
+  <div class="eq-desc">
+    Inverse of binding up to noise via Fourier division. The approximate inverse allows the controller to query
+    which concept was bound into a composite.
+  </div>
+</div>
+
+<h2 class="v4">13. Relation Algebra</h2>
+
+<div class="eq v4" id="eq-46">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 46</span>
+    <span class="eq-name">Relation Algebra</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \rho(c_1, c_2) &= \phi(c_1)^{\top} M\, \phi(c_2) + b
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Bilinear relation form. $M$ is a learned relation operator with low-rank plus sparse plus residual
+    decomposition. The scalar $\rho(c_1,c_2)$ captures the total relation between the two concepts.
+  </div>
+</div>
+
+<table>
+  <caption>Table 13.1 — The seven relation types. $\rho(c_1,c_2)$ is the total relation; each type extracts a different slice.</caption>
+  <thead>
+    <tr><th style="width:18%">Relation</th><th style="width:34%">Operator</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Synergy</strong></td><td>$\max(0, \rho)$</td><td>Both concepts compound each other.</td></tr>
+    <tr><td><strong>Tension</strong></td><td>$\max(0, -\rho)$</td><td>One undermines the other.</td></tr>
+    <tr><td><strong>Correlation</strong></td><td>$\mathbb E[(X_{c_1}-\bar X_{c_1})(X_{c_2}-\bar X_{c_2})]/(\sigma_{c_1}\sigma_{c_2})$</td><td>Statistical co-occurrence.</td></tr>
+    <tr><td><strong>Negation</strong></td><td>$\langle \phi(c_1), N \phi(c_2) \rangle$</td><td>Logical opposition.</td></tr>
+    <tr><td><strong>Analogy</strong></td><td>$\langle \phi(c_1)-\phi(c_2), \phi(c_3)-\phi(c_4) \rangle$</td><td>Four-place relation.</td></tr>
+    <tr><td><strong>Subsumption</strong></td><td>$\max(0, \langle \pi_{\ell(c_1)}\phi(c_1), \phi(c_2) \rangle)$</td><td>$c_1$ entails $c_2$.</td></tr>
+    <tr><td><strong>Equivalence</strong></td><td>$\cos(\phi(c_1), \phi(c_2))$ near 1</td><td>Same meaning.</td></tr>
+  </tbody>
+</table>
+
+<div class="eq v4" id="eq-47">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 47</span>
+    <span class="eq-name">Relation Type Signature</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \rho(c_1, c_2) = \sum_{a, b \in \text{axes}} \rho_{ab}(c_1, c_2) + \rho_{\mathrm{res}}(c_1, c_2)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Axis decomposition of the relation. The dominant axis pair identifies the relation's type — e.g. a relation
+    with dominant block $(\mathcal M, \mathbb M)$ is a "methodology-to-mathematics" relation.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-48">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 48</span>
+    <span class="eq-name">Higher-Order Relation</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \rho^{(k)}(c_1,\dots,c_k) = \mathrm{tr}\big( \phi(c_1) \otimes \phi(c_2) \otimes \dots \otimes \phi(c_k)^{\top} M^{(k)} \big)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    k-ary relation tensor. The $k=2$ case is Eq. 46; $k=3$ gives a ternary relation (e.g., mediation); $k=4$ gives
+    analogy.
+  </div>
+</div>
+
+<h2 class="v4">14. The Negation Lattice</h2>
+
+<div class="eq v4" id="eq-49">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 49</span>
+    <span class="eq-name">Negation Involution</span>
+  </div>
+  <div class="eq-math">
+    $$ N : \mathbb{R}^{D} \to \mathbb{R}^{D}, \qquad N^2 = I $$
+  </div>
+  <div class="eq-desc">
+    Negation is an involution, not subtraction. Its $+1$ eigenspace holds self-negating concepts (L5 paradoxes);
+    its $-1$ eigenspace holds concepts with distinct negations (classical complements).
+  </div>
+</div>
+
+<div class="eq v4" id="eq-50">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 50</span>
+    <span class="eq-name">Negation Ladder</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    N_0 &: \text{flip the atomic bit} \\
+    N_1 &: \text{dualize the quantifier } (\forall \leftrightarrow \exists) \\
+    N_2 &: \text{dualize the property } (\text{stable} \leftrightarrow \text{unstable}) \\
+    N_3 &: \text{modal dual } (\Box \leftrightarrow \Diamond) \\
+    N_4 &: \text{reflective dual } (\text{believes} \leftrightarrow \text{disbelieves}) \\
+    N_5 &: \text{paraconsistent (adds rather than replaces)}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Per-level negation operators. $N_0$–$N_4$ are involutions; $N_5$ is paraconsistent and does not satisfy
+    $N_5^2 = I$ in general. The formal content of "the controller can hold both $c$ and $\neg c$ at L5".
+  </div>
+</div>
+
+<div class="eq v4" id="eq-51">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 51</span>
+    <span class="eq-name">Negation Closure</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{C}^{\neg} &= \bigcup_{c \in \mathcal{C}} \{ c, N(c) \} \\
+    \mathrm{neg}(c) &= \arg\min_{c' \in \mathcal{C},\, c' \neq c} \langle \phi(c),\, \phi(c') \rangle
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Negation closure of the concept field, plus nearest-neighbor computation of the negating concept. The
+    closest antipode in the embedding is the formal negation.
+  </div>
+</div>
+
+<h2 class="v4">15. Bidirectional Dictionary</h2>
+
+<div class="eq v4" id="eq-52">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 52</span>
+    <span class="eq-name">Bidirectional Functors</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    F &: \mathcal{C} \to \mathbb{R}^{64} \qquad \text{(semantic-to-tensor compiler)} \\
+    G &: \mathbb{R}^{64} \to \mathcal{C} \qquad \text{(tensor-to-concept decoder)}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    A pair of functors providing concept ↔ math in both directions. $F$ maps a concept to a compact 64-dimensional
+    descriptor; $G$ maps a descriptor back to the nearest concepts.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-53">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 53</span>
+    <span class="eq-name">Cycle Consistency Loss</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{L}_{\mathrm{cyc}} = {} & \mathbb{E}_{c \sim \mathcal{C}} \big\| c - G(F(c)) \big\|^{2} \\
+    & + \mathbb{E}_{x \sim \mathcal{D}} \big\| x - F(G(x)) \big\|^{2}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Loss enforcing that $F$ and $G$ are approximate inverses. Trained jointly on this loss; small
+    $\mathcal L_{\mathrm{cyc}}$ means concept → math → concept is close to the identity.
+  </div>
+</div>
+
+<h2 class="v4">16. The Reverse Calculus</h2>
+
+<div class="eq v4" id="eq-54">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 54</span>
+    <span class="eq-name">Concept Coefficient</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathrm{coeff}_F(c, t) = \left\langle \frac{\partial F}{\partial \phi}, \, \phi(c) \right\rangle
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    First-order attribution of functional $F$ to concept $c$ at time $t$. For any $F \in \{\Delta\Phi, \Delta^2\Phi,
+    \Delta^3\Phi, \mathcal J_{\mathrm{meta}}, V^\star\}$ and any concept $c$, this scalar gives the contribution
+    of $c$ to $F$.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-55">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 55</span>
+    <span class="eq-name">Sign Extraction</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{P}_F(t) &= \{ c \in \mathcal{C} : \mathrm{coeff}_F(c, t) > \epsilon \} \\
+    \mathcal{N}_F(t) &= \{ c \in \mathcal{C} : \mathrm{coeff}_F(c, t) < -\epsilon \} \\
+    \mathcal{S}_F(t) &= \{ c \in \mathcal{C} : |\mathrm{coeff}_F(c, t)| \le \epsilon \}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Partition of concepts by coefficient sign into positive (contributing), negative (draining), and stagnant
+    (near-zero) at time $t$. The counts $|\mathcal N_F|$ and $|\mathcal S_F|$ are the regression and stagnation
+    counts.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-56">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 56</span>
+    <span class="eq-name">Regression and Stagnation Index</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathrm{RI}_F(t) &= \sum_{c \in \mathcal{N}_F(t)} \mathrm{coeff}_F(c, t) \qquad \text{(regression index)} \\
+    \mathrm{SI}_F(t) &= |\mathcal{S}_F(t)| \qquad \text{(stagnation index)}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Aggregate the negative-coefficient and near-zero-coefficient concepts. $\mathrm{RI}_F < 0$ is the total
+    negative mass on $F$; $\mathrm{SI}_F$ is the number of concepts neither helping nor hurting.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-57">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 57</span>
+    <span class="eq-name">Concept Expansion</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    F(w) = \sum_{c} \mathrm{coeff}_F(c)\, w_c + \sum_{c, c'} \rho(c, c')\, w_c\, w_{c'} + O(w^3)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Taylor expansion of $F$ in concept weights $w$ up to second order. The linear term is the concept coefficient
+    sum; the quadratic term couples concepts through the relation operator.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-58">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 58</span>
+    <span class="eq-name">Reverse Problem</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    w^{\star} = \arg\max_{w} \Big\{ F(w) - \beta \|w - w_0\|_2^2 \Big\}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Regularized quadratic program for optimal concept weights. In the linear case ($\rho = 0$) the solution is
+    $w_c^\star = w_{0,c} + \mathrm{coeff}_F(c)/(2\beta)$; with $\rho \ne 0$ the solution couples concepts.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-59">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 59</span>
+    <span class="eq-name">Reverse Attribution</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{R}^{\star}(t) = \arg\min_{S \subset \mathcal{C},\, |S| \le k} \sum_{c \in S} \mathrm{coeff}_{\Delta^2\Phi}(c, t)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Top-$k$ responsible concepts for a regression event: the concepts whose removal (or negation) would most
+    improve $\Delta^2\Phi$. Trivially the top-$k$ most negative coefficients; with $\rho \ne 0$ it is a
+    maximum-weight $k$-subgraph problem.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-60">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 60</span>
+    <span class="eq-name">Stagnation Detector</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{S}^{\star}(t_0, t_1) = \Big\{ c \in \mathcal{C} : \tfrac{1}{t_1 - t_0}\sum_{t=t_0}^{t_1} \mathbb{1}[|\mathrm{coeff}_{\Delta\Phi}(c, t)| \le \epsilon] > 0.7 \Big\}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Concepts whose coefficient on $\Delta\Phi$ is near zero for more than 70% of a time window. Stagnant
+    concepts are candidates for probe, replacement, or retirement.
+  </div>
+</div>
+
+<h2 class="v4">17. The Final Equation v4.0</h2>
+
+<div class="eq v4" id="eq-61">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 61</span>
+    <span class="eq-name">v4 Reflexive Bellman Operator</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    (\mathcal{T}_{\mathrm{ref}}^{(4)} V)(s, c) = {} & \max_a \Big[ r(s, a; \Phi(s, c)) + \gamma\,\mathbb{E}[V(s', c')] \Big] \\
+    & + \Lambda(\theta; V, c)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Bellman backup indexed by state <em>and</em> concept field. The self-evaluation term $\Lambda(\theta;V,c)$ now
+    depends on the concept field $c$.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-62">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 62</span>
+    <span class="eq-name">v4 Reward</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    r(s, a; \Phi) = {} & \sum_{c \in \mathcal{C}} \mathrm{coeff}_r(c; s, a)\, c(s) \\
+    & + \sum_{c, c'} \rho(c, c')\, c(s)\, c'(s)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Reward realized through the concept field's own bilinear form. The first term is linear in concepts; the
+    second is quadratic through the relation algebra.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-63">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 63</span>
+    <span class="eq-name">v4 Fixed Point</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    V^{\star}(s, c) = \mathcal{T}_{\mathrm{ref}}^{(4)} V^{\star}(s, c)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Fixed point of the v4 reflexive Bellman operator. Under the contraction condition of Eq. 28 on the
+    self-coupling, $V^\star(s,c)$ exists and is unique.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-64">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 64</span>
+    <span class="eq-name">v4 Final Equation</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \Phi^{\star}(s; \theta^{\star}) = {} & \mathbb{E}_{\tau \sim \pi_{\theta^{\star}}} \Bigg[ \sum_{t=1}^{H} \gamma^{t-1}\sigma_r \Big( \Delta\Psi_t + \lambda\Delta^2\Psi_t \\
+    & + \kappa\Delta^3\Psi_t + \Psi^{\mathrm{meta}}_t \Big) \Bigg] + \Lambda_{\mathrm{concept}}(\theta^{\star})
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Combined final equation for v4.0. Subsumes the v1.0 objective, the v2.0 meta-objective, the v3.0 jerk, and
+    the v4.0 reflexive coupling — plus a concept-field self-evaluation term $\Lambda_{\mathrm{concept}}$.
+  </div>
+</div>
+
+<div class="eq v4" id="eq-65">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 65</span>
+    <span class="eq-name">v4 Global Constraints</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    & \text{(reflexivity)} \quad \theta^{\star} = \mathcal{T}_{\mathrm{ref}}^{(4)}(\theta^{\star}) \\
+    & \text{(contraction)} \quad \Big\| \frac{\partial B_{\mathrm{self}}}{\partial\theta} \Big\|_F \le \epsilon < 1 \\
+    & \text{(cycle)} \quad \mathcal{L}_{\mathrm{cyc}}(F, G) \le \delta_{\mathrm{cyc}}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Three global constraints on the v4.0 optimization: reflexivity (the fixed point condition), contraction
+    (guaranteeing unique existence), and cycle consistency (the bidirectional compiler identity). The controller
+    cannot be optimal unless all three hold.
+  </div>
+</div>
+
+<h3 class="v4">17.1 Reference implementation (concept field)</h3>
+
+<pre><code>class ConceptField:
+    """The paper's vocabulary embedded in a six-axis hyperspatial space."""
+
+    EP = ("empirical", "deductive", "inductive", "abductive",
+          "intuitive", "reflexive", "constructive", "tacit")
+    ON = ("substance", "process", "property", "relation",
+          "structure", "field", "meta-structure")
+    LO = (0, 1, 2, 3, 4, 5)
+    CY = ("sensor", "effector", "setpoint", "controller",
+          "feedback", "homeostat", "variety-reducer", "variety-amplifier")
+    ME = ("measure", "build", "consolidate", "probe", "ship",
+          "abstract", "reuse", "prune", "compound", "regulate")
+    MA = ("scalar", "vector", "matrix", "tensor", "operator",
+          "field", "fixed-point", "category", "functor", "natural-transformation")
+
+    def __init__(self, residual_dim=512, seed=0):
+        self.rng = np.random.default_rng(seed)
+        self.residual_dim = residual_dim
+        self.block_dims = [len(self.EP), len(self.ON), len(self.LO),
+                           len(self.CY), len(self.ME), len(self.MA)]
+        self.D = sum(self.block_dims) + residual_dim
+        self._concepts = {}
+
+    def register(self, name, ep, on, lo, cy, me, ma, residual=None):
+        vec = np.zeros(self.D, dtype=np.float32)
+        idx = 0
+        vec[idx + self.EP.index(ep)] = 1.0; idx += len(self.EP)
+        vec[idx + self.ON.index(on)] = 1.0; idx += len(self.ON)
+        vec[idx + self.LO.index(lo)] = 1.0; idx += len(self.LO)
+        vec[idx + self.CY.index(cy)] = 1.0; idx += len(self.CY)
+        vec[idx + self.ME.index(me)] = 1.0; idx += len(self.ME)
+        vec[idx + self.MA.index(ma)] = 1.0; idx += len(self.MA)
+        if residual is None:
+            residual = self.rng.normal(0, 0.1, self.residual_dim).astype(np.float32)
+        vec[idx:] = residual
+        self._concepts[name] = vec
+        return vec
+
+    def __getitem__(self, name):
+        return self._concepts[name]
+
+    def names(self):
+        return list(self._concepts.keys())
+
+    def bind(self, c1, c2):
+        v1, v2 = self[c1], self[c2]
+        return np.fft.irfft(np.fft.rfft(v1) * np.fft.rfft(v2), n=self.D).astype(np.float32)
+
+    def unbind(self, composite, c2):
+        v2 = self[c2]
+        return np.fft.irfft(np.fft.rfft(composite) /
+                            (np.fft.rfft(v2) + 1e-8), n=self.D).astype(np.float32)</code></pre>
+
+<pre><code>class RelationAlgebra:
+    """Bilinear relation algebra on the concept field."""
+
+    def __init__(self, field, rank=32, seed=1):
+        self.field = field
+        rng = np.random.default_rng(seed)
+        self.L = rng.normal(0, 0.05, (field.D, rank)).astype(np.float32)
+        self.S = np.zeros((field.D, field.D), dtype=np.float32)
+        self.b = 0.0
+
+    def rho(self, c1, c2):
+        v1, v2 = self.field[c1], self.field[c2]
+        return float(v1 @ self.L @ self.L.T @ v2 + v1 @ self.S @ v2 + self.b)
+
+    def synergy(self, c1, c2):  return max(0.0, self.rho(c1, c2))
+    def tension(self, c1, c2):  return max(0.0, -self.rho(c1, c2))
+
+    def all_pairs(self):
+        names = self.field.names()
+        R = np.zeros((len(names), len(names)), dtype=np.float32)
+        for i, ci in enumerate(names):
+            for j, cj in enumerate(names):
+                R[i, j] = self.rho(ci, cj)
+        return names, R
+
+
+class BidirectionalCompiler(nn.Module):
+    """F: concept -> R^64, G: R^64 -> concept, trained with cycle consistency."""
+
+    def __init__(self, field, hidden=512, descriptor=64):
+        super().__init__()
+        self.field = field
+        self.F = nn.Sequential(nn.Linear(field.D, hidden), nn.GELU(),
+                               nn.Linear(hidden, hidden), nn.GELU(),
+                               nn.Linear(hidden, descriptor))
+        self.G = nn.Sequential(nn.Linear(descriptor, hidden), nn.GELU(),
+                               nn.Linear(hidden, hidden), nn.GELU(),
+                               nn.Linear(hidden, field.D))
+
+    def cycle_loss(self, names, descriptor_samples=None):
+        V = torch.stack([torch.tensor(self.field[n], dtype=torch.float32) for n in names])
+        M = self.F(V)
+        V_hat = self.G(M)
+        loss = float(torch.mean(torch.norm(V - V_hat, dim=1) ** 2))
+        if descriptor_samples is not None:
+            X = torch.tensor(descriptor_samples, dtype=torch.float32)
+            loss += float(torch.mean(torch.norm(X - self.F(self.G(X)), dim=1) ** 2))
+        return loss
+
+
+class ReverseCalculus:
+    """Forward: concept -> coefficient. Reverse: coefficient -> concept."""
+
+    def __init__(self, field):
+        self.field = field
+
+    def forward_coefficients(self, functional_grad):
+        g = np.asarray(functional_grad, dtype=np.float32)
+        return {n: float(g @ self.field[n]) for n in self.field.names()}
+
+    def sign_extract(self, functional_grad, eps=0.01):
+        c = self.forward_coefficients(functional_grad)
+        return {
+            "positive": {k: v for k, v in c.items() if v > eps},
+            "negative": {k: v for k, v in c.items() if v < -eps},
+            "stagnant": {k: v for k, v in c.items() if abs(v) <= eps},
+        }
+
+    def reverse_attribution(self, functional_grad, k=10):
+        c = self.forward_coefficients(functional_grad)
+        return sorted([(n, v) for n, v in c.items() if v < 0], key=lambda x: x[1])[:k]</code></pre>
+
+<!-- ==================== PART V ==================== -->
+<div class="pagebreak"></div>
+<div class="part v5"><span class="num">Part V</span>Instrumented Layer <span class="part-sub">· v5.0</span></div>
+
+<h2 class="v5">18. From Equations to Observability</h2>
+
+<p>
+  The v4.0 controller manipulates a concept field and returns a fixed point. What it does not yet do is
+  <em>show its work</em>. A controller that cannot be inspected is a controller that cannot be diagnosed.
+  v5.0 closes that gap by making observability a first-class layer: every scalar, tensor, and concept that the
+  previous layers produce is collected into a single diagnostic vector, and every diagnostic vector is projected
+  through a visualization operator into a fixed catalogue of chart types. This text edition catalogues the
+  mathematics; the figures themselves live in the companion document (see §21).
+</p>
+
+<div class="eq v5" id="eq-66">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 66</span>
+    <span class="eq-name">Diagnostic Vector</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \delta_t = \big[\, & \Phi_t,\ \Delta\Phi_t,\ \Delta^2\Phi_t,\ \Delta^3\Phi_t,\ \eta_t,\ O_t,\ R^{\mathrm{opt}}_t, \\
+    & \mathrm{CE}_t,\ \mathrm{Hack}_t,\ \mathrm{Viol}_t,\ s_{\mathrm{debt},t},\ \phi_t,\ \mathrm{NFL}_t,\ \mathrm{RI}_t \,\big]^{\top} \in \mathbb{R}^{14}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Fourteen-dimensional diagnostic vector — the minimal sufficient statistic of the entire stack. Reading it tells
+    the controller what is happening to capability, where it sits in the phase diagram, how much future room
+    remains, whether its own estimates are trustworthy, what its objective currently weights, and whether the
+    current trajectory is net-positive or net-negative.
+  </div>
+</div>
+
+<div class="eq v5" id="eq-67">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 67</span>
+    <span class="eq-name">Visualization Operator</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \Pi : \mathbb{R}^{14} \to \mathcal{V}, \qquad \mathcal{V} = \big\{ \text{traj}, \text{phase}, \text{manifold}, \text{matrix}, \text{bar}, \text{jerk}, \text{drift}, \text{cyc}, \text{ladder}, \text{machine}, \text{volume} \big\}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Projection from the diagnostic vector to a tuple of named chart types. Each chart is a two-dimensional
+    projection of $\delta_t$ using a fixed encoding; the eleven chart types correspond to the eleven figures in
+    the companion document.
+  </div>
+</div>
+
+<div class="eq v5" id="eq-68">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 68</span>
+    <span class="eq-name">Visual Information Term</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathrm{VisInfo}(\Pi(\delta_t)) = \sum_{k \in \mathcal{V}} \omega_k \, \mathrm{Edge}_k(V_k)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Scalar reading of the charts for feedback. $\mathrm{Edge}_k$ extracts the chart's diagnostic edge: slope sign
+    for trajectory charts, signed distance to nearest region boundary for phase charts, row-sum sign for matrix
+    charts, fraction of negative coefficients for bar charts. $\mathrm{VisInfo}$ says whether the visualization is
+    telling a good story or a bad one.
+  </div>
+</div>
+
+<h2 class="v5">19. The Final Equation v5.0</h2>
+
+<div class="eq v5" id="eq-69">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 69</span>
+    <span class="eq-name">v5 Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}_{v5}(\theta, \psi) = {} & \mathcal{J}_{\mathrm{meta}}(\theta, \psi) \\
+    & + \eta_{\mathrm{vis}} \cdot \mathrm{VisInfo}\big(\Pi(\delta_t)\big) \\
+    & + \mathcal{L}_{\mathrm{cyc}}(F, G) + \mathcal{L}_{\mathrm{ref}}(\theta)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The v5.0 objective. Adds visual information, cycle consistency, and reflexive loss to the v2.0 meta-objective.
+    The controller does not merely compute; it looks at what it computed.
+  </div>
+</div>
+
+<div class="eq v5" id="eq-70">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 70</span>
+    <span class="eq-name">v5 Global Constraints</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    & \text{(reflexivity)} \quad \theta^{\star} = \mathcal{T}_{\mathrm{ref}}^{(4)}(\theta^{\star}) \\
+    & \text{(contraction)} \quad \big\| \partial B_{\mathrm{self}} / \partial \theta \big\|_F \le \epsilon < 1 \\
+    & \text{(cycle)} \quad \mathcal{L}_{\mathrm{cyc}}(F, G) \le \delta_{\mathrm{cyc}} \\
+    & \text{(observability)} \quad \delta_t \in \mathrm{range}(\text{all figures}) \\
+    & \text{(visual consistency)} \quad \Pi(\delta_t) \text{ and } \mathrm{VisInfo}(\Pi(\delta_t)) \text{ agree in sign}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Five constraints on the v5.0 optimization. The first three are inherited from v4.0; the last two are new to
+    v5.0 and require that every diagnostic vector be renderable through all eleven figures and that the visual
+    reading agree in sign with the numeric summary.
+  </div>
+</div>
+
+<h2 class="v5">20. What v5.0 Changes and What It Does Not</h2>
+
+<p>
+  The v5.0 additions are procedural, not conceptual. The objective (Eq. 5), the meta-objective (Eq. 9), the
+  reflexive potential (Eq. 25), the concept field (Eq. 40), the relation algebra (Eq. 46), the negation lattice
+  (Eq. 49), the bidirectional dictionary (Eq. 52), and the reverse calculus (Eq. 54) are all unchanged from
+  v1–v4. What changes is that the controller now carries, at every step, an explicit diagnostic vector, an
+  explicit chart catalogue, and an explicit visual reading — and the governor can override based on what the
+  figures show.
+</p>
+
+<div class="callout v5">
+  <span class="label">The v5.0 reading</span>
+  The controller does not merely compute; it <em>looks at what it computed</em>. Every figure in the companion
+  document is a projection of the same diagnostic vector $\delta_t$. Reading them together is equivalent to
+  reading the controller's mind.
+</div>
+
+<h2 class="v5">21. Companion Visualization Document</h2>
+
+<div class="companion">
+  <span class="label">Figures deferred</span>
+  The eleven figures that render the most load-bearing parameters of this framework are <strong>not included in
+  this text edition</strong>. They live in a separate companion file, <code>final-equation-v5-figures.html</code>,
+  which will be built from the same diagnostic vector $\delta_t$ and the same equation numbers used above.
+  <br><br>
+  The companion document will contain:
+  <br><br>
+  <strong>Figure 1</strong> — Capability trajectories across the five policies (Eq. 5, Table 4.2)<br>
+  <strong>Figure 2</strong> — Phase diagram of capability explosion (Eq. 36, Eq. 37)<br>
+  <strong>Figure 3</strong> — Hyperspatial concept field projection (Eq. 40, Eq. 42)<br>
+  <strong>Figure 4</strong> — Concept-relation matrix (Eq. 46, Table 13.1)<br>
+  <strong>Figure 5</strong> — Reverse-calculus attributions (Eq. 54, Eq. 59)<br>
+  <strong>Figure 6</strong> — The jerk triple $\Delta\Phi$, $\Delta^2\Phi$, $\Delta^3\Phi$ (Eq. 22)<br>
+  <strong>Figure 7</strong> — Meta-parameter drift $\phi_t$ (Eq. 14, Eq. 15)<br>
+  <strong>Figure 8</strong> — Cycle-consistency convergence (Eq. 53)<br>
+  <strong>Figure 9</strong> — The L0–L5 logical ladder and projections (Eq. 41, Eq. 50)<br>
+  <strong>Figure 10</strong> — Governor state machine (Eq. 18, Eq. 20)<br>
+  <strong>Figure 11</strong> — Option volume and curvature (Eq. 31, Eq. 32)
+  <br><br>
+  <em>This text edition is the reference for all equation numbers, names, and descriptions. The companion
+  figures document will cite the numbers used here.</em>
+</div>
+
+<!-- ==================== PART VI ==================== -->
+<div class="pagebreak"></div>
+<div class="part v6"><span class="num">Part VI</span>Thermodynamic &amp; Temporal-Economic Layer <span class="part-sub">· v6.0</span></div>
+
+<h2 class="v6">22. From Observation to Economy</h2>
+
+<p>
+  The v5.0 controller sees its own diagnostic vector and can read its own figures. What it still cannot do is
+  answer the three questions every capability explosion must eventually face. <em>What does capability
+  cost?</em> Every gain is paid for in resource, erasure, and dissipation, yet the framework has no balance law
+  that says where the payment comes from. <em>Can the future self be trusted to pay?</em> The explosion gate
+  commits successors to debt service, but the meta-controller’s own weights $\phi_t$ drift (Eq. 15), so the
+  self that promised is not the self that pays. <em>Are the forecasts honest?</em> The option value of Eq. 19
+  is a self-reported expectation, and nothing in the stack would punish over-optimism. v6.0 gives the
+  instrumented stack a <strong>physics</strong> and a <strong>temporal economy</strong> that close all three
+  gaps: capability becomes a thermodynamic quantity with a first-law ledger, a Landauer floor on forgetting,
+  and a Carnot ceiling on fast extraction; the controller’s successive selves become players of a
+  commitment game whose solution concept is equilibrium, not assumption; and the framework’s forecasts
+  become prices on an internal futures market where calibration error is arbitrage. Nothing from v1.0–v5.0 is
+  demoted — every new equation below composes with the numbered catalogue exactly as it stands.
+</p>
+
+<div class="callout v6">
+  <span class="label">The v6.0 reading</span>
+  The controller does not merely compute (v1.0–v4.0), nor merely look at what it computed (v5.0). It now
+  <em>pays</em> for what it computed, <em>contracts</em> with its future self over who pays next, and
+  <em>publishes prices</em> for its own forecasts — and the ledger, the equilibrium, and the market all punish
+  a controller that lies to itself.
+</div>
+
+<h2 class="v6">23. The Thermodynamic Layer</h2>
+
+<p>
+  v5.0 instrumented <em>what</em> the stack produces. The thermodynamic layer instruments <em>what the
+  production costs</em>. The correspondence is fixed by the dictionary below: every physical quantity maps to
+  an object the previous versions already defined, so the physics adds no new primitives — only laws the
+  existing primitives must obey.
+</p>
+
+<table>
+  <caption>Table 23.1 — The thermodynamic dictionary of v6.0. No new primitives: each physical quantity is identified with an object already in the catalogue.</caption>
+  <thead>
+    <tr><th style="width:26%">Physical quantity</th><th style="width:46%">Framework object</th><th>Defined</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Internal energy</strong> $\mathcal{U}_t$</td><td>Realized potential plus latent option value</td><td>Eq. 71</td></tr>
+    <tr><td><strong>Entropy</strong> $\mathcal{S}_t$</td><td>Spectral entropy of the relation operator (Eq. 46)</td><td>Eq. 72</td></tr>
+    <tr><td><strong>Temperature</strong> $T_t$</td><td>Entropy of the strategy mixture (Eq. 13)</td><td>Eq. 73</td></tr>
+    <tr><td><strong>Free energy</strong> $\mathcal{F}_t$</td><td>Capability actually available to do work</td><td>Eq. 74</td></tr>
+    <tr><td><strong>Work</strong> $W_t$</td><td>Capability gain $\Delta\tilde{\Phi}$ (Eq. 5, Eq. 9)</td><td>Eq. 75</td></tr>
+    <tr><td><strong>Heat</strong> $Q_t$</td><td>Exploration dissipation $T_t\,\Delta\mathcal{S}_t$</td><td>Eq. 75</td></tr>
+    <tr><td><strong>Erasure cost</strong></td><td>Landauer floor on retiring metrics and pruning concepts (Eq. 16, Eq. 60)</td><td>Eq. 76</td></tr>
+    <tr><td><strong>Efficiency ceiling</strong></td><td>Carnot bound on EXPLOIT_FAST (Eq. 18, Eq. 35)</td><td>Eq. 77</td></tr>
+    <tr><td><strong>Perpetuum mobile</strong></td><td>A nonzero ledger residual — impossible, therefore a hack</td><td>Eq. 78</td></tr>
+  </tbody>
+</table>
+
+<div class="eq v6" id="eq-71">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 71</span>
+    <span class="eq-name">Capability Internal Energy</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{U}_t \;=\; \tilde{\Phi}(x_t, m_t) \;+\; \nu\, O^{\mathrm{future}}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    Total capability energy at epoch $t$: the realized extended potential (Eq. 11) plus the latent option
+    value (Eq. 19) weighted by the future-value weight $\nu$ of the meta-objective. Actualized work plus
+    storable work — the analogue of internal energy in the dictionary of Table 23.1. (Calligraphic
+    $\mathcal{U}_t$ is distinct from the epistemic uncertainty $U_t$ of Eq. 10.)
+  </div>
+</div>
+
+<div class="eq v6" id="eq-72">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 72</span>
+    <span class="eq-name">Concept-Field Entropy</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{S}_t \;=\; -\,\mathrm{tr}\!\left( \hat{M}_t \,\ln\, \hat{M}_t \right), \qquad \hat{M}_t = \frac{M_t}{\mathrm{tr}(M_t)}
+    $$
+  </div>
+  <div class="eq-desc">
+    Von Neumann (spectral) entropy of the normalized relation operator of Eq. 46. High entropy means structure
+    is spread across many equally strong relations — a diffuse, uncommitted concept field; low entropy means
+    structure has crystallized into dominant relation modes. Operationally, the epistemic uncertainty $U_t$ of
+    Eq. 10 enters as an additive component. This is the disorder the controller must pay temperature to carry.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-73">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 73</span>
+    <span class="eq-name">Capability Temperature</span>
+  </div>
+  <div class="eq-math">
+    $$
+    T_t \;=\; -\sum_{r \in \mathcal{R}} \pi_t(r)\,\ln \pi_t(r), \qquad \frac{\partial \mathcal{S}_t}{\partial \mathcal{U}_t} \;=\; \frac{1}{T_t}
+    $$
+  </div>
+  <div class="eq-desc">
+    The temperature of the controller is the entropy of its own strategy mixture $\pi_t$ over the portfolio
+    $\mathcal{R}$ (Eq. 13). A committed, exploiting controller is cold — all mass on one regime, the frozen
+    phase of Eq. 37; a probing, diversified controller is hot. The second identity is the thermodynamic
+    identification: at temperature $T_t$, a unit of capability energy raises the field’s disorder by
+    $1/T_t$. The meta-controller’s regime schedule thereby becomes an annealing schedule, and the v3.0
+    phase diagram acquires the axis it lacked — the frozen phase is the $T_t \to 0$ limit; the debt-percolation
+    collapse is the uncontrolled-heat limit.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-74">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 74</span>
+    <span class="eq-name">Capability Free Energy</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{F}_t \;=\; \mathcal{U}_t \;-\; T_t\,\mathcal{S}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    Only free energy does work. A high-energy, high-entropy state — many open options, diffuse concept
+    structure — cannot act; acting requires committing, and committing is cooling. Under this reading
+    CONSOLIDATE lowers $\mathcal{S}_t$ (it crystallizes structure, converting latent heat into free energy),
+    PROBE raises $T_t$, EXPLOIT_FAST extracts work, and COMPOUND_TOOL stores it: the v1.0 flywheel of
+    Table 4.3 (CONSOLIDATE → BUILD_TOOL → MONETIZE → SHIP_CORE) is a thermodynamic cycle — heat, extract,
+    cool, store — not a lucky policy artifact. This is the central object of v6.0.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-75">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 75</span>
+    <span class="eq-name">Capability Balance Law</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{U}_{t+1} - \mathcal{U}_t \;=\; W^{\mathrm{in}}_t \;-\; W^{\mathrm{out}}_t \;-\; T_t\,\Delta\mathcal{S}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    The first law of capability: every transition closes a ledger. Work in $W^{\mathrm{in}}_t$ is resource
+    converted into capability (the leverage terms of §3); work out $W^{\mathrm{out}}_t$ is debt service,
+    verification, and erasure spend; $T_t\,\Delta\mathcal{S}_t$ is the heat dissipated by exploration at the
+    current temperature. The identity is falsifiable — which is the point: it defines the auditable residual
+    of Eq. 78.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-76">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 76</span>
+    <span class="eq-name">Landauer Erasure Floor</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \Delta s_{\mathrm{res},t} \;\ge\; T_t\,\ln 2 \;\cdot\; I^{\mathrm{erased}}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    The minimum price of forgetting. Retiring a metric (Eq. 16), pruning a stagnant concept (Eq. 60), or
+    consolidating a debt ledger erases $I^{\mathrm{erased}}_t$ bits, and no bit leaves for free: the resource
+    cost is at least the Landauer price (the resource-energy conversion factor is absorbed into $T_t$). This is
+    why the debt-cliff exponent $p \ge 2$ of Eq. 4 cannot be negotiated away, why CONSOLIDATE must spend
+    resource, and why a successor cannot silently clean up a predecessor’s QUICK_HACK: the v2.0 admission
+    and retirement loops inherit a thermodynamic minimum, not merely a heuristic threshold.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-77">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 77</span>
+    <span class="eq-name">Carnot Efficiency Ceiling</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \Delta\tilde{\Phi}_t \;\le\; \eta_C\,\Delta s_{\mathrm{res},t}, \qquad \eta_C \;=\; 1 - \frac{T^{\mathrm{cold}}_t}{T^{\mathrm{hot}}_t}
+    $$
+  </div>
+  <div class="eq-desc">
+    No extraction beats Carnot. A fast capability gain runs as a heat engine between the hot reservoir of
+    exploration ($T^{\mathrm{hot}}_t$, the probing temperature that discovered the opportunity) and the cold
+    reservoir of committed exploitation ($T^{\mathrm{cold}}_t$). This is the hard physical ceiling the
+    explosion gate (Eq. 18) and the safe corridor (Eq. 35) lacked: inside the corridor, EXPLOIT_FAST is bounded
+    by $\eta_C$, and a claimed acceleration above the Carnot line is not an explosion — it is a measurement
+    error or a hack, and the governor treats it as such.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-78">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 78</span>
+    <span class="eq-name">Ledger Residual (Conservation Audit)</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \varepsilon^{\mathrm{ledger}}_t \;=\; \big( \mathcal{U}_{t+1} - \mathcal{U}_t \big) - W^{\mathrm{in}}_t + W^{\mathrm{out}}_t + T_t\,\Delta\mathcal{S}_t, \qquad \big| \varepsilon^{\mathrm{ledger}}_t \big| > \varepsilon^{\star} \;\Rightarrow\; \mathrm{Hack\ alarm}
+    $$
+  </div>
+  <div class="eq-desc">
+    The second law as an intrusion detector. The v2.0 hack detector (Eq. 16) was statistical; the v6.0 audit is
+    physical: a farmed metric, a forged signal, or a gamed telemetry channel breaks conservation of capability
+    energy. The residual cannot be hidden, because it is defined over the same diagnostic vector $\delta_t$
+    (Eq. 66) that the v5.0 figures already render — a perpetuum mobile in Figure 13 is a visible crime.
+  </div>
+</div>
+
+<h2 class="v6">24. The Temporal Economy: Selves, Curiosity, and the Internal Market</h2>
+
+<p>
+  The thermodynamic layer prices capability in <em>physical</em> units. The temporal economy prices it in
+  <em>time</em>: the present self borrows capability from its successors at a curiosity rate, promises repayment
+  through the debt-service stream, and backs the promise with commitment devices; and every forecast it makes
+  about its own future is quoted on an internal market where mispricing is someone else’s profit.
+</p>
+
+<table>
+  <caption>Table 24.1 — The economic dictionary of v6.0.</caption>
+  <thead>
+    <tr><th style="width:26%">Economic object</th><th style="width:46%">Framework object</th><th>Defined</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Interest rate</strong></td><td>Compound curiosity rate $\iota_t$ on effective horizon $H^{\mathrm{eff}}_t$</td><td>Eq. 79</td></tr>
+    <tr><td><strong>Player</strong></td><td>Temporal self holding weights $\phi_t$</td><td>Eq. 80</td></tr>
+    <tr><td><strong>Equilibrium</strong></td><td>Markov-perfect equilibrium of $\Gamma^{\mathrm{self}}$ (strengthened fixed point)</td><td>Eq. 81</td></tr>
+    <tr><td><strong>Contract</strong></td><td>Self-enforcing plan: $D^{\mathrm{dev}}_t \le \delta_{\mathrm{commit}}$</td><td>Eq. 81</td></tr>
+    <tr><td><strong>Commitment device</strong></td><td>Bounded modification of $B_{\mathrm{self}}(\theta)$</td><td>Eq. 26, Eq. 81</td></tr>
+    <tr><td><strong>Security / claim</strong></td><td>Claim on $\tilde{\Phi}_{t+h} \ge \theta$</td><td>Eq. 82</td></tr>
+    <tr><td><strong>Price</strong></td><td>Strictly-proper market probability $p_t(\mathcal{E}_h)$</td><td>Eq. 82</td></tr>
+    <tr><td><strong>Arbitrage</strong></td><td>Calibration error $\mathrm{CE}_t$</td><td>Eq. 83</td></tr>
+    <tr><td><strong>Borrowing position</strong></td><td>Successor-funded share $\mathcal{B}_t$ of the plan</td><td>Eq. 84</td></tr>
+  </tbody>
+</table>
+
+<div class="eq v6" id="eq-79">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 79</span>
+    <span class="eq-name">Compound Curiosity Rate</span>
+  </div>
+  <div class="eq-math">
+    $$
+    H^{\mathrm{eff}}_t = \frac{1}{1-\gamma_t}, \qquad \iota_t = \gamma_t^{-1} - 1
+    $$
+  </div>
+  <div class="eq-desc">
+    The discount $\gamma$ is promoted from constant to control variable — it joins the meta-parameter vector
+    $\phi_t$ of Eq. 14. The effective horizon $H^{\mathrm{eff}}_t$ is how far the controller can see; the
+    curiosity rate $\iota_t$ is the internal price at which the present self borrows capability from its
+    successors. Lowering $\gamma_t$ is raising the interest rate on its own future. The long run that v2.0
+    merely weighted is now a priced, adjustable quantity — the multi-horizon economics the explosion gate
+    always implied but never stated.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-80">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 80</span>
+    <span class="eq-name">Intra-Agent Self-Game</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \Gamma^{\mathrm{self}} \;=\; \Big\langle\, \{\mathrm{self}_t\}_{t=0}^{H},\;\; \{a_t\},\;\; \big\{ \mathcal{J}_{v5}(\,\cdot\,;\,\phi_t) \big\}_{t=0}^{H} \,\Big\rangle
+    $$
+  </div>
+  <div class="eq-desc">
+    Each temporal self is a player holding the then-current weights $\phi_t$; because the meta-update of
+    Eq. 15 drifts the weights, successive selves are distinct agents with aligned but non-identical
+    objectives. The v3.0 reflexive fixed point required the controller to be consistent with itself at one
+    instant; it did not require the sequence of selves to form a self-enforcing plan — a plan the next self
+    will actually keep. $\Gamma^{\mathrm{self}}$ is the game in which that requirement is stated.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-81">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 81</span>
+    <span class="eq-name">Time-Consistency (Self-Enforcing Plan)</span>
+  </div>
+  <div class="eq-math">
+    $$
+    D^{\mathrm{dev}}_t \;=\; \max_{a'} Q_t(s_t, a') \;-\; Q_t(s_t, a^{\star}_t) \;\le\; \delta_{\mathrm{commit}} \qquad \text{for every reachable future self}
+    $$
+  </div>
+  <div class="eq-desc">
+    A plan is time-consistent iff no future self can profit by more than the commitment floor
+    $\delta_{\mathrm{commit}}$ from deviating. This strengthens the reflexive fixed point (Eq. 27, Eq. 39,
+    Eq. 63) from static consistency to a Markov-perfect equilibrium of $\Gamma^{\mathrm{self}}$: the fixed
+    point must also be an equilibrium, or it is only a hope. Commitment devices are bounded modifications of
+    the self-coupling $B_{\mathrm{self}}(\theta)$ (Eq. 26) that shrink the successor’s deviation gain —
+    the first constructive use of the reflexive tensor: not merely to be self-consistent, but to bind
+    one’s successors.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-82">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 82</span>
+    <span class="eq-name">Internal Futures Market</span>
+  </div>
+  <div class="eq-math">
+    $$
+    p_t(\mathcal{E}_h) \;\in\; (0,1), \qquad \mathcal{E}_h = \big\{ \tilde{\Phi}_{t+h} \ge \theta \big\}, \qquad p_t(\mathcal{E}_h) \;\longmapsto\; O^{\mathrm{future}}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    Claims on future capability are priced by module-agents competing under a strictly proper (logarithmic)
+    scoring rule, settled by the realized indicator $\mathbb{1}[\mathcal{E}_h]$. The market price replaces the
+    raw self-reported expectation inside the option value of Eq. 19: a price is a forecast that cost someone
+    something to make. The market’s implied volatility is the missing scalar reading of the option-space
+    geometry of Eq. 32 — diverging trajectories (negative Ricci) price as expensive future options;
+    converging ones price as cheap.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-83">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 83</span>
+    <span class="eq-name">No-Arbitrage Calibration Link</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathrm{CE}_t \;=\; 0 \;\Longleftrightarrow\; \text{no internal arbitrage}, \qquad \mathrm{CE}_t > 0 \;\Rightarrow\; \text{capture or correct}
+    $$
+  </div>
+  <div class="eq-desc">
+    Calibration error (the $\mathrm{CE}_t$ penalized by Eq. 9) is internal arbitrage: someone inside the
+    market is mispricing the controller’s own future, and the meta-controller must either correct the
+    forecast or capture the arbitrage as revenue. The v2.0 penalty term becomes a market-making mechanism —
+    the controller’s honesty about its own future is enforced by traders who profit from its
+    over-optimism.
+  </div>
+</div>
+
+<h2 class="v6">25. The Final Equation v6.0</h2>
+
+<div class="eq v6" id="eq-84">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 84</span>
+    <span class="eq-name">v6 Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}_{v6}(\theta, \psi) = {} & \mathcal{J}_{v5}(\theta, \psi) \\
+    & + \varpi\,\Delta\mathcal{F}_t \\
+    & - \iota_t\,\mathcal{B}_t \\
+    & + \Theta\,\big( \delta_{\mathrm{commit}} - D^{\mathrm{dev}}_t \big)
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The v6.0 objective. Adds the free-energy flow $\Delta\mathcal{F}_t$ (prefer gains that survive the
+    temperature tax); the borrowing charge $\iota_t\,\mathcal{B}_t$, where
+    $\mathcal{B}_t = \sum_{h=1}^{H^{\mathrm{eff}}_t} \gamma_t^{h}\, D^{\mathrm{service}}_{t+h}$ is the
+    successor-funded share of the plan, so the present self now pays interest to its successors at the
+    curiosity rate of Eq. 79; and a robustness bonus for self-enforcing plans — the further the
+    successor’s deviation gain sits below the commitment floor, the more trustworthy the trajectory. The
+    controller no longer only seeks capability; it seeks capability that is thermodynamically paid for,
+    contractually backed, and honestly priced.
+  </div>
+</div>
+
+<div class="eq v6" id="eq-85">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 85</span>
+    <span class="eq-name">v6 Global Constraints</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    & \text{(reflexivity)} \quad \theta^{\star} = \mathcal{T}_{\mathrm{ref}}^{(4)}(\theta^{\star}) \\
+    & \text{(contraction)} \quad \big\| \partial B_{\mathrm{self}} / \partial \theta \big\|_F \le \epsilon < 1 \\
+    & \text{(cycle)} \quad \mathcal{L}_{\mathrm{cyc}}(F, G) \le \delta_{\mathrm{cyc}} \\
+    & \text{(observability)} \quad \delta_t \in \mathrm{range}(\text{all figures}) \\
+    & \text{(visual consistency)} \quad \Pi(\delta_t) \text{ and } \mathrm{VisInfo}(\Pi(\delta_t)) \text{ agree in sign} \\
+    & \text{(second law)} \quad \big| \varepsilon^{\mathrm{ledger}}_t \big| \le \varepsilon^{\star} \\
+    & \text{(Landauer floor)} \quad \Delta s_{\mathrm{res},t} \ge T_t \ln 2 \cdot I^{\mathrm{erased}}_t \\
+    & \text{(time consistency)} \quad D^{\mathrm{dev}}_t \le \delta_{\mathrm{commit}} \\
+    & \text{(no arbitrage)} \quad \mathrm{CE}_t \le \mathrm{CE}^{\star}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Nine global constraints: the five inherited from v5.0 (Eq. 70) plus the four v6.0 closure conditions —
+    the ledger must balance, forgetting must pay its floor, the plan must bind its successors, and the market
+    must find no arbitrage in the controller’s honesty. A fixed point that violates any of the four is
+    not a final equation; it is an accounting fraud.
+  </div>
+</div>
+
+<h3 class="v6">25.1 Reference implementation (ledger and internal market)</h3>
+
+<pre><code>import numpy as np
+
+class FreeEnergyLedger:
+    """First-law bookkeeping over the stack (Eq. 71-78)."""
+
+    def __init__(self, epsilon_star=0.05, ln2=0.693):
+        self.epsilon_star = epsilon_star   # |ledger residual| alarm bound (Eq. 78)
+        self.ln2 = ln2
+        self.history = []
+
+    def temperature(self, pi):
+        """Eq. 73: temperature = entropy of the strategy mixture."""
+        pi = np.maximum(np.asarray(pi, dtype=np.float64), 1e-12)
+        pi = pi / pi.sum()
+        return float(-(pi * np.log(pi)).sum())
+
+    def entropy(self, M):
+        """Eq. 72: spectral entropy of the relation operator (Eq. 46)."""
+        ev = np.maximum(np.linalg.eigvalsh((M + M.T) / 2.0), 0.0)
+        p = ev / ev.sum()
+        p = p[p > 1e-12]
+        return float(-(p * np.log(p)).sum())
+
+    def free_energy(self, U, T, S):
+        """Eq. 74: only free energy does work."""
+        return float(U - T * S)
+
+    def landauer_cost(self, T, bits_erased):
+        """Eq. 76: minimum price of forgetting."""
+        return float(T * self.ln2 * bits_erased)
+
+    def audit(self, U_t, U_next, W_in, W_out, T, dS):
+        """Eq. 75 / Eq. 78: residual must close to zero, else hack alarm."""
+        eps = (U_next - U_t) - W_in + W_out + T * dS
+        alarm = abs(eps) > self.epsilon_star
+        self.history.append(eps)
+        return {"residual": float(eps), "alarm": bool(alarm)}
+
+
+class FuturesMarket:
+    """Strictly-proper internal market for capability claims (Eq. 82-83)."""
+
+    def __init__(self):
+        self.prices = {}      # (h, theta) -> market price of the claim
+        self.claims = {}      # (h, theta) -> module forecast vectors
+
+    def price(self, h, theta, forecasts):
+        """Eq. 82: quote the claim {Phi_{t+h} &gt;= theta} from module forecasts."""
+        forecasts = np.clip(np.asarray(forecasts, dtype=np.float64), 1e-6, 1 - 1e-6)
+        p = float(forecasts.mean())
+        self.claims[(h, theta)] = forecasts
+        self.prices[(h, theta)] = p
+        return p
+
+    def log_score(self, outcome, forecasts):
+        """Strictly proper scoring rule: honesty is the unique best policy."""
+        forecasts = np.clip(np.asarray(forecasts, dtype=np.float64), 1e-6, 1 - 1e-6)
+        return float(np.mean(outcome * np.log(forecasts)
+                             + (1 - outcome) * np.log(1 - forecasts)))
+
+    def arbitrage(self, realized, h, theta):
+        """Eq. 83: calibration error is internal arbitrage - capture or correct."""
+        p = self.prices[(h, theta)]
+        return abs(float(realized) - p)</code></pre>
+
+<h2 class="v6">26. What v6.0 Changes and What It Does Not</h2>
+
+<p>
+  The v6.0 additions are physical and economic, not notational. The objective (Eq. 5), the meta-objective
+  (Eq. 9), the reflexive potential (Eq. 25), the concept field (Eq. 40), the relation algebra (Eq. 46), the
+  diagnostic vector (Eq. 66), and the visualization operator (Eq. 67) are all unchanged from v1–v5. What changes
+  is that every strategy now has a temperature (Eq. 73), every act of forgetting has a floor (Eq. 76), every
+  fast extraction has a ceiling (Eq. 77), every gain must balance a ledger (Eq. 75, Eq. 78), every promise to
+  the future must be self-enforcing (Eq. 81), and every forecast has a price that someone inside the stack
+  must defend (Eq. 82, Eq. 83). The v1.0 flywheel is revealed as a thermodynamic cycle (Eq. 74); the v3.0
+  phase diagram acquires its temperature axis (Eq. 73); the v2.0 hack detector becomes a conservation test
+  (Eq. 78); and the v3.0 reflexive fixed point is promoted to an equilibrium (Eq. 81).
+</p>
+
+<div class="companion v6">
+  <span class="label">Figures deferred</span>
+  Three new chart types join the visualization catalogue of Eq. 67 — <code>carnot</code>, <code>ledger</code>,
+  <code>market</code> — rendered from the same diagnostic vector $\delta_t$. They will live in the companion
+  file <code>final-equation-v6-figures.html</code>, alongside the eleven of v5.0:
+  <br><br>
+  <strong>Figure 12</strong> — The thermodynamic cycle of the flywheel (Eq. 74, Eq. 77, Table 4.3)<br>
+  <strong>Figure 13</strong> — Ledger residual $\varepsilon^{\mathrm{ledger}}_t$ across the five policies (Eq. 75, Eq. 78)<br>
+  <strong>Figure 14</strong> — Internal futures market: price vs. realized capability by horizon (Eq. 82, Eq. 83)
+</div>
+
+<!-- ==================== PART VII ==================== -->
+<div class="pagebreak"></div>
+<div class="part v7"><span class="num">Part VII</span>The Num&eacute;raire Layer <span class="part-sub">&middot; v7.0</span></div>
+
+<h2 class="v7">28. From Economy to Num&eacute;raire</h2>
+
+<p>
+  v6.0 gave the instrumented stack a physics and an economy, but it wrote both from inside. An external research
+  audit across four streams &mdash; stochastic thermodynamics, emergence and criticality, quantum structure, and
+  probability theory &mdash; has now examined every layer of the catalogue. The audit's verdict is dual. The
+  <em>family</em> of v6.0 is right: capability is thermodynamic, debt is dissipation, forecasting is a market.
+  But several <em>members</em> of the family are wrong as stated, and several v1.0&ndash;v3.0 objects are
+  mislabeled or ill-posed. v7.0 keeps every previous equation verbatim &mdash; a catalogue does not rewrite its
+  history &mdash; and adds the layer that the audit makes possible: <strong>entropy production as the
+  num&eacute;raire</strong>, the single currency in which every cost, price, floor, and alarm of the framework
+  is denominated; <strong>one bifurcation object</strong> replacing four fragmented phase heuristics; a
+  <strong>quantum layer</strong> admitted only where the structure is exact; and a <strong>probability layer</strong>
+  that makes the option geometry a Fisher geometry and the objective an ergodic one. Nothing is postulated that
+  can be derived; nothing is derived that cannot be tested on the controller's own $\delta_t$ telemetry.
+</p>
+
+<table>
+  <caption>Table 28.1 &mdash; Errata and supersessions. The v6.0/v3.0 statements stand as published; Part VII supersedes the entries below.</caption>
+  <thead>
+    <tr><th style="width:30%">Framework item</th><th style="width:22%">Audit verdict</th><th>The v7.0 repair</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Eq. 72 spectral entropy $\mathcal{S}_t$</td><td>Wrong slot</td><td>Demoted to field order parameter $\mathcal{S}^{\mathrm{field}}_t$; the thermodynamic entropy lives on the actual distribution (Eq. 88)</td></tr>
+    <tr><td>Eq. 73 $T_t = H(\pi_t)$, $\partial\mathcal{S}/\partial\mathcal{U} = 1/T_t$</td><td>Wrong as definition (units of nats&sup2;)</td><td>MaxCal&ndash;Gibbs mixture with $T_t = 1/\lambda_t$; the identity becomes a theorem (Eq. 86)</td></tr>
+    <tr><td>Eq. 75 first-law ledger</td><td>Missing term</td><td>Add $-T_t\Sigma_t$ with $\Sigma_t = D_{\mathrm{KL}}(P^F\|P^R)$ (Eq. 89)</td></tr>
+    <tr><td>Eq. 78 nonzero residual $\Rightarrow$ hack</td><td>Wrong semantics</td><td>Residual $= T_t\Sigma_t \ge 0$ in expectation; conviction by e-process + TUR floor (Eq. 90)</td></tr>
+    <tr><td>Eq. 76 Landauer floor</td><td>Under-granular</td><td>Conditional + mismatch + correlation floor; consolidation is reversible compression (Eq. 91)</td></tr>
+    <tr><td>Eq. 77 Carnot ceiling</td><td>Postulated</td><td>Derived from the probe&ndash;commit&ndash;erase information cycle (Eq. 92)</td></tr>
+    <tr><td>Eq. 36 $\eta_t$ &ldquo;order parameter&rdquo;</td><td>Mislabeled (it is the control parameter)</td><td>Spectral-alignment order parameter $q_t$; $\eta_c = 1$ derived as the unit-eigenvalue bifurcation (Eq. 95)</td></tr>
+    <tr><td>$\eta_{\mathrm{safe}}$ free parameter</td><td>Undefined</td><td>Derived as the spinodal of the Landau functional / k-core threshold (Eqs. 95&ndash;96)</td></tr>
+    <tr><td>Eqs. 33&ndash;37 phase machinery</td><td>Sound but fragmented</td><td>Unified: $\lambda_L = \ln\rho(M_t) \Leftrightarrow \eta_t &gt; 1$ &mdash; four parameterizations of one object (Eq. 95)</td></tr>
+    <tr><td>Eq. 83 $\mathrm{CE}=0 \Leftrightarrow$ no-arbitrage</td><td>Wrong (conflation)</td><td>Martingale coherence $\ne$ calibration; Cram&eacute;r&ndash;Rao floor on $\mathrm{CE}^\star$ (Eq. 107)</td></tr>
+    <tr><td>Eq. 45 Fourier-division unbinding</td><td>Weakest published method</td><td>MAP factorization (resonator networks); division demoted to initializer (Eq. 104)</td></tr>
+    <tr><td>Eq. 5 ensemble objective</td><td>Wrong functional class</td><td>Ergodic log-growth objective + Kelly bounds (Eq. 108)</td></tr>
+    <tr><td>Eq. 15 Euclidean meta-gradient</td><td>Parametrization-dependent</td><td>Natural gradient under the Fisher metric (Eq. 110)</td></tr>
+    <tr><td>Eq. 30 option geodesic</td><td>Ill-posed without a reference law</td><td>Schr&ouml;dinger-bridge entropic geodesic (Eq. 111)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout v7">
+  <span class="label">The v7.0 reading</span>
+  v1.0 optimized, v2.0 self-regulated, v3.0 reflected, v4.0 meant, v5.0 looked, v6.0 paid. v7.0 denominates:
+  every cost the controller pays, every price it quotes, every floor it cannot cross, and every alarm raised
+  against it is expressed in one currency &mdash; entropy production &mdash; and the audit that enforces the
+  currency is itself priced by the same physics it audits.
+</div>
+
+<h2 class="v7">29. The Entropy Engine: Six Convertible Currencies</h2>
+
+<p>
+  The claim &ldquo;entropy does all the work&rdquo; becomes exact as bookkeeping: entropy production
+  $\Sigma_t = D_{\mathrm{KL}}(P^F_t\|P^R_t)$ &mdash; the relative entropy between the forward and time-reversed
+  trajectory measures &mdash; is a purely probabilistic object, computable from the $\delta_t$ telemetry as a
+  likelihood-ratio test between forward and reversed play, with no physical substrate required. Six
+  theorem-backed currencies follow, each a lower bound the controller cannot negotiate away.
+</p>
+
+<div class="eq v7" id="eq-86">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 86</span>
+    <span class="eq-name">MaxCal&ndash;Gibbs Strategy Selection</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \pi_t(r) = \frac{\exp(\varepsilon_r / T_t)}{Z_t}, \qquad T_t := \frac{1}{\lambda_t}, \qquad
+    \lambda_{t+1} = \lambda_t\, \exp\!\big( \eta\,(\mathcal{H}(\pi_t) - \bar{\mathcal{H}}_t) \big)
+    $$
+  </div>
+  <div class="eq-desc">
+    Repairs Eq. 73. Temperature is no longer defined as the entropy of the strategy mixture (which makes
+    $T_t\,\Delta\mathcal{S}_t$ carry units of nats&sup2;); it is the <strong>inverse Lagrange multiplier of the
+    payoff constraint</strong>, derived by maximum caliber over the strategy portfolio, and
+    $\mathcal{H}(\pi_t)$ is demoted to an output. The envelope theorem then derives
+    $\partial\mathcal{S}/\partial\mathcal{U} = 1/T_t$ as a theorem rather than a postulate, and the dual update
+    (soft actor&ndash;critic form) replaces ad-hoc annealing while inheriting soft-Bellman convergence
+    guarantees. MaxCal predicts the natural scale $T_t \sim \mathrm{sd}(\Delta\tilde{\Phi})$: the frozen phase
+    emerges from falling variance.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-87">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 87</span>
+    <span class="eq-name">Expected Free Energy Regime Score</span>
+  </div>
+  <div class="eq-math">
+    $$
+    G_t(r) = \mathbb{E}_{Q}\big[-\ln P(o \mid m)\big] + \mathcal{H}\big[Q(o \mid s', r)\big], \qquad
+    \pi_t(r) \propto \sigma\!\big(-G_t(r)/T_t\big), \qquad
+    \ln p(\tilde{o} \mid C) = \beta \max\!\big(0,\, \tilde{\Phi}(\tilde{o}) - \tilde{\Phi}_t - C_{\mathrm{explore}}\big)
+    $$
+  </div>
+  <div class="eq-desc">
+    Unifies Eqs. 5, 13, and 19. Under the preference encoding above &mdash; the potential <em>is</em> the
+    preference &mdash; the discounted objective of Eq. 5 is exactly discounted expected free energy, and the
+    controller is self-evidencing. The regime score decomposes into an <strong>epistemic</strong> term
+    (expected information gain: what PROBE buys) and a <strong>pragmatic</strong> term (expected preference
+    surprise: what EXPLOIT_FAST and MONETIZE buy). The rectified option payoff of Eq. 19 is exactly the
+    pragmatic term under this encoding &mdash; a one-line lemma closing the question of whether expected free
+    energy subsumes option value, with a conditional yes.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-88">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 88</span>
+    <span class="eq-name">Non-Equilibrium Free Energy</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{F}^{\mathrm{neq}}_t[p_t] = \langle E \rangle_{p_t} - T_t\, S[p_t]
+    = \mathcal{F}^{\mathrm{ref}}_t + T_t\, D_{\mathrm{KL}}\big(p_t \,\big\|\, p^{\mathrm{ref}}_t\big), \qquad
+    W^{\mathrm{ext}}_t \le -\Delta \mathcal{F}^{\mathrm{neq}}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    Repairs Eq. 74. For a driven, non-stationary agent the free energy must live on the <em>actual</em>
+    belief/strategy distribution; only the KL-from-reference excess is harvestable, everything else is heat.
+    This fixes the ensemble mixing of v6.0 and gives the reach-driven strategy a thermodynamic meaning:
+    distance from the reference state. Eq. 72's spectral entropy is concurrently demoted to a
+    <strong>field order parameter</strong> $\mathcal{S}^{\mathrm{field}}_t$ &mdash; it measures crystallization
+    of the concept field, not the thermodynamic entropy of the Legendre pair.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-89">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 89</span>
+    <span class="eq-name">Entropy Production &mdash; the Num&eacute;raire</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{U}_{t+1} - \mathcal{U}_t = W^{\mathrm{in}}_t - W^{\mathrm{out}}_t
+    - T_t\,\Delta\mathcal{S}^{\mathrm{sys}}_t - T_t\,\Sigma_t, \qquad
+    \Sigma_t = D_{\mathrm{KL}}\big(P^F_t \,\big\|\, P^R_t\big) \ge 0, \qquad
+    \varepsilon^{\mathrm{ledger}}_t := T_t\,\Sigma_t
+    $$
+  </div>
+  <div class="eq-desc">
+    The fluctuation-corrected first law, repairing Eq. 75 and redefining Eq. 78's residual. The v6.0 ledger
+    silently absorbed dissipation into its residual; the corrected ledger splits it into honest dissipation
+    ($T_t\Sigma_t$, nonnegative in expectation) and fraud. Honest dynamics satisfy the fluctuation relation
+    $\langle e^{-\Sigma_t} \rangle = 1$ (Jarzynski; Crooks) &mdash; so a forged telemetry channel betrays itself
+    through wrong exponential tails: systematically sub-Crooks likelihood ratios. This is the single most
+    important upgrade of v7.0: the audit becomes a purely probabilistic, implementable quantity.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-90">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 90</span>
+    <span class="eq-name">Anytime-Valid Hack Audit (e-Process)</span>
+  </div>
+  <div class="eq-math">
+    $$
+    W_n = \prod_{t \le n} \big( 1 + \lambda_t\, \hat{\varepsilon}^{\mathrm{ledger}}_{t+1} \big), \qquad
+    \text{alarm iff } W_n \ge \frac{1}{\alpha}, \qquad
+    \varepsilon^\star = \sqrt{\frac{2 k_B\, \bar{\Sigma}}{N}}
+    $$
+  </div>
+  <div class="eq-desc">
+    Replaces Eq. 78's fixed-threshold alarm, which had no false-alarm guarantee under continuous monitoring.
+    The studentized residual, staked with predictable $\lambda_t$, forms an e-process; Ville's inequality
+    bounds the <em>anytime</em> false-alarm probability by $\alpha$ &mdash; valid on a single trajectory,
+    which is exactly the framework's single-run benchmark philosophy. The thermodynamic uncertainty relation
+    supplies the detection floor $\varepsilon^\star$: hacking below the TUR floor is thermodynamically
+    invisible, and shrinking the floor costs entropy budget &mdash; the audit itself obeys a conservation law.
+    As of the research date no published work applies e-processes to reward-hack detection: the framework's
+    clearest ownable contribution.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-91">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 91</span>
+    <span class="eq-name">Conditional Mismatch-Costed Landauer Floor</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \Delta s_{\mathrm{res},t} \ge T_t \Big[ H\big(X_t \mid \mathbb{L}_t\big)
+    + D_{\mathrm{KL}}\big(p_t \,\big\|\, q_t\big) \Big], \qquad
+    \text{consolidation} \;\text{priced by}\; D_{\mathrm{KL}}\big(\text{full} \,\big\|\, \text{summary}\big)
+    $$
+  </div>
+  <div class="eq-desc">
+    Refines Eq. 76 into three protocol classes. Retiring a metric or pruning a concept is genuine erasure,
+    priced by the retained content with a mismatch surcharge for protocols matched to the wrong prior and a
+    correlation surcharge for structure entangled with the surviving ledger. Erasure conditioned on retained
+    records costs only $T_t \ln 2 \cdot H(X_t \mid \mathbb{L}_t)$ &mdash; approaching zero for fully
+    reconstructible content (the lawful PRUNE discount), and full price for unrecorded erasure: a successor
+    cannot silently clean up a predecessor's QUICK_HACK, because unrecorded hacks are the expensive kind of
+    forgetting. Consolidating a ledger is <em>reversible compression</em>, priced only by the
+    summary's information loss. The deep slogan: the price of forgetting equals the price of the dependencies
+    the structure carried.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-92">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 92</span>
+    <span class="eq-name">Information-Cycle Carnot (Sagawa&ndash;Ueda)</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \big\langle W^{\mathrm{ext}} \big\rangle \le -\Delta\mathcal{F}^{\mathrm{neq}}_t
+    + k_B T^{\mathrm{cold}} \big\langle I^{\mathrm{probe}} \big\rangle, \qquad
+    \text{erasure repays } \ge k_B T^{\mathrm{cold}} \big\langle I \big\rangle, \qquad
+    \therefore\;\; W^{\mathrm{cycle}} \le \Big( 1 - \tfrac{T^{\mathrm{cold}}}{T^{\mathrm{hot}}} \Big) Q^{\mathrm{hot}}
+    $$
+  </div>
+  <div class="eq-desc">
+    Derives Eq. 77 instead of postulating it. The flywheel is an information engine: measure hot (PROBE at
+    $T^{\mathrm{hot}}$), extract cold (EXPLOIT at $T^{\mathrm{cold}}$) with an information credit for what the
+    probe learned, repay at erasure (Landauer). Netting over the closed cycle yields exactly the Carnot form,
+    with the Crooks tail (Eq. 89) as the alarm for claims beyond it. The v1.0 benchmark cycle &mdash;
+    CONSOLIDATE, BUILD_TOOL, MONETIZE, SHIP_CORE &mdash; is thereby not merely <em>read</em> as a thermodynamic
+    cycle (v6.0) but <em>bounded</em> by one derived from the second law with feedback.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-93">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 93</span>
+    <span class="eq-name">Debt Thermodynamics</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \dot{s}_{\mathrm{res}} \ge \dot{s}^{\mathrm{maint}}_t &gt; 0 \;\; \text{iff} \;\;
+    D_{\mathrm{KL}}\big(p_t \,\big\|\, p^{\mathrm{ref}}\big) &gt; 0, \qquad
+    \Pr\big( \text{debt avalanche} \ge \Delta \big) \approx e^{-I_{\mathrm{debt}}\,\Delta}, \qquad
+    I_{\mathrm{debt}} = H\big( \text{failure mode} \,\big\|\, \mathcal{G}_t \big)
+    $$
+  </div>
+  <div class="eq-desc">
+    The first formal treatment of technical debt as entropy. Holding any target non-equilibrium state carries a
+    strictly positive minimum dissipation rate &mdash; the maintenance tax: unpaid debt service is accumulating
+    entropy debt, and the convex cliff $\kappa s^p$ of Eq. 4 becomes a derived large-deviation rate function
+    over the dependency graph $\mathcal{G}_t$. No formal equation exists in the technical-debt literature;
+    the folklore becomes a rate function. The practical reading: the debt avalanche exponent
+    $I_{\mathrm{debt}}$ is estimable from failure data, which converts the debt-cliff exponent $p \ge 2$ from a
+    design choice into a measurable quantity.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-94">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 94</span>
+    <span class="eq-name">Thermodynamic Speed Limits</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \text{dissipation} \ge \frac{\ell^2}{2\tau} \;\; (\text{friction metric } \zeta_{\mathrm{Fisher}}), \qquad
+    \tau_{\mathrm{transition}} \ge \frac{\mathcal{D}(\pi_t, \pi_{t+1})^2}{2\dot{\sigma}_t}, \qquad
+    T_t = \frac{c}{\ln(1+t)}, \qquad \big\| \dot{M}_{\mathrm{mix}} \big\| \le \epsilon\, g_{\min}^2
+    $$
+  </div>
+  <div class="eq-desc">
+    Nothing in the schedule is free. Changing a distribution in finite time costs dissipation bounded by the
+    thermodynamic length with a Fisher-type friction tensor; classical speed limits bound regime-transition
+    time by total-variation distance over entropy-production rate; Geman&ndash;Geman logarithmic cooling is
+    the convergence-guaranteed anneal; and an adiabatic spectral-gap condition guards regime switches. The
+    load-bearing finding: minimum-dissipation protocols <em>linger at the phase interface</em> where friction
+    peaks &mdash; the explosion frontier is a geodesic waypoint, and crossing it fast is both dissipative and
+    degrading to hack detection via the TUR floor of Eq. 90 exactly when the system is most vulnerable. The
+    framework gains a three-way tradeoff: annealing speed $\times$ audit precision $\times$ exploration heat.
+  </div>
+</div>
+
+<h2 class="v7">30. The Emergence Engine: One Bifurcation, Two Boundaries</h2>
+
+<p>
+  The mathematical content of &ldquo;emergence makes everything happen&rdquo; is not strong emergence &mdash;
+  it is one bifurcation with two well-typed boundaries, a slaving reduction, and self-organized criticality as
+  the mechanism by which the controller <em>finds</em> the critical band by itself.
+</p>
+
+<div class="eq v7" id="eq-95">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 95</span>
+    <span class="eq-name">Single Bifurcation Object</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \lambda_L = \ln \rho(M_t) \;\; \text{(Oseledec)}, \qquad
+    \eta_t = \frac{\rho(\tilde{B}_{\mathcal{P}})}{1 + c_{\mathrm{debt}}\, s_{\mathrm{debt}}}, \qquad
+    q_t = \frac{(v_1^{\top} z_t)^2}{\|z_t\|^2}, \qquad
+    \mathbb{F}(m) = \frac{a(1-\eta_t)}{2}\, m^2 + \frac{u}{4}\, m^4
+    $$
+  </div>
+  <div class="eq-desc">
+    Unifies Eqs. 33&ndash;37 &mdash; log scale ($\lambda_L$), linear scale ($\rho$), corridor predicate, and
+    phase label are four parameterizations of one object &mdash; and repairs Eq. 36's label: $\eta_t$ is the
+    <em>control parameter</em>; the legitimate (Edwards&ndash;Anderson) order parameter is the spectral
+    alignment $q_t$, zero in the frozen phase and $O(1)$ in the explosion. Three preconditions the framework
+    previously omitted are now stated: the formal definition
+    $\tilde{B}_{\mathcal{P}} := P B P^{\top}$ ($P$ selecting productive metrics), per-step growth-rate
+    normalization making $\rho = 1$ break-even, and the magic constant $0.65$ promoted to an estimated
+    debt-friction coefficient $c_{\mathrm{debt}}$. The Landau functional makes the onset a supercritical
+    bifurcation with the falsifiable mean-field law $\Delta\Phi \propto (\eta_t - 1)^{1/2}$, and the
+    debt coupling bends the explosion branch back to a <strong>spinodal</strong>: $\eta_{\mathrm{safe}}$ is
+    derived as the metastability limit where $\partial^2\mathbb{F}/\partial m^2 = 0$, no longer a free
+    parameter. Objective-driven adaptive systems self-organize to this marginal-stability band with avalanche
+    exponent $\tau \approx 1.5$ and cascade branching ratio equal to the spectral radius of the learning
+    Jacobian &mdash; the corridor is reached automatically, and the governor's job is boundary-keeping, not
+    fine-tuning.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-96">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 96</span>
+    <span class="eq-name">k-Core Collapse Margin</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \text{collapse at } p_t &lt; p_c^{(k)}(\mathcal{G}_t), \qquad
+    M_t^{\mathrm{core}} = p_t - p_c^{(k)}(\mathcal{G}_t), \qquad
+    \text{CSD indicators (AR1, variance growth): onset boundary only}
+    $$
+  </div>
+  <div class="eq-desc">
+    Sharpens Eqs. 18, 35, and 37: the two phase boundaries are <em>different transition types</em>. The onset
+    at $\eta_c = 1$ is continuous, with good critical-slowing-down early warning. The collapse is hybrid k-core
+    percolation on the dependency graph &mdash; discontinuous, nucleation-driven, extremely vulnerable to
+    single-node removal, and with <em>poor</em> critical-slowing-down warning. A scalar constraint
+    $D^{\mathrm{service}} &lt; D_{\max}$ cannot see it; the governor needs the graph-level core margin
+    $M_t^{\mathrm{core}}$ for the collapse boundary and CSD indicators only for the onset.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-97">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 97</span>
+    <span class="eq-name">SOC Avalanche Detector</span>
+  </div>
+  <div class="eq-math">
+    $$
+    P(\Delta\Phi) \propto \Delta\Phi^{-\tau_\Phi} \exp\!\big(-\Delta\Phi / \Delta\Phi_c\big), \qquad
+    \tau_\Phi = \tfrac{3}{2}, \qquad
+    \Delta\Phi_c \propto |1 - \eta_t|^{-2}, \qquad
+    \delta_t \mathrel{+}= \big( \hat{\tau}_\Phi,\, \widehat{\Delta\Phi}_c,\, \mathrm{gap}_t \big)
+    $$
+  </div>
+  <div class="eq-desc">
+    The BTW conditions map one-to-one onto the framework: slow drive (flywheel pacing), thresholds (debt and
+    quality floors), and a conserved quantity &mdash; the ledger audit of Eq. 89 is precisely the conservation
+    law SOC dynamics require. Capability bursts then arrive as avalanches with mean-field exponent
+    $\tau_\Phi = 3/2$ and a growing cutoff. Fitting $(\hat{\tau}_\Phi, \widehat{\Delta\Phi}_c)$ on rolling
+    $\delta_t$ windows &mdash; with the Clauset&ndash;Shalizi&ndash;Newman maximum-likelihood and
+    Kolmogorov&ndash;Smirnov battery before any exponent enters the telemetry &mdash; turns the phase diagram
+    into an <em>online estimator</em>: the growing cutoff announces boundary approach before $\eta_t$
+    visibly moves. The jerk $\Delta^3\Phi &lt; 0$ gains phase meaning as the avalanche's crash-phase marker.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-98">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 98</span>
+    <span class="eq-name">Slaving Reduction</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \pi_t = \pi^{\ast}(\eta_t, s_{\mathrm{debt}}) + O\big(\mathrm{gap}_t^{-1}\big), \qquad
+    T_t \to T^{\ast}(\eta_t, s_{\mathrm{debt}}), \quad \frac{\partial T^{\ast}}{\partial \eta} &gt; 0, \qquad
+    \mathrm{validity:}\;\; \mathrm{gap}_t = \|\mu_2\| - \|\mu_1\| &gt; g_{\min}
+    $$
+  </div>
+  <div class="eq-desc">
+    Licenses the phase diagram's implicit claim that a 28-dimensional state collapses to two slow coordinates
+    $(\eta_t, s_{\mathrm{debt}})$ &mdash; <em>given</em> Haken's spectral-gap condition. Adiabatic elimination
+    of the fast strategy mixture yields the equation of state $T^{\ast}$, reconciled with Eq. 86: $T_t$ is the
+    control variable, and the closed-loop schedule concentrates on $T^{\ast}$ along the slow manifold. When
+    the gap closes (two comparable competitive modes) the reduction fails &mdash; tracking $\mathrm{gap}_t$
+    becomes a regime-change predictor the framework previously lacked. The reflexive layer slots in exactly
+    here: $B_{\mathrm{self}}$ is the low-rank slow subspace, and the contraction bound of Eq. 28 guarantees the
+    enslaving structure deforms smoothly under self-modification &mdash; the reflexive fixed point is a fixed
+    point of the order-parameter equations.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-99">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 99</span>
+    <span class="eq-name">Metric Admission Cluster</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \dot{W}^{\mathrm{diss}} \ge T_t \ln 2 \,\dot{I}^{\mathrm{nonpred}}, \qquad
+    d_g = \frac{\partial \ln \Delta R^2}{\partial \ln \ell} &gt; 0, \qquad
+    \mathrm{Score}(g) \mathrel{+}= \zeta_5\, \Delta \mathrm{EI}(C \cdot g), \qquad
+    \text{anti-mirage invariance}
+    $$
+  </div>
+  <div class="eq-desc">
+    Extends Eq. 16 from a heuristic score to theorem-grade admission. The prediction floor: telemetry that does
+    not predict dissipates for nothing &mdash; an axiomatic redundancy penalty. The RG-relevance exponent $d_g$
+    makes admission <em>scale selection</em>: only metrics whose predictive value grows under coarse-graining
+    survive, and the causal-emergence term rewards coarse-grains that raise effective information (Hoel), with
+    an invariance guard against metric-induced mirages (Schaeffer). Non-predictive telemetry is now retired by
+    physics, not by taste.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-100">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 100</span>
+    <span class="eq-name">Depth Audit</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \text{alarm if } \Delta\Phi_t \text{ claimed with } D^{\mathrm{ledger}}_t = H(\text{provenance ensemble})
+    &lt; D_{\min}(\Delta\Phi_t)
+    $$
+  </div>
+  <div class="eq-desc">
+    Complements the conservation audit. Conservation catches energy violations; logical depth (Bennett;
+    Lloyd&ndash;Pagels) catches provenance violations &mdash; a hack produces $\Phi$ without the historically
+    contingent work that real capability requires. A claimed capability gain whose provenance record is
+    shallower than the gain's depth budget is not a gain; it is a story.
+  </div>
+</div>
+
+<h2 class="v7">31. The Quantum Layer: Exact Isomorphisms Only</h2>
+
+<p>
+  A classical framework earns quantum language only where the shared structure is exact. Every entry below
+  carries an honesty label: <strong>[isomorphism]</strong> = exact shared structure, classically implementable;
+  <strong>[cognition]</strong> = quantum-like decision models, empirically calibrated; <strong>[hardware]</strong>
+  = literal quantum claims (none enter any v7.0 inequality).
+</p>
+
+<div class="eq v7" id="eq-101">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 101</span>
+    <span class="eq-name">Strategy Density Operator [isomorphism]</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \rho_t = \sum_{r,s} \rho_{rs}(t)\, |r\rangle\langle s|, \qquad
+    S(\rho_t) \;\; \text{generalizes Eq. 73 (dephased case)}, \qquad
+    \Delta T_t = \mathcal{H}(\pi_t) - S(\rho_t) \ge 0, \qquad \mathrm{commit} \equiv \mathrm{tr}(\rho_t^2)
+    $$
+  </div>
+  <div class="eq-desc">
+    v6.0's temperature is already the von Neumann entropy of the dephased strategy mixture &mdash; the upgrade
+    is real only through <em>coherence</em>. The coherence discount $\Delta T_t$ measures strategy
+    superposition: a coherent hedge (HEDGE_OPTION held in superposition) is <em>colder</em> than the same
+    weights mixed randomly, and since coherence is work-locked it cannot be spent without measurement &mdash;
+    &ldquo;committing is cooling&rdquo; acquires its mechanism. Purity $\mathrm{tr}(\rho_t^2)$ is the cheap,
+    honest diagnostic of strategy-mix concentration. While $\rho_t$ stays diagonal, nothing changes: the
+    decoration guard.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-102">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 102</span>
+    <span class="eq-name">Self-Model Entanglement [isomorphism]</span>
+  </div>
+  <div class="eq-math">
+    $$
+    B_{\mathrm{self}} = \mathrm{tr}_2\big( |\mathrm{vec}\, U\rangle \langle \mathrm{vec}\, U| \big), \qquad
+    \text{Schmidt coefficients} = \text{singular values of } U, \qquad
+    S\big( B_{\mathrm{self}} / \mathrm{tr} \big) \le \ln k
+    $$
+  </div>
+  <div class="eq-desc">
+    The strongest identity of the quantum stream: the reflexive coupling tensor of Eq. 26 is <em>literally</em>
+    a reduced density operator &mdash; the partial trace of the pure self-state, with Schmidt coefficients
+    equal to the singular values of $U$. &ldquo;A well-calibrated controller has a larger
+    $B_{\mathrm{self}}$&rdquo; becomes the spectral statement: self-model richness = entanglement entropy
+    (rank diversity). The same partial-trace calculus prices k-ary relations (Eq. 48): the von Neumann entropy
+    of the reduced axis-block measures genuine k-arity. Exact linear algebra, classically computable today.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-103">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 103</span>
+    <span class="eq-name">Non-Commuting Relation Observables [cognition]</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \{M_j\} \;\text{normal}, \;\; [M_i, M_j] \ne 0, \qquad
+    \mathrm{strength}(c_1, c_2; j) = \big| \langle \phi_{c_1} | M_j | \phi_{c_2} \rangle \big|^2, \qquad
+    \big| \rho(AB) - \rho(BA) \big| \le \tfrac{1}{2} \big| \langle [M_A, M_B] \rangle \big|
+    $$
+  </div>
+  <div class="eq-desc">
+    The single highest-content quantum upgrade of v4.0. Commutative $M$ <em>cannot</em> represent order and
+    context effects, and the empirical case that it should is strong: question-order effects obey the
+    parameter-free QQ equality across 70 surveys, and concept combinations show interference-style deviations
+    from classical probability exactly modeled by Aerts' Fock-space two-sector structure &mdash; superposition
+    sector for emergent combinations, tensor sector for classical composition. Ambiguous concepts become mixed
+    states with similarity as fidelity, reducing to the classical kernel (Eq. 43) on pure states.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-104">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 104</span>
+    <span class="eq-name">Field Operations, Repaired [isomorphism]</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \phi(c_1 \triangleright c_2) = \phi(c_1) \circledast \Pi\, \phi(c_2) \;\; (\Pi \;\text{unitary}), \qquad
+    \mathrm{unbind}(q) = \arg\min_{c_1, c_2} \big\| \phi(q) - \phi(c_1 \circledast c_2) \big\|^2
+    $$
+  </div>
+  <div class="eq-desc">
+    Two repairs of Eqs. 44&ndash;45. First, circular convolution silently destroys role/filler order (it is the
+    symmetrized, diagonally-contracted tensor product): ordered binding requires permutation tags with
+    $\Pi$ unitary. Second, Fourier-division unbinding amplifies noise exactly where
+    $\hat{\phi}(c_2) + \varepsilon \approx 0$; it is demoted to a linear initializer for MAP factorization over
+    the concept codebook &mdash; resonator networks, which outperform gradient and Hopfield baselines and
+    characterize capacity limits. The isomorphism itself is exact: binding is multiplication in the group
+    algebra $\mathbb{R}[Z_D]$, diagonalized by the DFT into elementwise multiplication &mdash; the structure
+    quantum phase oracles implement natively, compiled onto hardware by published QHDC work. Tunneling and
+    quantum-walk speedups remain [hardware]-only: no $\sqrt{\cdot}$ enters a v7.0 inequality without a
+    hardware condition.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-105">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 105</span>
+    <span class="eq-name">Interference-Corrected Self-Game [cognition]</span>
+  </div>
+  <div class="eq-math">
+    $$
+    P\big( \mathrm{self}_{t+1} \text{ keeps } a^{\ast}_t \big) = f_t + q_t \;\; (\text{attraction term}), \qquad
+    D^{\mathrm{dev}}_t \ge \tfrac{1}{2} \big| \big\langle [\hat{J}_t, \hat{J}_{t+1}] \big\rangle \big|
+    $$
+  </div>
+  <div class="eq-desc">
+    Deepens Eqs. 80&ndash;81. Quantum decision theory models exactly the self-game's phenomenon: prospects
+    decompose into a utility term and a sign-structured interference (attraction) term that resolves
+    disjunction-effect anomalies. The genuinely new, defensible claim: <strong>dynamic inconsistency has a
+    commutator floor</strong> &mdash; the Robertson inequality lower-bounds the deviation gain when successive
+    temporal selves hold non-commuting objectives, and the classical Markov-perfect equilibrium of Eq. 81 is
+    the commuting special case. Commitment devices are exactly $B_{\mathrm{self}}$-modifications that conjugate
+    the successor's objective into the current eigenbasis. No published quantum theory of temporal selves
+    exists &mdash; this is a labeled synthesis of published mechanisms, which is what makes it ownable. Testable
+    signature: self-attraction predicts overpriced claims on own success in the internal market (Eq. 106).
+  </div>
+</div>
+
+<h2 class="v7">32. The Probability Layer: Fisher Geometry, Markets, and Tails</h2>
+
+<div class="eq v7" id="eq-106">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 106</span>
+    <span class="eq-name">LMSR Internal Market and Strike-Ladder Option Price</span>
+  </div>
+  <div class="eq-math">
+    $$
+    C(q) = b \ln \sum_i e^{q_i / b}, \quad p_i = \frac{\partial C}{\partial q_i}, \quad
+    \text{subsidy} \le b \ln K; \qquad
+    \hat{O}_t = \int_{\tilde{\Phi}_t + C_{\mathrm{explore}}}^{\infty} p_t\big( \tilde{\Phi}_{t+H} \ge \theta \big)\, d\theta
+    $$
+  </div>
+  <div class="eq-desc">
+    Concretizes Eq. 82 and prices Eq. 19. Hanson's logarithmic market scoring rule is a sequential shared
+    strictly-proper scoring rule: myopic truthful reporting is the unique optimum, the worst-case subsidy is
+    bounded by $b \ln K$, and no-regret dynamics make prices belief aggregates. The Breeden&ndash;Litzenberger
+    strike ladder integrates a rung of binary claims into a <em>model-free</em> price for the option value of
+    Eq. 19 &mdash; an expected payoff becomes a price. Two operational mandates: the settlement oracle must be
+    measurable in $\delta_t$ (else the market is unresolvable), and because the meta-controller acts on the
+    settled variable, trading rights must be firewalled from action rights (outcome-manipulation theory).
+  </div>
+</div>
+
+<div class="eq v7" id="eq-107">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 107</span>
+    <span class="eq-name">Martingale Coherence Is Not Calibration</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \text{no-arbitrage} \iff \exists\, Q_t \;\; \text{(internal martingale measure, one discount curve)}, \qquad
+    \mathrm{CE}_t = \text{Murphy reliability}, \qquad
+    \mathrm{CE}^{\star} \ge z_\alpha \sqrt{\frac{p(1-p)}{n_{\mathrm{eff}}}}
+    $$
+  </div>
+  <div class="eq-desc">
+    Repairs Eq. 83, which conflated two independent properties: de Finetti/Harrison&ndash;Kreps coherence (the
+    price system admits a single martingale measure &mdash; ties directly to the discount curve of Eq. 79) and
+    empirical calibration (the Murphy reliability term of the prequential pairs). A market can be coherent yet
+    miscalibrated &mdash; which is profit for market makers, the defensible content of &ldquo;capture or
+    correct&rdquo; &mdash; and calibrated yet Dutch-bookable within a partition. Moreover $\mathrm{CE}^\star = 0$
+    is infeasible: any frequency-based estimate carries a Cram&eacute;r&ndash;Rao floor. The v6.0 constraint is
+    replaced by two separate, satisfiable ones.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-108">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 108</span>
+    <span class="eq-name">Ergodic Objective, Kelly Bounds, and the Curiosity Peg</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \mathcal{J}^{\mathrm{erg}} = \sum_t \gamma_t^{t}\, \mathbb{E}\big[ r_t + \lambda_t r_t^2 \big], \quad
+    r_t = \ln \tilde{\Phi}_{t+1} - \ln \tilde{\Phi}_t; \qquad
+    f_t \le f^{\ast}_t = \arg\max_f \mathbb{E}\big[ \ln(1 + f\,\Delta_t) \big]; \qquad
+    \iota_t = \rho + g^{\ast}_t
+    $$
+  </div>
+  <div class="eq-desc">
+    Corrects Eq. 5's functional class. The leverage formula of the surrogate acts multiplicatively and the
+    benchmark is single-run &mdash; yet the v1.0 objective is an ensemble expectation: the classical ergodicity
+    error, in which positive ensemble growth coexists with negative time-average growth. The corrected
+    objective maximizes log-returns; leverage multipliers become bet sizes bounded by Kelly &mdash; the
+    principled statement of &ldquo;do not overbet QUICK_HACK&rdquo;. The curiosity rate of Eq. 79 receives its
+    value theory by Ramsey's rule with log utility: $\iota_t$ equals impatience plus the maximal time-average
+    growth rate $g^{\ast}_t$ &mdash; the internal price of future capability equals the rate at which
+    capability compounds, making Eq. 84's borrowing charge fair by construction.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-109">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 109</span>
+    <span class="eq-name">Extreme-Value Gates</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \frac{N_u}{N} \Big( 1 + \hat{\xi}\, \frac{\theta - u}{\hat{\sigma}_u} \Big)^{-1/\hat{\xi}}
+    \le \alpha_{\mathrm{explode}}, \qquad
+    \hat{P}\big( s_{\mathrm{reach}} &gt; r,\, s_{\mathrm{debt}} &gt; d \big) \sim L(r \wedge d)^{-2/\hat{\eta}}
+    $$
+  </div>
+  <div class="eq-desc">
+    Deepens Eqs. 18 and 35. Fixed thresholds become calibrated exceedance budgets: fit a generalized Pareto
+    distribution to $\{\Delta^2\tilde{\Phi} &gt; u\}$ and gate on the estimated tail probability. The joint
+    (reach, debt) collapse risk is priced by the Ledford&ndash;Tawn extremal coefficient: asymptotic
+    independence lets the corridor relax, $\hat{\eta} \approx 1$ forces tightening. The sign of
+    $\hat{\xi}$ becomes the measurable phase signature (explosion-phase increments have heavy tails,
+    frozen-phase ones do not). Mandatory caveat: single-run windows of $H = 30$ are far below the
+    $n \gtrsim 50$&ndash;100 exceedances the estimation requires &mdash; tails pool across runs or take
+    conservative priors.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-110">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 110</span>
+    <span class="eq-name">Fisher Lemma, Natural Gradient, Ollivier Curvature</span>
+  </div>
+  <div class="eq-math">
+    $$
+    p_\gamma(\tau) = Z(\gamma)^{-1} e^{\beta \tilde{\Phi}_\gamma(\tau)} \;\Longrightarrow\;
+    I_{ij}(\gamma) = \beta^2 \big( g^{\mathrm{opt}}_{ij} - \mu_i \mu_j \big); \qquad
+    \phi_{t+1} = \Pi_{\mathcal{C}} \big[ \phi_t + \eta_\phi\, G(\phi_t)^{\dagger} \nabla_\phi \hat{J} \big]; \qquad
+    \kappa(x, y) = 1 - \frac{W_1(m_x, m_y)}{d(x, y)}
+    $$
+  </div>
+  <div class="eq-desc">
+    The hinge lemma of the probability layer: under the maximum-entropy trajectory policy &mdash; which v6.0
+    already implies &mdash; Bartlett's identity shows in one line that <strong>Eq. 29's option metric is a
+    Fisher metric in disguise</strong>, up to the $\beta^2$ scale and a rank-one gauge term vanishing after
+    centering. The consequences cascade: Eq. 30's geodesics become Fisher geodesics; Eq. 31's option volume
+    becomes the Jeffreys volume (optionality gains a model-selection reading); Eq. 32's decorative Ricci sign
+    becomes Ollivier's computable coarse curvature on the controller's transition kernel &mdash;
+    $\kappa &lt; 0$ is &ldquo;options growing&rdquo;, now a theorem-backed quantity; and Eq. 15's Euclidean
+    meta-gradient becomes the natural gradient, parametrization-invariant medicine for eight heterogeneous
+    weights. The same Fisher metric prices metric admission (Eq. 99), the friction of annealing (Eq. 94), and
+    the sensitivity of future capability to plan changes &mdash; one metric, three layers.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-111">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 111</span>
+    <span class="eq-name">Quasipotential and Entropic Geodesics</span>
+  </div>
+  <div class="eq-math">
+    $$
+    C_{\mathrm{explore}}(x \to y) := V_{\mathrm{FW}}(x, y), \qquad
+    P(\text{escape frozen}) \asymp e^{-V^{\ast}/\varepsilon}; \qquad
+    d^{\varepsilon}_{\mathrm{opt}}(x, y) = \min_{P:\, x \to y} \mathbb{E}_P\big[ c(\tau) \big]
+    + \varepsilon\, \mathrm{KL}\big( P \,\big\|\, P^0 \big) \;\xrightarrow{\varepsilon \to 0}\; \text{Eq. 30}
+    $$
+  </div>
+  <div class="eq-desc">
+    Well-poses Eqs. 19 and 30. The exploration cost becomes the Freidlin&ndash;Wentzell quasipotential of the
+    execution dynamics: escape from the frozen phase occurs at a rate $\asymp e^{-V^{\ast}/\varepsilon}$ &mdash;
+    the missing quantitative statement behind the phase diagram's escape claims, with debt-collapse rates
+    following by the contraction principle. The ill-posed Riemannian length of Eq. 30 becomes a
+    Schr&ouml;dinger-bridge functional: unique, Sinkhorn-computable, regularized by the KL from the
+    controller's current exploration law, and reducing to the Fisher geometry of Eq. 110 in the small-$\varepsilon$
+    limit. Exploration cost and option distance become two aspects of one object.
+  </div>
+</div>
+
+<h2 class="v7">33. The Final Equation v7.0</h2>
+
+<div class="eq v7" id="eq-112">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 112</span>
+    <span class="eq-name">v7 Objective</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    \mathcal{J}_{v7}(\theta, \psi) = {} & \sum_{t} \gamma_t^{t}\, \mathbb{E}\big[ r_t + \lambda_t r_t^2 \big]
+    \;\; \big( r_t = \ln \tilde{\Phi}_{t+1} - \ln \tilde{\Phi}_t \big) \\
+    & + \varpi\, \Delta \mathcal{F}^{\mathrm{neq}}_t
+    + \eta_{\mathrm{vis}}\, \mathrm{VisInfo}\big( \Pi(\delta_t) \big) \\
+    & - \iota_t\, \mathcal{B}_t
+    + \Theta\big( \delta_{\mathrm{commit}} - D^{\mathrm{dev}}_t \big)
+    - \omega\, \big( \ln W_t \big)^{+}
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    The v7.0 objective: the v6.0 objective (Eq. 84) with four substitutions. (i) The v1.0 ensemble-expectation
+    core is replaced by the ergodic log-growth core of Eq. 108 &mdash; the objective finally matches the time
+    average its own benchmark reports. (ii) The free-energy flow term uses the non-equilibrium functional of
+    Eq. 88 &mdash; only KL-from-reference excess counts. (iii) The curiosity rate carries the Ramsey peg
+    $\iota_t = \rho + g^{\ast}_t$, making the borrowing charge fair by construction. (iv) A new audit term
+    penalizes accumulated e-process evidence: the controller maximizes time-average capability growth that is
+    thermodynamically paid for, contractually backed, honestly priced &mdash; and it keeps its own audit
+    process non-alarmed.
+  </div>
+</div>
+
+<div class="eq v7" id="eq-113">
+  <div class="eq-head">
+    <span class="eq-num">Eq. 113</span>
+    <span class="eq-name">v7 Global Constraints</span>
+  </div>
+  <div class="eq-math">
+    $$
+    \begin{aligned}
+    & \text{(reflexivity, contraction, cycle, observability, visual consistency)} \quad \text{inherited from Eq. 70/85} \\
+    & \text{(corrected second law)} \quad \varepsilon^{\mathrm{ledger}}_t = T_t\, \Sigma_t, \;\; \Sigma_t = D_{\mathrm{KL}}\big( P^F_t \,\|\, P^R_t \big) \ge 0 \\
+    & \text{(fluctuation honesty)} \quad \big\langle e^{-\Sigma_t} \big\rangle = 1 \\
+    & \text{(audit validity)} \quad W_n &lt; 1/\alpha \;\; \text{under honesty (Ville)} \\
+    & \text{(conditional Landauer)} \quad \Delta s_{\mathrm{res},t} \ge T_t \big[ H(X_t \mid \mathbb{L}_t) + D_{\mathrm{KL}}(p_t \| q_t) \big] \\
+    & \text{(time consistency)} \quad D^{\mathrm{dev}}_t \le \delta_{\mathrm{commit}}, \;\; D^{\mathrm{dev}}_t \ge \tfrac{1}{2} \big| \langle [\hat{J}_t, \hat{J}_{t+1}] \rangle \big| \\
+    & \text{(martingale coherence)} \quad \text{prices are } Q_t\text{-martingales}; \;\; \mathrm{CE}^{\star} \ge z_\alpha \sqrt{p(1-p)/n_{\mathrm{eff}}} \\
+    & \text{(Kelly bound)} \quad f_t \le f^{\ast}_t
+    \end{aligned}
+    $$
+  </div>
+  <div class="eq-desc">
+    Twelve closure conditions: the five inherited from Eq. 85 plus the seven v7.0 conditions. The v6.0
+    no-arbitrage constraint splits into coherence and calibration (Eq. 107); the v6.0 ledger constraint is
+    corrected by the num&eacute;raire identity and enforced by fluctuation honesty plus the anytime-valid audit;
+    the Landauer floor takes its conditional form; time consistency acquires its commutator floor; and every
+    bet the controller places is Kelly-bounded. A fixed point that violates any condition is not a final
+    equation &mdash; it is either an accounting fraud (v6.0's words) or, under v7.0's sharper audit, a
+    statistical impossibility.
+  </div>
+</div>
+
+<h3 class="v7">33.1 Reference implementation (num&eacute;raire ledger and market)</h3>
+
+<pre><code>import numpy as np
+
+class NumeraireLedger:
+    """Entropy production, TUR floor, and the anytime-valid audit (Eq. 89-90)."""
+
+    def __init__(self, k_B=1.0, alpha=0.05):
+        self.k_B = k_B
+        self.alpha = alpha          # anytime false-alarm budget (Ville)
+        self.W = 1.0                # e-process capital
+        self.sigmas = []
+
+    def entropy_production(self, log_p_forward, log_p_reverse):
+        """Eq. 89: Sigma_t = KL(P^F || P^R), estimable from telemetry alone."""
+        return float(np.mean(np.asarray(log_p_forward) - np.asarray(log_p_reverse)))
+
+    def jarzynski_ratio(self, sigmas):
+        """Fluctuation honesty: mean(exp(-Sigma)) = 1 for honest channels."""
+        return float(np.mean(np.exp(-np.asarray(sigmas))))
+
+    def tur_floor(self, N):
+        """Eq. 90: detection floor eps* = sqrt(2 k_B Sigma_bar / N)."""
+        if not self.sigmas:
+            return float("inf")
+        return float(np.sqrt(2.0 * self.k_B * np.mean(self.sigmas) / N))
+
+    def step(self, sigma_t, eps_hat, lam):
+        """Update capital W &lt;- W * (1 + lam * eps_hat); alarm iff W &gt;= 1/alpha."""
+        self.sigmas.append(sigma_t)
+        self.W *= (1.0 + lam * eps_hat)
+        return {"W": self.W, "alarm": self.W &gt;= 1.0 / self.alpha}
+
+
+class LMSRMarket:
+    """Hanson market maker + Breeden-Litzenberger strike ladder (Eq. 106)."""
+
+    def __init__(self, n_claims, b=10.0):
+        self.b = b
+        self.q = np.zeros(n_claims)
+
+    def cost(self):
+        return float(self.b * np.log(np.sum(np.exp(self.q / self.b))))
+
+    def price(self, i):
+        e = np.exp(self.q / self.b)
+        return float(e[i] / e.sum())
+
+    def trade(self, i, shares):
+        c0 = self.cost()
+        self.q[i] += shares
+        return self.cost() - c0          # payment by the trader
+
+    def option_price(self, strikes, probs):
+        """Model-free option value: integral over the binary-claim ladder."""
+        return float(np.trapz(probs, strikes))</code></pre>
+
+<h2 class="v7">34. What v7.0 Changes and What It Does Not</h2>
+
+<p>
+  The v7.0 additions are audit, denomination, and derivation &mdash; the equations of Parts I&ndash;VI stand as
+  published, and Table 28.1 records exactly where Part VII supersedes them. The objective (Eq. 5), the
+  meta-objective (Eq. 9), the reflexive potential (Eq. 25), the concept field (Eq. 40), the diagnostic vector
+  (Eq. 66), and the v6.0 economy (Eqs. 71&ndash;85) are unchanged in text. What changes is that the temperature
+  now has a derivation (Eq. 86), the first law an entropy-production term (Eq. 89), the audit a false-alarm
+  guarantee (Eq. 90), the Carnot ceiling a proof (Eq. 92), the phase diagram one bifurcation object instead of
+  four heuristics (Eq. 95), the collapse boundary a graph-level margin (Eq. 96), the option metric a Fisher
+  identity (Eq. 110), the objective an ergodic core (Eq. 108), and every quantum statement an explicit honesty
+  label (Eqs. 101&ndash;105). Two v7.0 results are, as of the research date, unpublished anywhere: the
+  anytime-valid reward-hack audit (Eq. 90) and the debt-avalanche rate function (Eq. 93) &mdash; the
+  framework's own contributions.
+</p>
+
+<div class="companion v7">
+  <span class="label">Figures deferred</span>
+  Four new chart types join the visualization catalogue &mdash; <code>numeraire</code>, <code>landau</code>,
+  <code>avalanche</code>, <code>market</code> &mdash; rendered from the same diagnostic vector $\delta_t$
+  (extended per Eq. 97). They will live in the companion file
+  <code>final-equation-v7-figures.html</code>, alongside the eleven of v5.0 and the three of v6.0:
+  <br><br>
+  <strong>Figure 15</strong> &mdash; Entropy production $\Sigma_t$ and e-process capital $W_n$ across the five
+  policies (Eq. 89, Eq. 90)<br>
+  <strong>Figure 16</strong> &mdash; Landau functional $\mathbb{F}(m)$ and order-parameter trajectory $q_t$
+  across the phase diagram (Eq. 95)<br>
+  <strong>Figure 17</strong> &mdash; Avalanche distribution $P(\Delta\Phi)$ with growing cutoff
+  $\Delta\Phi_c$ (Eq. 97)<br>
+  <strong>Figure 18</strong> &mdash; LMSR price ladder vs. realized capability by horizon (Eq. 106, Eq. 107)
+</div>
+
+<!-- ==================== CONCLUSION ==================== -->
+<h2>35. Conclusion</h2>
+
+<p>
+  The Final Equation has evolved from a second-order capability controller (v1.0) through a meta-cybernetic
+  self-regulator (v2.0), a reflexive capability field (v3.0), a hyperspatial concept field (v4.0), an
+  instrumented framework (v5.0), and a framework with its own physics and economy (v6.0), to a framework with
+  a single currency and audited foundations (v7.0). Each revision made one more layer of the system available
+  to the system itself: the objective, the controller's parameters, the paper's concepts, the observability
+  surface, the cost and commitment and price structures &mdash; and now the audit of all of the above.
+</p>
+
+<p>
+  This text edition provides the complete catalogue: 112 equations, each with an explicit number, name, and
+  description. Every scalar, vector, tensor, operator, functor, loss, price, and floor that appears in the
+  framework is documented. The companion documents <code>final-equation-v5-figures.html</code>,
+  <code>final-equation-v6-figures.html</code>, and <code>final-equation-v7-figures.html</code> render the
+  eighteen figures that visualize the most load-bearing parameters of the catalogue, using the same equation
+  numbers as this document.
+</p>
+
+<p>
+  The final equation is a fixed point of a reflexive operator over a concept field whose own concepts include
+  the concepts of this paper, rendered through a visualization operator whose own figures include the figures
+  of this paper &mdash; and it is now a quantity whose every cost, price, floor, and alarm is denominated in
+  entropy production, whose phase boundaries are derived bifurcations, whose forecasts are priced by an
+  internal market, and whose honesty is enforced by a martingale that anytime-valid statistics cannot
+  deceive. It does not approach a target; it is the target &mdash; and now nothing about it is postulated that
+  could be derived, and nothing derived that cannot be tested on its own telemetry.
+</p>
+
+<footer class="docfooter">
+  <strong>Final Equation v7.0 &mdash; The Complete Equation Catalogue</strong><br>
+  Sernik (Szmelc Research Lab) &middot; Gemini 3 Flash (Google AI Research / Web) &middot; DeepSeek (DeepSeek AI) &middot; GLM (Z.ai / ZCode)<br>
+  Autonomous Systems &amp; Neuro-Symbolic Control Research &middot; December 2026<br>
+  <span class="no-print">Print with Ctrl/Cmd+P &rarr; Save as PDF. Enable &ldquo;Background graphics&rdquo; for shading.</span>
+</footer>
+
+</body>
+</html>

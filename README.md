@@ -33,6 +33,13 @@ Control, feedback and systems design for autonomous agents and human–machine o
 
 - *(no papers yet)*
 
+### [Cybersecurity](Cybersecurity/)
+
+Coordinated-disclosure write-ups and root-cause analyses of security issues in web applications and sandboxed execution environments.
+
+- [Anatomy of Security Theater](Cybersecurity/anatomy-of-security-theater.md) `md`
+- [Hades Sandbox Isolation Assessment](Cybersecurity/hades-sandbox-isolation.md) `md`
+
 ### [Machine Learning](Machine-Learning/)
 
 Model design, training, inference engines and quantization.
@@ -43,7 +50,23 @@ Model design, training, inference engines and quantization.
 
 Formal models and equation catalogues: the Final Equation framework and its supporting notes.
 
-- *(no papers yet)*
+- **[Final Equation](Mathematics/Final-Equation/)** — "Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration" — an evolving equation catalogue and whitepaper on steering autonomous agents by leverage instead of linear task order (v1.0 objective → v12.0 catalogue).
+  - [Final Equation v12.0 — Complete Equation Catalogue](Mathematics/Final-Equation/final-equation-v12.html) `html` — **latest**
+  - notes/
+    - [DeepSeek Shared Conversation](Mathematics/Final-Equation/notes/deepseek-review-b9ltf0ae4b49d7ngp9.md) `md`
+    - [Entropy pays, emergence selects: formalizing the Final Equation](Mathematics/Final-Equation/notes/entropia-i-emergencja.md) `md`
+    - entropia-i-emergencja/
+      - [Emergence, Self-Organization, and Criticality as Mathematical Foundations for the Final-Equation Framework](Mathematics/Final-Equation/notes/entropia-i-emergencja/emergence-criticality.md) `md`
+      - [Probability Theory, Information Theory, and Mathematical Statistics as the Backbone of the Final Equation (v6.0)](Mathematics/Final-Equation/notes/entropia-i-emergencja/probability-information.md) `md`
+      - [Quantum Physics Connections for the Final Equation Framework (v7.0 candidate material)](Mathematics/Final-Equation/notes/entropia-i-emergencja/quantum-physics.md) `md`
+      - [Thermodynamics of Computation & Non-Equilibrium Statistical Mechanics as Foundations for the "Entropy Does All the Work" Reading](Mathematics/Final-Equation/notes/entropia-i-emergencja/thermodynamics-entropy.md) `md`
+  - [versions/](Mathematics/Final-Equation/versions/) — 13 archived older versions
+  - whitepaper/
+    - [Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration](Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper-rev2.md) `md`
+    - [Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration](Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper.md) `md`
+    - [Autonomous capability acceleration whitepaper](Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper.pdf) `pdf`
+    - [Autonomous capability acceleration whitepaper](Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper.tex) `tex`
+    - [Second order tensor synergy control](Mathematics/Final-Equation/whitepaper/second-order-tensor-synergy-control.pdf) `pdf`
 
 ### [Semantics](Semantics/)
 
