@@ -1,0 +1,5 @@
+# Rendered papers: huge single-line files, diffs are noise.
+*.html -diff linguist-generated
+*.json -diff
+*.pdf  binary
+*.js   -diff linguist-vendored
