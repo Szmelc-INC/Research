@@ -11,7 +11,7 @@ should hold utilisation at 70 %, but its metric arrives 4 ticks late. The simula
 | Setpoint / metric | Utilisation 0.70 ± 0.07; guard: number of scaling moves |
 | Sensor | Utilisation query, 2 % noise, 4 ticks late |
 | Actuator | Worker count, 1..200, whole workers |
-| Error | log(utilisation / 0.70), because workers act multiplicatively |
+| Error | log(0.70 / utilisation), because workers act multiplicatively; more workers lower utilisation, so the correction has the opposite sign |
 | Gain | Varied below |
 | Cadence | Varied below; an action is visible after 5 ticks |
 | Stability check | Repeated swings from one limit to the other = gain too high for the delay |

@@ -11,9 +11,10 @@ LOOP CARD
 - Guard metric (must not get worse): <metric, limit>
 - Sensor: run `<command>`; read <field>
 - Actuator: <one knob, file or flag>; range <min>..<max>; smallest step <step>; undo with <command>
-- Error: <setpoint − measurement | log(measurement / setpoint)>
+- Error: <setpoint − measurement | log(setpoint / measurement)>; raising the knob <raises | lowers> the metric
 - Gain: remove about <0.5> of the error per step
-- Cadence: an action is fully visible after <time | runs | steps>; never decide sooner
+- Cadence: an action is fully visible after <time | runs | steps>; never correct sooner, but read the guard
+  at every sample and retreat on the first break (a batch of readings must stop itself when the guard breaks)
 - Stability check: if the error changes sign without shrinking, halve the gain; if it grows twice in a row,
   roll back to the last good value and recheck the direction
 - Stop rule: success = in band <3> independent measurements in a row with the guard intact;
@@ -23,10 +24,12 @@ PROCEDURE
 1. Baseline: run the sensor <3–5> times unchanged; report the mean and the spread (noise). Widen the band to
    at least twice the noise, or average more runs.
 2. Make one small reversible move to confirm that the knob moves the metric in the expected direction.
+   Then print the filled-in card.
 3. Loop: measure → compute the error → do nothing inside the band, otherwise change only this one knob by
-   gain × error, within its range → wait one cadence → measure. Compute the step from the last two settled
-   readings (change in metric per change in knob) instead of guessing it. If the metric jumps while the knob
-   did not move, the system changed: retreat once if the guard broke, wait, and recompute from fresh readings.
+   gain × error in the confirmed direction, within its range → wait one cadence → measure. Compute the step
+   from the last two settled readings (change in metric per change in knob) instead of guessing it. If the
+   metric jumps while the knob did not move, the system changed: retreat once if the guard broke, wait, and
+   recompute from fresh readings.
 4. Log every step as: step | knob | metric | error | guard | decision
 5. Stop at the first stop rule that fires. Do not edit the sensor, the target or the guard to get there.
 

@@ -17,31 +17,32 @@ refine around the best value. The rest of the skill (noise, guard, stop rules, r
 
 ## 1. Fill in the loop card before the first change
 
-**Required output:** after reading the task and the tool's usage, and before the first change, print this table
-with all eight rows filled in for the case at hand ("unknown, will measure" is a valid entry). Print it again
-with the measured values in the final report. A loop without a visible card cannot be reviewed.
+Fill it in from the task and the baseline (section 2, step 1); only then touch the knob. **Required output:** the
+final report contains this table, all eight rows, with the measured values. A loop without a visible card
+cannot be reviewed.
 
 | Field | Question it answers |
 |---|---|
 | **Setpoint / metric** | Which number, which target, which tolerance band? Add one **guard metric** that must not get worse. |
 | **Sensor** | Which exact command prints the number? How noisy is it (spread of 3–5 runs with no change)? |
 | **Actuator** | Which one knob do you turn? Its minimum, maximum, smallest step, and how to undo it. |
-| **Error** | Setpoint − measurement, signed. Use a ratio or log when the knob acts multiplicatively. |
+| **Error** | Setpoint − measurement, signed; log(setpoint / measurement) when the knob acts multiplicatively. |
 | **Gain** | What fraction of the error should one action remove? |
 | **Cadence** | How long until an action is fully visible in the sensor? Decide no more often than that. |
 | **Stability check** | What pattern in the history means "too aggressive", and what do you do then? |
 | **Stop rule** | Success, budget, stall and rollback conditions, as numbers. |
 
 If the target must hold "always" or "for any seed", the metric is the worst case or the pass rate over many
-runs, not one reading. If a field stays empty, that is the next thing to work on. A ready-to-paste version for another agent is
-in [`prompt.md`](prompt.md).
+runs, not one reading. If a field stays empty, that is the next thing to work on. A ready-to-paste version
+for another agent is in [`prompt.md`](prompt.md).
 
 ## 2. Run the loop
 
 1. **Baseline.** Run the sensor 3–5 times without changing anything. The spread is the noise. Set the
    band to at least twice the noise; if the target needs a tighter band, average more runs first.
 2. **Check the sign.** Make one small, reversible move. Confirm that the metric moves, and in the
-   expected direction. If it does not move, the knob or the sensor is wrong: fix that, do not push harder.
+   expected direction. If raising the knob *lowers* the metric, a positive error means turning the knob down.
+   If the metric does not move, the knob or the sensor is wrong: fix that, do not push harder.
 3. **Iterate.** Measure → error → if inside the band, do nothing → otherwise change *one* knob by
    gain × error, clamped to its limits → wait one cadence → measure again. Log every pass:
 
@@ -58,6 +59,9 @@ Let **D** be the number of further decisions you make before the effect of one b
 
 - **Best: make D = 0.** Wait for the effect, then decide. A gain of 0.5–1 is then safe if your estimate of
   the knob's effect is roughly right; the loop turns unstable at 2.
+- **Cadence limits corrections, not looking.** Read the metric and the guard at every sample, also while you wait
+  for an effect, and retreat on the first guard break. If you take several readings in one command, make that
+  command stop itself as soon as the guard breaks.
 - **Compute the step, do not guess it.** Two settled readings at different knob values give the knob's effect:
   `next = knob + gain × (target − metric) × (knob₂ − knob₁) / (metric₂ − metric₁)`. Creeping up in fixed
   small steps wastes the budget; a computed step usually lands near the target in 2–3 moves. First
@@ -108,7 +112,7 @@ limit, stale sensor, or more than M reversals per window; on alarm it holds the 
 | Typical noise | Machine load, caches | Bursts, sampling | Mini-batches, seeds |
 | Actuator | One change per commit | Worker count, rate limit | Learning rate first, then one other setting |
 | Undo | `git revert` | Previous value | Last good checkpoint |
-| Error | Measured − target, ms | log(utilisation / target) | Loss − target; slope of the smoothed loss |
+| Error | Target − measured, ms | log(target / utilisation); more workers lower it | Target − loss; slope of the smoothed loss |
 | Gain | Biggest profiled hotspot first | See section 3 | ×1.1–1.5 up, ×0.5 down |
 | Cadence | One full benchmark run | Start-up + metric delay | Enough steps to see a trend above the noise; smoothing adds delay |
 | Unstable looks like | A fix and its revert alternate | Replica flapping | Loss oscillates, grows or becomes NaN |
