@@ -24,7 +24,7 @@ Status: **computed** as stated · **corrected** (a later repair or missing preco
 | [Capability jerk](#capability-jerk) | 22 | computed |
 | [Safety margin](#safety-margin) | 21 | computed |
 | [Contraction bound of the reflexive fixed point](#contraction-bound-of-the-reflexive-fixed-point) | 28 | gap |
-| [Lyapunov exponent and spectral radius](#lyapunov-exponent-and-spectral-radius) | 33–34 | gap |
+| [Lyapunov exponent and spectral radius](#lyapunov-exponent-and-spectral-radius) | 33–34, 95 | gap |
 | [Control parameter of the phase diagram](#control-parameter-of-the-phase-diagram) | 36 | corrected |
 | [Landau functional](#landau-functional) | 37, 95 | gap |
 | [Burst sizes near criticality](#burst-sizes-near-criticality) | 97 | computed |
@@ -144,8 +144,8 @@ $$
 
 The learning rate is a loop gain; a controller around it finds this edge without knowing H.
 
-- **Worked number:** λ_max = 10: η < 0.2
-- **Code:** [`learning_rate.run`](../algorithms/cybernetics/learning_rate.py) · **Test:** [`test_gradient_descent_diverges_above_two_over_curvature`](../algorithms/tests/test_control.py)
+- **Worked number:** logistic regression: edge 0.2219; the bold-driver loop starts at 0.0022 and settles at 0.2394
+- **Code:** [`learning_rate.run`](../algorithms/cybernetics/learning_rate.py) · **Test:** [`test_learning_rate_loop_finds_the_edge`](../algorithms/tests/test_control.py)
 - **Source:** applied-cybernetics §6.1 · **Status:** computed
 
 ### Jain's fairness index
@@ -228,9 +228,9 @@ $$
 \left\lVert \frac{\partial B_{\text{self}}}{\partial \theta} \right\rVert_F \le \varepsilon < 1
 $$
 
-The catalogue calls this sufficient for a unique fixed point. It is not: the slope of the whole map is ε times the sensitivity of the best response, and that product must stay below 1.
+The catalogue calls this sufficient for a unique fixed point. It is not: the slope of the whole map is ε times the sensitivity of the best response, and that product must stay below 1. The counterexample has B_self ≥ 0, as Eq. 26 requires.
 
-- **Worked number:** ε = 0.9 < 1, leverage 2: the iteration ends at -1.7659 or at 1.7659, depending on the start
+- **Worked number:** ε = 0.9 < 1, leverage 2: the iteration ends at 0.0341 or at 3.5659, depending on the start
 - **Code:** [`final_equation.reflexive_map`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_small_self_coupling_does_not_imply_a_unique_fixed_point`](../algorithms/tests/test_final_equation.py)
 - **Source:** [Final Equation](https://github.com/sernik77/Research/tree/main/Mathematics/Final-Equation) Eq. 28 · **Status:** gap
 
@@ -240,11 +240,11 @@ $$
 \lambda_L = \lim_{T \to \infty} \frac{1}{T} \ln \frac{\lVert \delta\Phi_T \rVert}{\lVert \delta\Phi_0 \rVert}, \qquad \lambda_L = \ln \rho(M)
 $$
 
-The second equality (Eq. 95) holds for a constant M. For a changing M_t it can miss real growth, so a monitor must follow the product, not the radius of each step.
+The definition (Eq. 34) holds. The gap is Eq. 95, which sets λ_L = ln ρ(M_t): true for a constant M or a scalar one, but for a changing matrix it can miss real growth. A monitor must follow the product, not the radius of each step.
 
 - **Worked number:** M and Mᵀ alternating, each with ρ = 0: λ_L = 0.6931 (ln 2 = 0.6931)
 - **Code:** [`final_equation.lyapunov_exponent`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_radius_misses_growth_of_switching_dynamics`](../algorithms/tests/test_final_equation.py)
-- **Source:** [Final Equation](https://github.com/sernik77/Research/tree/main/Mathematics/Final-Equation) Eq. 33–34 · **Status:** gap
+- **Source:** [Final Equation](https://github.com/sernik77/Research/tree/main/Mathematics/Final-Equation) Eq. 33–34, 95 · **Status:** gap
 
 ### Control parameter of the phase diagram
 
@@ -255,7 +255,7 @@ $$
 Published as the order parameter (Eq. 36), relabelled by Eq. 95. Growth beats friction above 1.
 
 - **Worked number:** debt 0 / 0.2 / 2: η = 1.624 / 1.437 / 0.706
-- **Code:** [`final_equation.control_parameter`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_landau_branch_is_the_minimum_with_exponent_one_half`](../algorithms/tests/test_final_equation.py)
+- **Code:** [`final_equation.control_parameter`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_control_parameter_crosses_one_where_growth_stops`](../algorithms/tests/test_final_equation.py)
 - **Source:** [Final Equation](https://github.com/sernik77/Research/tree/main/Mathematics/Final-Equation) Eq. 36 · **Status:** corrected
 
 ### Landau functional
@@ -264,7 +264,7 @@ $$
 F(m) = \frac{a (1 - \eta)}{2} m^2 + \frac{u}{4} m^4, \quad m^\ast = \sqrt{a (\eta - 1) / u}
 $$
 
-The onset at η = 1 and the exponent 1/2 hold. The upper boundary η_safe does not follow: on the grown branch the curvature is 2a(η − 1) > 0 for every η > 1, so this functional has no spinodal there. It needs a debt term or a higher-order one.
+The onset at η = 1 and the exponent 1/2 hold. The upper boundary η_safe does not follow from the printed functional: at fixed η the curvature on the grown branch is 2a(η − 1) > 0 for every η > 1. The catalogue says that a debt coupling bends the branch back to a spinodal, but gives no formula for it.
 
 - **Worked number:** η = 1.2: minimum at m = 0.4472, curvature there 0.400 > 0
 - **Code:** [`final_equation.landau_minimum`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_landau_has_no_spinodal_above_onset`](../algorithms/tests/test_final_equation.py)
@@ -350,9 +350,9 @@ $$
 u_{5,k+1} = u_{5,k} + N(u_k)\, b\, \Delta t, \quad u_{7,k+1} = u_{7,k} + 0.2\, \Delta u_{5,k}
 $$
 
-The cap keeps the 5h window below 0.89 as long as the true burn is at most the estimated one. The pace law saturates: one agent all day already spends the week in under a day of work.
+The cap keeps the 5h window below 0.89 as long as the true burn is at most the estimated one. The pace law saturates at its floor of one agent, which alone spends the weekly allowance in 19 hours of work.
 
-- **Worked number:** steady work, true burn as estimated: 5h peak 0.839, 90 % of the week gone after 26 h
+- **Worked number:** default constants, steady work, true burn as estimated: 5h peak 0.839, 90 % of the week gone after 26 h
 - **Code:** [`budget.simulate`](../algorithms/cybernetics/budget.py) · **Test:** [`test_agent_count_cannot_pace_the_week`](../algorithms/tests/test_regulators.py)
 - **Source:** [Final Equation](https://github.com/sernik77/Research/tree/main/Mathematics/Final-Equation) Eq.  · **Status:** computed
 
@@ -365,7 +365,7 @@ $$
 U counts the waiting tasks, the other factors are scored 1–5. A heuristic, not an optimum.
 
 - **Worked number:** V4 I5 C2 R1 with two waiting tasks (U = 3): priority 30
-- **Code:** [`rapid.priority`](../algorithms/cybernetics/rapid.py) · **Test:** [`test_rapid_beats_the_linear_order_on_average`](../algorithms/tests/test_regulators.py)
+- **Code:** [`rapid.priority`](../algorithms/cybernetics/rapid.py) · **Test:** [`test_priority_counts_the_waiting_tasks`](../algorithms/tests/test_regulators.py)
 - **Source:** [notes/rapid.md](../notes/rapid.md) · **Status:** computed
 
 ## Coverage of the Final Equation catalogue

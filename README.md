@@ -17,12 +17,12 @@ tested algorithms, and a catalogue of real loops.
 ## What it has shown so far
 
 - **A blind second loop helps, but not always.** Ashby's homeostat regains stability after about 72 % of
-  environment changes (200 seeds). The same system without the second loop never does.
+  environment changes (200 seeds). The same system without the second loop cannot, by construction.
   [Paper, §7.1](theory/applied-cybernetics/applied-cybernetics.md)
-- **The budget planner cannot pace a week by counting agents.** In simulation, steady work spends 90 % of the weekly
-  allowance in 26 hours. [Loop card](loops/budget-planner.md)
+- **The budget planner cannot pace a week by counting agents.** In simulation with the default constants, steady work
+  spends 90 % of the weekly allowance in 26 hours. [Loop card](loops/budget-planner.md)
 - **Three Final Equation claims do not hold as stated:** the contraction bound (Eq. 28), λ_L = ln ρ(M_t) for changing
-  dynamics, and the derived upper phase boundary (both Eq. 95). [Equations with status "gap"](equations/README.md)
+  matrices (Eq. 95), and the upper phase boundary, whose debt coupling is asserted but not given (Eq. 95). [Equations with status "gap"](equations/README.md)
 - **RAPID beats a linear plan** by 14 % in delay cost on random plans, and a shorter formula beats RAPID on that
   measure. [Note](notes/rapid.md)
 

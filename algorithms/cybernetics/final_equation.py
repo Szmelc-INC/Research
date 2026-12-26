@@ -66,10 +66,14 @@ def safety_margin(debt: float, debt_max: float, qual: float, qual_min: float, op
 
 
 # --------------------------------------------------------- growth, phases, bursts ----
+def productive_block() -> np.ndarray:
+    """The symmetrised coupling restricted to the productive metrics, P B P^T in Eq. 95."""
+    return B_SYM[np.ix_(PRODUCTIVE, PRODUCTIVE)]
+
+
 def control_parameter(debt: float, c_debt: float = C_DEBT) -> float:
     """Eq. 36 as relabelled by Eq. 95: productive coupling over debt friction."""
-    block = B_SYM[np.ix_(PRODUCTIVE, PRODUCTIVE)]
-    return float(np.abs(np.linalg.eigvalsh(block)).max() / (1 + c_debt * debt))
+    return float(np.abs(np.linalg.eigvalsh(productive_block())).max() / (1 + c_debt * debt))
 
 
 def lyapunov_exponent(mats: list[np.ndarray], n: int, seed: int = 0) -> float:
@@ -170,7 +174,9 @@ def growth_rate(f: float, p: float, odds: float) -> float:
 def reflexive_map(theta: float, eps: float, leverage: float) -> float:
     """Eq. 28 test case: best response of J(x; theta) = -x^2 / 2 + leverage * b(theta) * x.
 
-    The self-coupling b(theta) = eps sin(theta) satisfies |db/dtheta| <= eps, yet the slope of this
-    map is up to leverage * eps, and that is the number that must stay below 1.
+    The self-coupling b(theta) = eps (1 + sin(theta - c)), c = leverage * eps, is >= 0, so it is a
+    1x1 case of B_self = U U^T (Eq. 26), and |db/dtheta| <= eps. Yet the slope of this map is up to
+    leverage * eps, and that is the number that must stay below 1. theta = c is always a fixed point.
     """
-    return leverage * eps * math.sin(theta)
+    c = leverage * eps
+    return leverage * eps * (1 + math.sin(theta - c))

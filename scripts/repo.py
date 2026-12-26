@@ -3,7 +3,7 @@
 
 Usage:
   scripts/repo.py build    regenerate equations/README.md and the loop index in loops/README.md
-  scripts/repo.py check    verify: generated files fresh, code and tests of every equation exist,
+  scripts/repo.py check    verify: generated files fresh, every equation has code and a test that calls it,
                            loop cards complete, notes match their manifest, relative links resolve
 """
 from __future__ import annotations
@@ -110,10 +110,13 @@ def check() -> list[str]:
             bad.append(f"{e.id}: no function {e.code}")
         file, _, test = e.test.partition("::")
         path = ROOT / "algorithms/tests" / file
-        names = {n.name for n in ast.walk(ast.parse(path.read_text())) if isinstance(n, ast.FunctionDef)} \
-            if path.is_file() else set()
-        if test not in names:
+        source = path.read_text(encoding="utf-8") if path.is_file() else ""
+        body = next((ast.get_source_segment(source, n) or "" for n in ast.parse(source).body
+                     if isinstance(n, ast.FunctionDef) and n.name == test), None)
+        if body is None:
             bad.append(f"{e.id}: no test {e.test}")
+        elif not re.search(rf"\b{fn}\(", body):
+            bad.append(f"{e.id}: {test} never calls {fn}")
         if e.status not in STATUSES:
             bad.append(f"{e.id}: unknown status {e.status}")
     for p in cards():

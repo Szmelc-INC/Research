@@ -63,6 +63,14 @@ def test_radius_misses_growth_of_switching_dynamics():
     assert fe.lyapunov_exponent([m, m.T], 20_000) == pytest.approx(math.log(2), abs=1e-3)
 
 
+def test_control_parameter_crosses_one_where_growth_stops():
+    for debt, grows in ((0.94, True), (0.98, False)):
+        v = np.ones(5)
+        for _ in range(3000):
+            v = fe.productive_block() @ v / (1 + fe.C_DEBT * debt)
+        assert (np.linalg.norm(v) > np.sqrt(5)) == grows == (fe.control_parameter(debt) > 1)
+
+
 def test_landau_branch_is_the_minimum_with_exponent_one_half():
     grid = np.linspace(0, 3, 30_001)
     for eta in (0.5, 1.0, 1.2, 3.0):
@@ -131,7 +139,10 @@ def test_kelly_maximises_growth_and_overbetting_ruins():
 
 def test_small_self_coupling_does_not_imply_a_unique_fixed_point():
     from cybernetics.loops import fixed_point
-    ends = {round(fixed_point(lambda t: fe.reflexive_map(t, 0.9, 2.0), x0)[0], 6) for x0 in (-1.0, 1.0)}
-    assert len(ends) == 2                                     # |db/dtheta| <= 0.9 < 1, two attractors
-    ends = {round(fixed_point(lambda t: fe.reflexive_map(t, 0.9, 1.0), x0)[0], 6) for x0 in (-1.0, 1.0)}
-    assert len({abs(e) for e in ends}) == 1                   # leverage * eps < 1: one
+
+    def ends(leverage):
+        c = 0.9 * leverage
+        return {round(fixed_point(lambda t: fe.reflexive_map(t, 0.9, leverage), c + d)[0], 6) for d in (-1.0, 1.0)}
+
+    assert len(ends(2.0)) == 2                                # |db/dtheta| <= 0.9 < 1, two attractors
+    assert ends(1.0) == {0.9}                                 # leverage * eps < 1: one

@@ -16,16 +16,18 @@ Decides how many agents run, and at what effort, so that the weekly Claude allow
 | **Stability check** | N₅ predicts the burn, so u₅ stays below 0.89 while the true burn is at most 0.0043 per agent and minute |
 | **Stop rule** | No new agents at u₅ ≥ 0.80 or u₇ ≥ 0.90; PAUSE at u₅ ≥ 0.89; at most 1 agent on non-live data |
 
-The autopilot runs the same function with other constants (spawn stop 0.88, pause 0.97, burn 0.0054).
+The autopilot runs the same function with other constants: spawn stop 0.88, pause 0.97, burn 0.0054, and until
+2027-01-03 a ratio of 0.1 instead of 0.2 (`~/.config/agentic/autopilot.json`, read on 2026-12-26).
 
 ## Failure modes
 
 - **It cannot pace the week by counting agents.** With the default constants one agent working without a break burns
   0.0043 · 60 = 26 % of a 5h window per hour, so the weekly allowance lasts about 19 hours of such work. Pacing over
-  seven days would need about 0.1 agents, and the actuator only offers 0 or 1. In the closed-loop simulation
-  ([`budget.simulate`](../algorithms/cybernetics/budget.py), steady work) 90 % of the week is gone after 26 hours, and
-  the 5h cap is what limits the pool, not the pace law. The knob that could pace is *when* agents run (duty),
-  which the formula treats as a constant.
+  seven days would need about 0.1 agents, but the pace law never goes below 1. In the closed-loop simulation
+  ([`budget.simulate`](../algorithms/cybernetics/budget.py), steady work) it runs 1–3 agents until the 5h cutoffs stop them, and
+  90 % of the week is gone after 26 hours; with the ratio at 0.1 it is 52 hours. The knob that could pace is *when*
+  agents run (duty), which the formula treats as a constant. Real workers also wait and finish, so this is an upper bound
+  on the speed, not a forecast.
 - **The burn constant drifts.** If agents really burn three times the estimate, the cap fails and u₅ hits 1 (simulated).
   Recalibrating the constant from measured burn is a slower loop, and today a person runs it.
 - **Stale sensor.** On snapshots the planner allows one agent only: it degrades instead of trusting old data.

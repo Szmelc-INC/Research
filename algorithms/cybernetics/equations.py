@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import aimd, budget, deadtime, loops, pid, rapid
+from . import aimd, budget, deadtime, learning_rate, loops, pid, rapid
 from . import final_equation as fe
 
 STATUSES = ("computed", "corrected", "gap")
@@ -49,8 +49,17 @@ def _switching() -> str:
 
 
 def _reflexive() -> str:
-    ends = [loops.fixed_point(lambda t: fe.reflexive_map(t, 0.9, 2.0), x)[0] for x in (-1.0, 1.0)]
+    ends = [loops.fixed_point(lambda t: fe.reflexive_map(t, 0.9, 2.0), 1.8 + d)[0] for d in (-1.0, 1.0)]
     return f"ε = 0.9 < 1, leverage 2: the iteration ends at {ends[0]:.4f} or at {ends[1]:.4f}, depending on the start"
+
+
+def _edge() -> str:
+    x, y = learning_rate.make_problem()
+    w = learning_rate.newton_opt(x, y)
+    edge = 2 / np.linalg.eigvalsh(learning_rate.hessian(w, x)).max()
+    _, etas, _ = learning_rate.run(x, y, learning_rate.loss_grad(w, x, y)[0], "bold-driver", 0.01 * edge)
+    return (f"logistic regression: edge {edge:.4f}; the bold-driver loop starts at {0.01 * edge:.4f} "
+            f"and settles at {np.median(etas[-200:]):.4f}")
 
 
 def _gibbs() -> str:
@@ -77,7 +86,7 @@ def _variety() -> str:
 def _governor() -> str:
     rows = budget.simulate(lambda t: budget.Consts().b5)
     full = next(r[0] for r in rows if r[2] >= 0.9)
-    return f"steady work, true burn as estimated: 5h peak {max(r[1] for r in rows):.3f}, 90 % of the week gone after {full:.0f} h"
+    return f"default constants, steady work, true burn as estimated: 5h peak {max(r[1] for r in rows):.3f}, 90 % of the week gone after {full:.0f} h"
 
 
 def _plan() -> str:
@@ -143,8 +152,8 @@ EQUATIONS = [
     Equation("gd-edge", LEARN, "Stability edge of gradient descent",
              r"0 < \eta < \frac{2}{\lambda_{\max}(H)}",
              "The learning rate is a loop gain; a controller around it finds this edge without knowing H.",
-             "learning_rate:run", "test_control.py::test_gradient_descent_diverges_above_two_over_curvature",
-             lambda: f"λ_max = 10: η < {2 / 10}", "applied-cybernetics §6.1"),
+             "learning_rate:run", "test_control.py::test_learning_rate_loop_finds_the_edge",
+             _edge, "applied-cybernetics §6.1"),
     Equation("jain", LEARN, "Jain's fairness index",
              r"J(x) = \frac{(\sum_i x_i)^2}{n \sum_i x_i^2}",
              "Of the four linear laws with one-bit feedback only AIMD drives it to 1 and stays efficient.",
@@ -186,29 +195,31 @@ EQUATIONS = [
     Equation("fe-contraction", FINAL, "Contraction bound of the reflexive fixed point",
              r"\left\lVert \frac{\partial B_{\text{self}}}{\partial \theta} \right\rVert_F \le \varepsilon < 1",
              "The catalogue calls this sufficient for a unique fixed point. It is not: the slope of the whole map is ε times "
-             "the sensitivity of the best response, and that product must stay below 1.",
+             "the sensitivity of the best response, and that product must stay below 1. The counterexample has "
+             "B_self ≥ 0, as Eq. 26 requires.",
              "final_equation:reflexive_map",
              "test_final_equation.py::test_small_self_coupling_does_not_imply_a_unique_fixed_point",
              _reflexive, fe=(28,), status="gap"),
     Equation("fe-lyapunov", FINAL, "Lyapunov exponent and spectral radius",
              r"\lambda_L = \lim_{T \to \infty} \frac{1}{T} \ln \frac{\lVert \delta\Phi_T \rVert}{\lVert \delta\Phi_0 \rVert}, "
              r"\qquad \lambda_L = \ln \rho(M)",
-             "The second equality (Eq. 95) holds for a constant M. For a changing M_t it can miss real growth, so a "
-             "monitor must follow the product, not the radius of each step.",
+             "The definition (Eq. 34) holds. The gap is Eq. 95, which sets λ_L = ln ρ(M_t): true for a constant M or a scalar "
+             "one, but for a changing matrix it can miss real growth. A monitor must follow the product, not the radius "
+             "of each step.",
              "final_equation:lyapunov_exponent", "test_final_equation.py::test_radius_misses_growth_of_switching_dynamics",
-             _switching, fe=(33, 34), status="gap"),
+             _switching, fe=(33, 34, 95), status="gap"),
     Equation("fe-control-parameter", FINAL, "Control parameter of the phase diagram",
              r"\eta = \frac{\rho(\tilde B_{\mathcal P})}{1 + c_{\text{debt}}\, s_{\text{debt}}}",
              "Published as the order parameter (Eq. 36), relabelled by Eq. 95. Growth beats friction above 1.",
              "final_equation:control_parameter",
-             "test_final_equation.py::test_landau_branch_is_the_minimum_with_exponent_one_half",
+             "test_final_equation.py::test_control_parameter_crosses_one_where_growth_stops",
              lambda: f"debt 0 / 0.2 / 2: η = {fe.control_parameter(0):.3f} / {fe.control_parameter(0.2):.3f} / "
                      f"{fe.control_parameter(2):.3f}", fe=(36,), status="corrected"),
     Equation("fe-landau", FINAL, "Landau functional",
              r"F(m) = \frac{a (1 - \eta)}{2} m^2 + \frac{u}{4} m^4, \quad m^\ast = \sqrt{a (\eta - 1) / u}",
-             "The onset at η = 1 and the exponent 1/2 hold. The upper boundary η_safe does not follow: on the grown "
-             "branch the curvature is 2a(η − 1) > 0 for every η > 1, so this functional has no spinodal there. It needs a "
-             "debt term or a higher-order one.",
+             "The onset at η = 1 and the exponent 1/2 hold. The upper boundary η_safe does not follow from the "
+             "printed functional: at fixed η the curvature on the grown branch is 2a(η − 1) > 0 for every η > 1. The "
+             "catalogue says that a debt coupling bends the branch back to a spinodal, but gives no formula for it.",
              "final_equation:landau_minimum", "test_final_equation.py::test_landau_has_no_spinodal_above_onset",
              _landau, fe=(37, 95), status="gap"),
     Equation("fe-avalanche", FINAL, "Burst sizes near criticality",
@@ -249,11 +260,11 @@ EQUATIONS = [
     Equation("budget-closed-loop", SELF, "Budget planner in closed loop",
              r"u_{5,k+1} = u_{5,k} + N(u_k)\, b\, \Delta t, \quad u_{7,k+1} = u_{7,k} + 0.2\, \Delta u_{5,k}",
              "The cap keeps the 5h window below 0.89 as long as the true burn is at most the estimated one. The pace law "
-             "saturates: one agent all day already spends the week in under a day of work.",
+             "saturates at its floor of one agent, which alone spends the weekly allowance in 19 hours of work.",
              "budget:simulate", "test_regulators.py::test_agent_count_cannot_pace_the_week", _governor),
     Equation("rapid-priority", SELF, "RAPID priority",
              r"\text{priority} = \frac{U \cdot V \cdot I}{C \cdot R}",
              "U counts the waiting tasks, the other factors are scored 1–5. A heuristic, not an optimum.",
-             "rapid:priority", "test_regulators.py::test_rapid_beats_the_linear_order_on_average", _rapid,
+             "rapid:priority", "test_regulators.py::test_priority_counts_the_waiting_tasks", _rapid,
              "[notes/rapid.md](../notes/rapid.md)"),
 ]

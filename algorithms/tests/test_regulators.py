@@ -57,6 +57,14 @@ def test_schedule_respects_dependencies():
         rapid.schedule([rapid.Task("a", ("b",)), rapid.Task("b", ("a",))])
 
 
+def test_priority_counts_the_waiting_tasks():
+    first = rapid.Task("first", value=4, stability=5, cost=2, rework=1)
+    waiting = [rapid.Task(f"w{i}", ("first",)) for i in range(9)]
+    assert rapid.priority(first, [first]) == 10
+    assert rapid.priority(first, [first, *waiting[:2]]) == 30
+    assert rapid.priority(first, [first, *waiting]) == 50       # U is capped at 5
+
+
 def test_rapid_beats_the_linear_order_on_average():
     result = rapid.benchmark(200)
     mean, better = result["RAPID  U V I / (C R)"]
