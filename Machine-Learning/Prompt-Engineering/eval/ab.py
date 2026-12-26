@@ -73,6 +73,12 @@ def chat(model, system, prompt, seed):
         return json.load(r)
 
 
+def unload(model):
+    """Free the model now: Ollama may otherwise keep the next one waiting until keep_alive runs out."""
+    body = json.dumps(dict(model=model, keep_alive=0)).encode()
+    urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", body, {"Content-Type": "application/json"}), timeout=60).read()
+
+
 def tasks():
     return [json.loads(l) for l in (HERE / "tasks.jsonl").read_text(encoding="utf-8").splitlines()]
 
@@ -107,6 +113,7 @@ def run(a):
                 for row in pool.map(one, jobs):
                     fh.write(json.dumps(row, ensure_ascii=False) + "\n")
                     fh.flush()
+                unload(model)
 
 
 def boot(d, n=5000):
