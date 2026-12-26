@@ -37,3 +37,5 @@ ignore = ["B905"]
 
 [tool.ruff.lint.per-file-ignores]
 "theory/applied-cybernetics/poc/*" = ["E501"]
+"scripts/repo.py" = ["E501"]
+"algorithms/cybernetics/equations.py" = ["E501"]

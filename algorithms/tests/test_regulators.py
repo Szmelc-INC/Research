@@ -45,19 +45,10 @@ def test_guard_has_hysteresis():
     assert budget.guard(0.1, 0.993, False)[0] == "kill" and budget.guard(0.1, 0.985, False)[0] == "hold"
 
 
-def random_dag(n, rng):
-    tasks = []
-    for i in range(n):
-        k = min(i, int(rng.integers(0, 3)))
-        deps = tuple(f"t{j}" for j in sorted(rng.choice(i, k, replace=False))) if k else ()
-        tasks.append(rapid.Task(f"t{i}", deps, *map(int, rng.integers(1, 6, 4))))
-    return tasks
-
-
 def test_schedule_respects_dependencies():
     rng = np.random.default_rng(0)
     for _ in range(50):
-        tasks, done = random_dag(15, rng), set()
+        tasks, done = rapid.random_plan(15, rng), set()
         for t in rapid.schedule(tasks):
             assert done.issuperset(t.deps)
             done.add(t.id)
@@ -67,10 +58,11 @@ def test_schedule_respects_dependencies():
 
 
 def test_rapid_beats_the_linear_order_on_average():
-    rng = np.random.default_rng(0)
-    plans = [random_dag(20, rng) for _ in range(300)]
-    ratio = [rapid.delay_cost(rapid.schedule(t)) / rapid.delay_cost(t) for t in plans]
-    assert np.mean(ratio) < 0.9 and np.mean(np.array(ratio) < 1) > 0.9
+    result = rapid.benchmark(200)
+    mean, better = result["RAPID  U V I / (C R)"]
+    assert mean < 0.9 and better > 0.9
+    assert result["random"][0] == pytest.approx(1, abs=0.05)
+    assert result["U V / C"][0] < mean                         # I and R add nothing on this cost
 
 
 def test_rapid_is_a_heuristic_not_an_optimum():

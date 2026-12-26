@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
+import numpy as np
+
 
 @dataclass(frozen=True)
 class Task:
@@ -55,3 +57,35 @@ def delay_cost(order: list[Task]) -> int:
         clock += t.cost
         total += t.value * clock
     return total
+
+
+def random_plan(n: int, rng: np.random.Generator) -> list[Task]:
+    """n tasks in a valid linear order, each with 0-2 earlier dependencies and random 1-5 factors."""
+    tasks = []
+    for i in range(n):
+        k = min(i, int(rng.integers(0, 3)))
+        deps = tuple(f"t{j}" for j in sorted(rng.choice(i, k, replace=False))) if k else ()
+        tasks.append(Task(f"t{i}", deps, *map(int, rng.integers(1, 6, 4))))
+    return tasks
+
+
+def benchmark(plans: int = 500, n: int = 20, seed: int = 0) -> dict[str, tuple[float, float]]:
+    """Delay cost relative to the linear order: (mean ratio, share of plans that got better) per rule."""
+    rng = np.random.default_rng(seed)
+    rules: dict[str, Callable[[Task, list[Task]], float]] = {
+        "RAPID  U V I / (C R)": priority,
+        "U V / C": lambda t, left: unblock_power(t, left) * t.value / t.cost,
+        "V / C": lambda t, left: t.value / t.cost,
+        "random": lambda t, left: float(rng.random()),
+    }
+    ratios: dict[str, list[float]] = {name: [] for name in rules}
+    for _ in range(plans):
+        tasks = random_plan(n, rng)
+        for name, rule in rules.items():
+            ratios[name].append(delay_cost(schedule(tasks, rule)) / delay_cost(tasks))
+    return {name: (float(np.mean(r)), float(np.mean(np.array(r) < 1))) for name, r in ratios.items()}
+
+
+if __name__ == "__main__":
+    for rule, (mean, better) in benchmark().items():
+        print(f"{rule:22} delay cost {mean:.3f} of the linear order, better in {better:.1%} of plans")

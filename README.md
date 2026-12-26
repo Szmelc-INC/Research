@@ -1,3 +1,51 @@
 # Cybernetics
 
-Feedback loops, self-regulation and meta-regulation: theory, computed equations, tested algorithms and a catalogue of real loops.
+[![Python ≥ 3.10](https://img.shields.io/badge/python-%E2%89%A5%203.10-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Feedback loops, self-regulation and loops that regulate loops: the theory, equations with code that computes them,
+tested algorithms, and a catalogue of real loops.
+
+| Folder | What is in it |
+|---|---|
+| [`theory/`](theory/README.md) | The Applied Cybernetics paper (draft) and a reading path |
+| [`equations/`](equations/README.md) | Equations, each with code, a test and a worked number |
+| [`algorithms/`](algorithms/README.md) | The Python package `cybernetics` and its tests |
+| [`loops/`](loops/README.md) | Real loops, one card each: setpoint, sensor, gain, failure modes |
+| [`notes/`](notes/README.md) | RAPID and imported research notes |
+
+## What it has shown so far
+
+- **A blind second loop helps, but not always.** Ashby's homeostat regains stability after about 72 % of
+  environment changes (200 seeds). The same system without the second loop never does.
+  [Paper, §7.1](theory/applied-cybernetics/applied-cybernetics.md)
+- **The budget planner cannot pace a week by counting agents.** In simulation, steady work spends 90 % of the weekly
+  allowance in 26 hours. [Loop card](loops/budget-planner.md)
+- **Three Final Equation claims do not hold as stated:** the contraction bound (Eq. 28), λ_L = ln ρ(M_t) for changing
+  dynamics, and the derived upper phase boundary (both Eq. 95). [Equations with status "gap"](equations/README.md)
+- **RAPID beats a linear plan** by 14 % in delay cost on random plans, and a shorter formula beats RAPID on that
+  measure. [Note](notes/rapid.md)
+
+## Use
+
+```sh
+pip install -e '.[dev]'
+make check     # merge gate: lint, tests, generated pages fresh, links and manifests valid
+make build     # regenerate equations/README.md and the loop index
+make poc       # rerun the experiments behind the paper (needs matplotlib)
+```
+
+To add an equation, write the function, a test that checks a property (not the formula again) and an entry in
+[`equations.py`](algorithms/cybernetics/equations.py), then run `make build check`.
+
+## Relation to `Research`
+
+This repository is the home of cybernetics: the paper and the notes moved here from
+[`sernik77/Research`](https://github.com/sernik77/Research), which keeps a pointer. The Final Equation catalogue and the
+`feedback-loops` skill stay there and are linked, not copied.
+
+> **Before this repository is ever made public:** `loops/` and §5.5 of the paper describe private tooling and need a review.
+
+## License
+
+[MIT](LICENSE)

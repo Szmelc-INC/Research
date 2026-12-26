@@ -520,9 +520,9 @@ The second loop needs no model of *how* to stabilise. It needs only a reliable s
 essential variables are out of bounds, plus enough variety in its search space, which is requisite
 variety again. The slow recovery in the third epoch (53 s) comes from a weakly unstable mode
 ($\max\operatorname{Re}\lambda = 0.072$ five seconds after the change) that takes time to reach the bound: a weak alarm signal
-gives gives a late reaction.
+gives a late reaction.
 
-**One seed is not a success rate.** The table shows one run (seed 7), and that run is a lucky one. Over
+**One seed is not a success rate.** The table shows one run (seed 7), and that run is one of the successful half. Over
 200 seeds (`poc/homeostat_robustness.py`) the second loop left the system stable at the end of the epoch
 after 73.5 % of the first changes and 71 % of the second ones, and after both in 50.5 % of the runs. The single
 loop never became stable again, which follows from its construction. In 16 % of the ultrastable runs the variables were in bounds at
