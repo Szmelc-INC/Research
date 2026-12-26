@@ -120,6 +120,12 @@ Research turned into agent skills: each folder is a working `SKILL.md` with a pr
   - [Prompt template: run a feedback loop](Skills/feedback-loops/prompt.md) `md`
   - examples/
     - [Worked example: an autoscaler that flaps](Skills/feedback-loops/examples/autoscaler.md) `md`
+- incremental-complexity/
+  - [Incremental complexity](Skills/incremental-complexity/SKILL.md) `md`
+  - [Prompt template: climb from simple to advanced](Skills/incremental-complexity/prompt.md) `md`
+  - examples/
+    - [Worked example: from a linear scan to a learned index](Skills/incremental-complexity/examples/learned-index.md) `md`
+    - [Worked example: from the mean to a meta-learner, and back](Skills/incremental-complexity/examples/meta-learner.md) `md`
 
 <!-- index:end -->
 
