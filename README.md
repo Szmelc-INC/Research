@@ -10,6 +10,8 @@ collection keeps its sources, renders (HTML/PDF) and notes together.
 - `<Category>/<Collection>/` — one paper or series: the latest version at the top, older versions
   in `versions/`, drafts and supporting material in `notes/`, imported files listed in `MANIFEST.tsv`
   (file, md5, original source paths) so provenance and deduplication stay checkable.
+- `Skills/<name>/` — research condensed into an agent skill (`SKILL.md`, prompt template, worked example);
+  installed by a symlink in `~/.claude/skills/`.
 - `Cybersecurity/` is the `sernik77/Security-Research` repository merged with its full history
   (`git subtree`); pull upstream changes with
   `git subtree pull --prefix=Cybersecurity https://github.com/sernik77/Security-Research main`.
@@ -117,6 +119,16 @@ Signs and glyphs: ASCII/Unicode visual language for TUIs and text art.
 Szmelc Inc lore and self-description: the organization, its repos and conventions.
 
 - *(no papers yet)*
+
+### [Skills](Skills/)
+
+Research turned into agent skills: each folder is a working `SKILL.md` with a prompt template and a worked example.
+
+- feedback-loops/
+  - [Self-regulating feedback loops](Skills/feedback-loops/SKILL.md) `md`
+  - [Prompt template: run a feedback loop](Skills/feedback-loops/prompt.md) `md`
+  - examples/
+    - [Worked example: an autoscaler that flaps](Skills/feedback-loops/examples/autoscaler.md) `md`
 
 <!-- index:end -->
 
