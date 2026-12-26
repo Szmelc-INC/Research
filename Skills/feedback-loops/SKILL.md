@@ -65,6 +65,8 @@ Let **D** be the number of further decisions you make before the effect of one b
 - **After a disturbance the old slope is wrong.** If the metric jumps while the knob did not move, the system
   changed. When the guard breaks, retreat once, at once (×0.5), and then wait for the effect instead of
   cutting again. Then recompute the step from fresh readings; do not creep back up from the bottom.
+- **Remember the edges.** The knob value at which the guard last broke is a hard ceiling until fresh readings
+  prove otherwise: stay at least 10 % below it, whatever the computed step says.
 - **If you must act while blind (D ≥ 1)**, start at a gain of about `1 / (3(D+1))`. The loop turns unstable
   near `π / (2D+1)`. More delay always means less gain, so speed up the sensor before you push harder.
 - **Unknown effect size?** Probe gently and retreat sharply: ×1.1–1.5 while it improves, ×0.5 and undo the
