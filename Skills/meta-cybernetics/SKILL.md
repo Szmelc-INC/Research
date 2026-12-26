@@ -7,8 +7,8 @@ description: Second-order control, the loop over the loop. Method for improving 
 
 A lower loop acts on the world. The upper loop acts on the **lower loop**: it reads the log of a finished run,
 finds out what the loop got wrong about its world, and changes one thing in it before the next run.
-One finished run of the lower loop, from its start to its stop rule, is an **episode**. It is the smallest
-thing the upper loop may judge.
+One finished run of the lower loop, from its start to its stop rule, is an **episode**. It is the default unit
+that the upper loop judges.
 
 **Skip this skill** when the lower loop will not run again, when it writes no log (add the log first), or when a
 quick sweep over its settings is cheaper than several episodes. If nothing drifts, tune once and freeze: in the
@@ -21,7 +21,7 @@ Check all five before you add or run an upper loop. One "no" means that the work
 1. **Defined.** The lower loop has a metric, a guard, one knob, a cadence and a stop rule (`feedback-loops` has the card).
 2. **Logged.** Every step has knob, metric, *predicted* effect, observed effect, guard and decision. At least 3 episodes.
 3. **Safe alone.** It has its own fast guard and retreats *within* an episode, with the upper loop switched off.
-   It need not be good, only bounded. The upper loop is too slow to save a run.
+   It need not be good, only bounded. An upper loop that judges finished runs is too slow to save one.
 4. **Trusted sensor.** Repeated readings without a change agree within a known noise.
 5. **Worth it.** The same fault shows in 2 or more episodes, or one effect ratio (section 2) is far outside the noise.
 
@@ -86,8 +86,11 @@ drift. Two or three outcomes are a hint, not a ranking.
 6. **Stop** when the ratio is about 1 and the cost is back at its best for 3 episodes. Then only watch, and
    wake up on a pattern. Stop as well when the meta-budget (default: 10 % of the lower loop's cost) is used up.
 
-**Never speed the upper loop up to react faster.** Inside an episode the last move is often not visible yet, so a fast
-upper loop learns "my knob does nothing" and turns it harder. Emergencies belong to the lower loop's fast guard.
+**Never learn from a move whose effect is not visible yet.** Otherwise the upper loop learns "my knob does nothing" and turns
+it harder. Once per episode is the safe default, because by then the moves have landed. Learning a *numeric* effect at every step
+is fine, and slightly better in the example, but only if you know the delay and match each reading to the move behind it
+and to the belief held at that time. Strategy, code and instructions change only between episodes. Emergencies belong to the
+lower loop's fast guard.
 
 ## 5. What the upper loop must not touch
 
@@ -126,6 +129,7 @@ and what still needs the owner's decision.
 ## Worked example (runnable)
 
 [`examples/drifting-knob.md`](examples/drifting-knob.md): a loop whose knob changes strength. Retuning once per
-episode halves the error, retuning at every step is far worse than no upper loop, and a third level adds nothing.
+episode halves the error. Retuning at every step does slightly better if each reading is matched to the right move, and is
+a disaster if not. A third level adds nothing.
 
 To hand the method to another agent, use [`prompt.md`](prompt.md).

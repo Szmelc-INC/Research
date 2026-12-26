@@ -4,7 +4,8 @@
 Lower loop: 25 steps per episode, knob += GAIN * error / believed_effect, sensor one step late and noisy;
             a guard halves the step whenever the error outgrows its start.
 Drift:      the true effect of the knob jumps every 15 episodes (somewhere in 1/4..4); the belief starts at 1.
-Upper loop: compares the effect the lower loop logged with the effect it believed, and corrects the belief.
+Upper loop: compares the effect the lower loop logged with the effect it believed, and corrects the belief,
+            once per episode or at every step.
 
   python3 -I drifting_knob.py          print the comparison table
   python3 -I drifting_knob.py --trace  also print the meta-log of the gated loop
@@ -34,7 +35,7 @@ def fitted_ratio(moves, changes):
 
 
 def run(meta, seed, drift=True, gain=GAIN, guard=True):
-    """meta: none | hasty (every step) | gated (every episode) | third (gated + a loop on the meta-gain)"""
+    """meta: none | hasty, matched (every step) | gated (every episode) | third (gated + a loop on the meta-gain)"""
     world, noise = random.Random(seed), random.Random(seed + 10_000)
     effect, belief, meta_gain, last = 1.0, 1.0, 1.0, 0.0
     costs, settled, log = [], [], []
@@ -42,7 +43,7 @@ def run(meta, seed, drift=True, gain=GAIN, guard=True):
         if drift and ep and ep % REGIME == 0:
             effect = 4 ** world.uniform(-1, 1)
         error = world.choice([-1, 1]) * world.uniform(0.5, 1.5)
-        true, moves, seen = [error], [], []       # moves = predicted change of the error, per step
+        true, moves, seen, believed = [error], [], [], []       # moves = predicted change of the error, per step
         brake, limit = 1.0, None
         for t in range(STEPS):
             seen.append(true[max(0, t - 1)] + noise.gauss(0, NOISE))
@@ -50,11 +51,16 @@ def run(meta, seed, drift=True, gain=GAIN, guard=True):
                 r = fitted_ratio(moves[-1:], [seen[-1] - seen[-2]])
                 if r:
                     belief = clip(belief * r, 0.01, 100)
+            if meta == "matched" and t >= 2:      # blames the move that this change really contains
+                r = fitted_ratio(moves[-2:-1], [seen[-1] - seen[-2]])
+                if r:
+                    belief = clip(believed[-2] * r, 0.01, 100)
             limit = limit or 1.5 * abs(seen[0])
             if guard and abs(seen[-1]) > limit:   # fast guard, part of the lower loop: retreat now, learn later
                 brake, limit = brake / 2, abs(seen[-1])
             step = brake * gain * seen[-1] / belief
             moves.append(-step * belief)
+            believed.append(belief)
             true.append(clip(true[-1] - effect * step, -BLOWN, BLOWN))
         cost = sum(map(abs, true[1:])) / STEPS
         inside = [abs(e) <= BAND for e in true[1:]]
@@ -92,10 +98,11 @@ def table(drift, seeds):
     g = best_fixed(drift)
     return {"A frozen loop": arm("none", seeds, drift),
             f"B best fixed gain in hindsight ({g:.2f})": arm("none", seeds, drift, g),
-            "C hasty: retune every step": arm("hasty", seeds, drift),
+            "C every step, blames the latest move": arm("hasty", seeds, drift),
             "D gated: retune once per episode": arm("gated", seeds, drift),
             "E = D + third level on the meta-gain": arm("third", seeds, drift),
-            "F = D without the fast guard": arm("gated", seeds, drift, guard=False)}
+            "F = D without the fast guard": arm("gated", seeds, drift, guard=False),
+            "G every step, matched to the visible move": arm("matched", seeds, drift)}
 
 
 def paired(a, b):
@@ -114,21 +121,23 @@ def main(argv):
         for name, rs in rows.items():
             d, se = paired(rs, base)
             print(f"| {name:<42} | {cost(rs):>10.3f} | {d:>+8.3f} ± {2 * se:<6.3f} | "
-                  f"{st.mean(r['settled'] for r in rs):>16.0%} | {st.mean(r['changes'] for r in rs):>12.1f} |")
+                  f"{st.mean(r['settled'] for r in rs):>16.0%} | {'-' if name[0] in 'CG' else format(st.mean(r['changes'] for r in rs), '.1f'):>12} |")
     if "--trace" in argv:
         print("\nepisode | believed effect | true effect | observed/predicted | mean error | decision")
         for ep, b, e, r, c, act in run("gated", 3)["log"]:
             print(f"{ep} | {b:.2f} | {e:.2f} | {'-' if r is None else f'{r:.2f}'} | {c:.3f} | {'retune' if act else 'hold'}")
     if "--check" in argv:
-        a, b, c, d, e, f = results[True].values()
-        a0, b0, c0, d0, e0, f0 = results[False].values()
+        a, b, c, d, e, f, g = results[True].values()
+        a0, b0, c0, d0, e0, f0, g0 = results[False].values()
 
         def better(x, y):
             m, se = paired(x, y)
             return m < -3 * se
         assert better(d, a) and better(d, b), "gated beats frozen and the best fixed gain under drift"
-        assert better(a, c) and better(a0, c0), "hasty is worse than no meta-loop at all"
+        assert better(a, c) and better(a0, c0), "blaming a move that is not visible yet is worse than no meta-loop at all"
         assert not better(e, d) and not better(e0, d0), "a third level does not pay"
+        assert better(g, d), "every step is fine, even slightly better, when matched to the visible move"
+        assert not better(g0, d0) and not better(d0, g0), "without drift the two speeds tie"
         assert better(d, f), "the fast guard belongs in the lower loop"
         assert not better(d0, a0), "without drift the gated loop does not help"
         print("\ncheck ok: 200 paired seeds, all differences beyond 3 standard errors where claimed")

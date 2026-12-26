@@ -25,7 +25,8 @@ PROCEDURE
    gain ×0.5 or wait longer; ratio 1 but slow → gain ×1.2; knob saturated or everything tried → other strategy.
    Inside the noise → hold.
 4. Write a forecast before each change; undo the change if the next episode misses it or breaks the guard.
-5. Never retune inside an episode. Once the same correction has worked twice, build it into the loop, with limits and
+5. Never learn from a move whose effect is not visible yet. Inside an episode, adapt only a numeric effect, and only with
+   each reading matched to its move; everything else changes between episodes. Once the same correction has worked twice, build it into the loop, with limits and
    an off switch. Then test the brake: let the effect jump against what was just learned, up to the strongest one ever
    logged, and check in a replay that the guard bounds that episode.
    Take the loosest brake that does it, and report what it costs in ordinary episodes.
