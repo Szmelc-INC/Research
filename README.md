@@ -72,6 +72,16 @@ Model design, training, inference engines and quantization.
   - [Machine Learning Compendium](Machine-Learning/Notes/machine-learning-compendium.md) `md`
   - [Micro LLMs: Optimization and Extreme Quantization](Machine-Learning/Notes/micro-llm-extreme-quantization.md) `md`
   - [Depth of Machine Learning: From Semantics to Evolution](Machine-Learning/Notes/ml-from-semantics-to-evolution.md) `md`
+- **[Prompt Engineering](Machine-Learning/Prompt-Engineering/)** — Sernik's prompting method distilled into principles, with an A/B test of the parts that can be measured. Task: SZTAB
+  - eval/
+    - systems/
+      - [ATOMIC.md — ATOMIC OPS 101](Machine-Learning/Prompt-Engineering/eval/systems/atomic.md) `md`
+      - [None](Machine-Learning/Prompt-Engineering/eval/systems/none.md) `md`
+      - [Oneline](Machine-Learning/Prompt-Engineering/eval/systems/oneline.md) `md`
+      - [LLM Inference Engine Compendium](Machine-Learning/Prompt-Engineering/eval/systems/placebo.md) `md`
+      - [SZMELC.md — UNIVERSAL PROMPTMAJSTER AGENT OPERATING SUPERSET](Machine-Learning/Prompt-Engineering/eval/systems/szmelc.md) `md`
+  - results/
+    - [Report](Machine-Learning/Prompt-Engineering/results/report.md) `md`
 
 ### [Mathematics](Mathematics/)
 
