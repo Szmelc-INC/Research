@@ -22,8 +22,10 @@ $$
 For p = 0 this is 0, and the recursion is the known decay ((n − 1)/n)^t. For large n at fixed k it tends to
 **k / (k + ½)**.
 
-**Result.** The mean settles for every k ≥ 1, and the level depends on the number of real samples per generation, not
-on their share: one real sample holds about 2/3 of the variance whether n is 100 or a million. There is no critical p.
+**Result.** The mean settles above zero for every k ≥ 1; there is no critical p for the mean variance. For k ≪ n the
+level depends on the number of real samples per generation, not on their share: one real sample holds about 2/3 of the
+variance whether n is 100 or a million. At larger p the shortfall grows from about 1/(2k) towards 1/k, the ordinary bias
+of the maximum-likelihood variance.
 
 | k | 1 | 2 | 5 | 10 | 50 |
 |---|---|---|---|---|---|

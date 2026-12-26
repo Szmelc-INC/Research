@@ -167,7 +167,7 @@ $$
 \bar v = \frac{p (1 - \delta)}{p + (1 - p)\, \delta}, \quad \delta = \frac{1}{n (2 - p)}, \qquad p = 0:\ \mathbb E[v_t] = \left(\frac{n - 1}{n}\right)^{t}
 $$
 
-A Gaussian refitted to n samples, a share p of them real; v is the fitted variance over the true one. For large n and k = pn real samples, v̄ → k / (k + ½): the count matters, not the share. [Note](../notes/model-collapse.md).
+A Gaussian refitted to n samples, a share p of them real; v is the fitted variance over the true one. For large n at a fixed count k = pn, v̄ → k / (k + ½): then the count matters, not the share. [Note](../notes/model-collapse.md).
 
 - **Worked number:** n = 100: v̄ = 0 without real data, 0.6644 with one real sample per generation, 0.9065 with five
 - **Code:** [`collapse.settled_variance`](../algorithms/cybernetics/collapse.py) · **Test:** [`test_real_data_holds_the_variance_at_the_fixed_point`](../algorithms/tests/test_collapse.py)
