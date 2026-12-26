@@ -26,12 +26,13 @@ PROCEDURE
    Inside the noise → hold.
 4. Write a forecast before each change; undo the change if the next episode misses it or breaks the guard.
 5. Never retune inside an episode. Once the same correction has worked twice, build it into the loop, with limits and
-   an off switch.
+   an off switch. Then test the brake: let the effect jump against what was just learned, up to the strongest one ever
+   logged, and check in a replay that the guard bounds that episode.
 6. Add another level only if this one is stable and the taller stack beats the shorter one on the same episodes.
 
 LOG (one row per episode, "hold" included)
 episode | loop metrics | pattern | meta-change (old → new) | forecast | result next episode | keep / undo
 
 REPORT
-The gate, the full log, frozen loop vs. final loop, and what the owner has to decide.
+The gate, the full log, frozen loop vs. final loop (mean and worst episode), the brake test, and what the owner has to decide.
 ```

@@ -66,7 +66,8 @@ drift. Two or three outcomes are a hint, not a ranking.
 ## 4. Run the upper loop
 
 1. **Baseline.** Replay or run at least 3 episodes with the lower loop frozen. Their mean cost and spread are what the
-   upper loop has to beat.
+   upper loop has to beat, and their **worst episode** is the guard: a better mean with a worse worst case is a
+   trade-off to report, not a win.
 2. **After each episode:** compute the loop metrics → match a pattern → hold, or make one change *with a forecast*.
 3. **Log every decision**, also "hold":
 
@@ -76,6 +77,9 @@ drift. Two or three outcomes are a hint, not a ranking.
    strategy or code need several episodes, because one good run may be luck.
 5. **Automate it last.** Do the correction by hand first. Once the same correction worked twice, build it into the loop, with
    limits on the learned value, a cap on the change per episode, and a switch that freezes the upper loop.
+   Then **test the brake**: let the world jump *against* what the loop has just learned (learned "weak knob", now
+   the strongest effect ever logged) and check, in a replay or simulation, that the guard bounds that episode. Learning makes
+   the loop sharper and therefore more fragile, and the first action after a jump is blind.
 6. **Stop** when the ratio is about 1 and the cost is back at its best for 3 episodes. Then only watch, and
    wake up on a pattern. Stop as well when the meta-budget (default: 10 % of the lower loop's cost) is used up.
 
@@ -101,8 +105,9 @@ Every level is slower than the one below and has far fewer observations. The hig
 
 ## Required output
 
-The final report contains: the gate (5 answers), the loop metrics per episode, the meta-log with the "hold" rows
-(merge long runs of them), frozen loop vs. final loop, and what still needs the owner's decision.
+Put these in the final report itself, not only in a file: the gate (5 short answers), the meta-log with loop metrics and
+the "hold" rows (merge long runs of them), frozen loop vs. final loop (mean **and** worst episode), the brake test,
+and what still needs the owner's decision.
 
 ## Three domains
 

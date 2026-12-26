@@ -138,6 +138,11 @@ Research turned into agent skills: each folder is a working `SKILL.md` with a pr
   - examples/
     - [Worked example: from a linear scan to a learned index](Skills/incremental-complexity/examples/learned-index.md) `md`
     - [Worked example: from the mean to a meta-learner, and back](Skills/incremental-complexity/examples/meta-learner.md) `md`
+- meta-cybernetics/
+  - [Applied meta-cybernetics](Skills/meta-cybernetics/SKILL.md) `md`
+  - [Prompt template: run a loop over a loop](Skills/meta-cybernetics/prompt.md) `md`
+  - examples/
+    - [Worked example: a loop whose knob changes strength](Skills/meta-cybernetics/examples/drifting-knob.md) `md`
 
 <!-- index:end -->
 
