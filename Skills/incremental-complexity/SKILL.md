@@ -9,8 +9,8 @@ Start with the simplest thing that runs end to end, measure it, then add **exact
 A step stays only if the number improves by more than the noise and is worth its cost. Otherwise it is
 reverted. The result is a stack in which every part has evidence, and a log that shows what did not work.
 
-**Skip this skill** when nothing can be measured (build the evaluator first), when the best design is already
-known and cheap, or when the parts only work together (then the whole group is one mechanism; ablate it later).
+**Skip this skill** when nothing can be measured (build the evaluator first), or when the best design is already
+known and cheap.
 
 ## Required output: the ladder log
 
@@ -59,7 +59,8 @@ Rules that people break most often:
   more seeds, and decide the number before you look.
 - **Tune both sides equally.** A tuned newcomer against an untuned baseline always wins. Same number of settings for each.
 - **A bundle is not one mechanism.** "Linear model on all 8 inputs", "all pairwise products" or "a library with its defaults"
-  bring in many parts at once. You may take the bundle as a step, but write "bundle" in the log and take it apart in section 4.
+  bring in many parts at once. Split it if you can. If the parts only work together, or splitting costs too much, take it as
+  one step, write "bundle" in the log, and take it apart in section 4.
 - **A rejection is valid only for that stack.** When something it depends on changes, a rejected idea may be
   tried again as a new step. Say what changed.
 - **Many tries on the same data find luck.** Twenty useless ideas tested at 2 standard errors give a

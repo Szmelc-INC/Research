@@ -5,8 +5,8 @@ rest. The code is [`meta_learner.py`](meta_learner.py) (needs numpy).
 
 - **Metric:** mean squared error on unseen points, 300 tasks. **Keep rule:** 5 % better and more than 2 standard errors,
   paired by task.
-- **Same effort for everyone:** each tuned variant gets two settings, and every network gets 100 gradient steps per
-  task. So the only difference between `mlp` and `reptile` is the starting weights.
+- **Same effort for everyone:** `mlp` and `reptile` are the same network with the same 100 gradient steps per task, and each
+  takes the better of the same two learning rates. What `reptile` adds is the learned starting weights.
 
 ## Ladder log
 
@@ -44,7 +44,8 @@ Rival − final: -0.031 ± 0.033
 - **The ceiling shows what is really missing.** Told that the curve is a sine, plain least squares is about 100 times better
   than both. Knowledge about the problem beat every mechanism on the ladder.
 
-Limits: the smoother's width was also picked on the development tasks, and its amplitude scale and noise level suit
-these waves. Longer meta-training might well overtake it; that would be the next step, with its cost in the log.
+Limits: the settings on offer came from earlier sweeps on the development tasks, and the smoother's sweep was wider (12
+settings, against 4 for Reptile). The held-out tasks and the seeds of `--check` played no part in that, and the tie shows there
+too. The smoother's amplitude scale and noise level suit these waves. Longer meta-training might well overtake it; that would be the next step, with its cost in the log.
 
 `python3 -I meta_learner.py --check` repeats everything for 4 other seeds and asserts the same decisions.
