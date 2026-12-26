@@ -10,6 +10,7 @@ The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one me
 | [`homeostat`](cybernetics/homeostat.py) | Ashby's homeostat: blind second-order search for stability |
 | [`learning_rate`](cybernetics/learning_rate.py) | Controllers around the gain of gradient descent |
 | [`aimd`](cybernetics/aimd.py) | Fair sharing from one bit of feedback |
+| [`collapse`](cybernetics/collapse.py) | Model collapse: a Gaussian refitted to its own samples, with real data mixed in |
 | [`final_equation`](cybernetics/final_equation.py) | The computable part of the Final Equation catalogue |
 | [`budget`](cybernetics/budget.py) | Budget planner and guard of the autopilot, with a closed-loop simulation |
 | [`rapid`](cybernetics/rapid.py) | RAPID task ordering and its benchmark |

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import aimd, budget, deadtime, learning_rate, loops, pid, rapid
+from . import aimd, budget, collapse, deadtime, learning_rate, loops, pid, rapid
 from . import final_equation as fe
 
 STATUSES = ("computed", "corrected", "gap")
@@ -161,6 +161,16 @@ EQUATIONS = [
              lambda: f"rates (80, 5): J = {aimd.jain(np.array([80.0, 5.0])):.4f}; after AIMD: "
                      f"{np.mean([aimd.jain(x) for x in aimd.simulate('AIMD')[-200:]]):.4f}",
              "Chiu & Jain 1989"),
+    Equation("model-collapse", LEARN, "Model collapse with real data in the loop",
+             r"\bar v = \frac{p (1 - \delta)}{p + (1 - p)\, \delta}, \quad \delta = \frac{1}{n (2 - p)}, "
+             r"\qquad p = 0:\ \mathbb E[v_t] = \left(\frac{n - 1}{n}\right)^{t}",
+             "A Gaussian refitted to n samples, a share p of them real; v is the fitted variance over the true one. For "
+             "large n and k = pn real samples, v̄ → k / (k + ½): the count matters, not the share. "
+             "[Note](../notes/model-collapse.md).",
+             "collapse:settled_variance", "test_collapse.py::test_real_data_holds_the_variance_at_the_fixed_point",
+             lambda: f"n = 100: v̄ = {collapse.settled_variance(100, 0):.0f} without real data, "
+                     f"{collapse.settled_variance(100, 1):.4f} with one real sample per generation, "
+                     f"{collapse.settled_variance(100, 5):.4f} with five"),
     Equation("fe-potential", FINAL, "Capability potential",
              r"z = \ln(1 + s), \quad \Phi(s) = \alpha^\top z + z^\top B z - \kappa\, s_{\text{debt}}^{\,p}",
              "Log compression keeps one metric at zero from erasing the rest.",
