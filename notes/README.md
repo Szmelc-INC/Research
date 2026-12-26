@@ -3,6 +3,7 @@
 Working notes and synthesis texts on control, agents and organisation. They are source material, not checked claims.
 
 - [RAPID: ordering work as a control problem](rapid.md): distilled here, with a measurement
+- [Model collapse: how much real data holds the loop](model-collapse.md): a closed form, checked by simulation
 
 Imported research notes, unchanged. They came from `sernik77/ARTIFACTORY` through `sernik77/Research`
 (`Cybernetics/Notes`) and now live only here; [`MANIFEST.tsv`](MANIFEST.tsv) links each file to its source commit, and
