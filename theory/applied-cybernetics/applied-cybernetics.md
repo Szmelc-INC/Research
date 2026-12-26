@@ -29,9 +29,10 @@ what is sensed, what is compared, what acts, how fast, and who regulates the reg
 
 ## 1. Introduction
 
-Wiener defined cybernetics as "control and communication in the animal and the machine" [Wiener 1948].
-Ashby gave it its most general form: a theory of every possible machine, judged by what it can regulate
-[Ashby 1956]. The field later split into control engineering, systems theory, operations research,
+Wiener named the field and stated its scope in his book's subtitle: *control and communication in the
+animal and the machine* [Wiener 1948].
+Ashby gave it its most general form: its subject matter is "the domain of 'all possible machines'", and
+regulation is its central problem [Ashby 1956, S.1/3; Part III]. The field later split into control engineering, systems theory, operations research,
 neuroscience and AI. Each kept part of the vocabulary and lost track of the others.
 
 Three trends make a unified, *applied* view useful again:
@@ -194,7 +195,9 @@ H(O) \;\ge\; H(D) - H(R) .
 $$
 
 To hold the outcomes in a narrow band (small $H(O)$), the regulator needs at least as much response
-variety as the environment has disturbance variety [Ashby 1956]. This is a counting argument with
+variety as the environment has disturbance variety [Ashby 1956, S.11/7–11/8]. The entropy bound is the
+minimum Ashby derives when each response maps distinct disturbances to distinct outcomes and $R$ is a
+determinate function of $D$. This is a counting argument with
 direct engineering content. A rate limiter with one threshold cannot handle traffic with many different
 shapes. A test suite cannot detect failure modes it has no assertion for. An agent with three tools
 cannot handle a fourth kind of problem.
@@ -330,9 +333,11 @@ a multiplicative proportional law. It is protected by a tolerance band, within w
 and a scale-down stabilisation window [Kubernetes docs, HPA]. Both are standard anti-flapping devices:
 the tolerance band is a dead zone and the stabilisation window is a rate limit on the actuator, needed
 because pod start-up and metric scraping add dead time (Section 3.2). More generally, Kubernetes
-controllers are **reconciliation loops** [Burns et al. 2016]: they compare the declared state with the
-observed state and act on the difference. Designed level-triggered, reacting to the current difference
-rather than to individual change events, they heal missed events on the next pass. This is the canonical loop of Section 2, applied to
+controllers are **reconciliation loops**: they compare the desired state with the observed state and act
+to converge them. Because all action is based on observation rather than on a state diagram, a controller
+that fails or restarts simply picks up where it left off [Burns et al. 2016]. The same property, often
+called level-triggered design (reacting to the current difference rather than to individual change
+events), lets the loop heal missed events on the next pass. This is the canonical loop of Section 2, applied to
 infrastructure.
 
 ### 5.3 Metastable failures: positive feedback in production
@@ -349,7 +354,8 @@ if it moves the system back across the separatrix.
 
 An SLO of 99.9 % defines an error budget of 0.1 % of requests per window. Spending it is an
 *integral* of errors over time, and the policy "freeze risky releases when the budget is exhausted" is
-an integral controller acting on release velocity [Beyer et al. 2016]. Like any integral controller it
+an integral controller acting on release velocity. The SRE book itself calls this "control loop" the way
+to manage release velocity and halts releases when the budget is spent [Beyer et al. 2016, ch. 3]. Like any integral controller it
 removes steady-state error, here a chronic reliability shortfall, and like any integral controller it
 can wind up: a budget blown by one incident should not freeze releases for a whole quarter. Burn-rate
 alerts add derivative-like action, reacting to the slope rather than the accumulated sum.
@@ -645,8 +651,19 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
   from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or
   published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was
   opened for three: Battiti 1989, Chiu & Jain 1989 (one claim corrected for each) and Strathern 1997
-  (quotation confirmed). The other citations were not checked claim by claim.
-- **Missing before publication:** a claim-by-claim check of the remaining citations; a related-work section on modern adaptive control and safe RL; a stochastic PoC 2; proofreading
+  (quotation confirmed).
+- **Claim-by-claim check (2026-12-26, second pass):** every citing sentence was compared with the source.
+  Full text opened: Ashby 1956 (variety bound and its assumptions, S.11/7–11/8, now stated), Bronson et
+  al. 2021, Burns et al. 2016 (level-triggered wording is not from that paper, now separated), Baydin et
+  al. 2018 (update rule), Cohen et al. 2021, Jacobson 1988 (AIMD), the Kubernetes HPA page (formula,
+  0.1 tolerance, scale-down window) and SRE ch. 3 (budget halts releases, called a "control loop" there).
+  Abstract only: An et al. 2018, Shumailov et al. 2024. Wiener 1948: no full text reachable, so the
+  sentence now rests only on the book's subtitle. The remaining citations (textbooks and classic papers:
+  Ashby 1952, Åström & Murray, Bode, Khalil, Kalman, Robbins & Monro, Smith, Francis & Wonham, Conant &
+  Ashby, Polyak, Kingma & Ba, Lessard et al., Damian et al., Amodei et al., Sutton & Barto, Argyris &
+  Schön, Bateson, Beer, von Foerster, Maturana & Varela, Hellerstein et al.) are cited for their
+  standard, widely restated results and were checked against those, not reopened page by page.
+- **Missing before publication:** page-level confirmation of the textbook citations above; a related-work section on modern adaptive control and safe RL; a stochastic PoC 2; proofreading
   by a human; a decision on venue and visibility (Sernik's call); a decision on whether Section 5.5 stays,
   since it reproduces formulas from private tooling and configuration. The PDF could not be built on the
   authoring host, which has no LaTeX distribution. The `.tex` is generated by pandoc and should compile
