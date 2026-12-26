@@ -17,7 +17,9 @@ refine around the best value. The rest of the skill (noise, guard, stop rules, r
 
 ## 1. Fill in the loop card before the first change
 
-Show the filled-in card to the user before you change anything, with "unknown" where you still have to measure.
+**Required output:** after reading the task and the tool's usage, and before the first change, print this table
+with all eight rows filled in for the case at hand ("unknown, will measure" is a valid entry). Print it again
+with the measured values in the final report. A loop without a visible card cannot be reviewed.
 
 | Field | Question it answers |
 |---|---|
