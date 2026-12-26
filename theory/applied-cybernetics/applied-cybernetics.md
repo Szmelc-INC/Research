@@ -17,7 +17,7 @@ closed-loop equations, stability conditions, the hard limits (Bode's sensitivity
 ceiling set by dead time, Ashby's law of requisite variety) and the theory of *loops that regulate
 loops*: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps
 these ideas onto software engineering and machine learning, and backs the central claims with three small
-runnable proofs of concept with 31 automated checks:
+runnable proofs of concept with 34 automated checks:
 
 1. P/PI/PID control with a load disturbance, a dead-time gain ceiling and an Ashby homeostat;
 2. learning-rate controllers that find the stability edge $2/\lambda_{\max}$ of gradient descent with no
@@ -229,7 +229,7 @@ $$
 where $E$ is the environment's coupling, which the organism does not control. The second loop does not
 know *how* to stabilise the first. It only knows *that* the essential variables are out of bounds, and
 it searches until they are back. Ashby called this **ultrastability**. It is the minimal formal model of
-adaptation, and PoC C reproduces it.
+adaptation, and PoC C reproduces it, including its limit: blind search recovers often, not always.
 
 ### 4.2 Two-timescale meta-loops
 
@@ -362,9 +362,9 @@ example.
 - **First-order loop (task).** An LLM agent runs observe, act, check. Each tool result is a sensor
   reading. Tests and assertions are comparators. In the related notes in this repository, assertion-driven
   architectures and recursive agent loops address exactly this level (see
-  [`../Notes/ada-control-pattern-for-llm-ops-agents.md`](../Notes/ada-control-pattern-for-llm-ops-agents.md),
-  [`../Notes/infinite-ai-agent-loops.md`](../Notes/infinite-ai-agent-loops.md),
-  [`../Notes/mra-4-reference-architecture.md`](../Notes/mra-4-reference-architecture.md)).
+  [`../../notes/ada-control-pattern-for-llm-ops-agents.md`](../../notes/ada-control-pattern-for-llm-ops-agents.md),
+  [`../../notes/infinite-ai-agent-loops.md`](../../notes/infinite-ai-agent-loops.md),
+  [`../../notes/mra-4-reference-architecture.md`](../../notes/mra-4-reference-architecture.md)).
 - **Second-order loop (budget governor).** The operator's `claude-budget plan` tool regulates *how many
   agents run and at what effort* from measured usage. Its setpoint is "the weekly allowance is spent
   almost exactly at reset", since allowance left at reset is wasted and running out mid-task crashes the
@@ -467,9 +467,9 @@ real data and anchor each generation to it.
 
 ## 7. Proofs of concept
 
-All three scripts are self-contained (numpy and matplotlib), use fixed seeds, write their metrics to
+The scripts import their algorithms from the `cybernetics` package of this repository (`algorithms/`, numpy only; matplotlib for plots), use fixed seeds, write their metrics to
 `results/*.json` and exit non-zero if any claimed behaviour is not observed. `make poc` runs them; all
-31 checks pass at the time of writing.
+34 checks pass at the time of writing.
 
 ### 7.1 PoC 1: first- and second-order loops (`poc/control_loops.py`, 15 checks)
 
@@ -520,7 +520,15 @@ The second loop needs no model of *how* to stabilise. It needs only a reliable s
 essential variables are out of bounds, plus enough variety in its search space, which is requisite
 variety again. The slow recovery in the third epoch (53 s) comes from a weakly unstable mode
 ($\max\operatorname{Re}\lambda = 0.072$ five seconds after the change) that takes time to reach the bound: a weak alarm signal
-gives a late reaction.
+gives gives a late reaction.
+
+**One seed is not a success rate.** The table shows one run (seed 7), and that run is a lucky one. Over
+200 seeds (`poc/homeostat_robustness.py`) the second loop left the system stable at the end of the epoch
+after 73.5 % of the first changes and 71 % of the second ones, and after both in 50.5 % of the runs. The single
+loop never became stable again, which follows from its construction. In 16 % of the ultrastable runs the variables were in bounds at
+the end of an epoch although the matrix was unstable: the alarm had not fired yet. So the architecture is what
+makes recovery possible, while speed and reliability depend on the search space, the refractory time and the time available.
+
 
 ![Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps.](figures/fig3-homeostat.png){width=100%}
 
@@ -632,7 +640,7 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
 ## 10. Status of this draft
 
 - **Done:** outline, core theory (Sections 2–4), software and ML mappings (Sections 5–6), three runnable
-  PoCs with 31 automated checks and five figures (Section 7), design rules (Section 8).
+  PoCs (plus a 200-seed robustness study) with 34 automated checks and five figures (Section 7), design rules (Section 8).
 - **References:** all 35 were checked on 2026-12-26. Authors, title, venue, year, volume and pages come
   from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or
   published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was

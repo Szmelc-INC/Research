@@ -35,6 +35,7 @@ def homeostat(ultrastable: bool, seed: int = 7):
     steps: list[tuple[float, int]] = []
     last_step = np.full(N_UNITS, -1e9)
     env_i = 0
+    seen, eig = b"", 0.0
     for k in range(n):
         t = k * H_DT
         if env_i < len(ENV_CHANGES) and t >= ENV_CHANGES[env_i]:
@@ -53,7 +54,9 @@ def homeostat(ultrastable: bool, seed: int = 7):
                     last_step[i] = t
                     steps.append((round(t, 2), int(i)))
         xs[k] = x
-        maxeig[k] = np.linalg.eigvals(W + E - eye).real.max() if k % 10 == 0 else maxeig[k - 1]
+        if k % 10 == 0 and (key := (W + E).tobytes()) != seen:   # only when the matrix changed
+            seen, eig = key, np.linalg.eigvals(W + E - eye).real.max()
+        maxeig[k] = eig
     t = np.arange(n) * H_DT
     # per epoch: stable at end? time from epoch start to last step in epoch
     edges = (0.0, *ENV_CHANGES, H_T)
