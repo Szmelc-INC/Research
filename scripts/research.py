@@ -118,7 +118,7 @@ def build_index() -> str:
             lines.append(summary)
             lines.append("")
         body = render_dir(cat, 0)
-        lines.extend(body if body else ["- *(no papers yet)*"])
+        lines.extend(body if body else ["- *(no papers here)*"])
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
