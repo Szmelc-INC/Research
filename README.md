@@ -4,6 +4,8 @@ Central point for Sernik's own research: papers, whitepapers, equation catalogue
 that carry an original idea or real effort. One top-level folder per field; each paper or
 collection keeps its sources, renders (HTML/PDF) and notes together.
 
+What to research next, ranked: [ROADMAP.md](ROADMAP.md).
+
 ## Layout
 
 - `<Category>/README.md` — what the field covers; the first paragraph line is shown in the index.
