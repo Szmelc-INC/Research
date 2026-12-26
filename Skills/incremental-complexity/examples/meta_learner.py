@@ -198,7 +198,7 @@ def main():
             assert mse["final"] < 0.2 * mse["mlp"], mse      # the learned start is what helps
             assert gap < Z * se, (gap, se)                   # the untrained rival is not worse
             assert mse["sine"] < 0.05 * mse["final"], mse    # known structure beats both
-    print("check ok: same four decisions for 4 seeds; the kernel rival is never worse than the meta-learner")
+    print("check ok: same four decisions for 4 seeds; the kernel rival is never significantly worse than the meta-learner")
 
 
 if __name__ == "__main__":

@@ -34,11 +34,11 @@ Rival − final: -0.031 ± 0.033
 
 ## What the log teaches
 
-- **Step 1 is worse than the baseline.** Ten points and a curve that bends: the line extrapolates noise. "Linear before
+- **Step 1 is worse than the baseline.** A line does not fit a curve that bends, and with ten points it overfits. "Linear before
   neural" is a good order to *try*, not a rung that is kept by default.
-- **Step 3 is the reflex** "make it bigger". The network does not lack capacity, it lacks data.
+- **Step 3 is the reflex** "make it bigger". With 10 points and 100 steps, width is not what limits the network.
 - **Step 4 follows from that diagnosis.** Other tasks have data, so learn the starting point from them (Reptile, Nichol et
-  al. 2018). The error drops about tenfold with the same network and the same steps.
+  al. 2018). The error drops 8- to 9-fold with the same network and the same steps.
 - **Then the cheap rival.** A kernel smoother without any training is just as good, within the noise. For *this* problem you
   would ship the smoother. Without the rival check the log would look like a clean win for meta-learning.
 - **The ceiling shows what is really missing.** Told that the curve is a sine, plain least squares is about 100 times better

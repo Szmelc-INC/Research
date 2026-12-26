@@ -58,7 +58,8 @@ Rules that people break most often:
 - **Tune both sides equally.** A tuned newcomer against an untuned baseline always wins. Same number of settings for each.
 - **A rejection is valid only for that stack.** When something it depends on changes, a rejected idea may be
   tried again as a new step. Say what changed.
-- **Many tries on the same data find luck.** After about 20 comparisons, expect a false "keep"; section 4 catches it.
+- **Many tries on the same data find luck.** Twenty useless ideas tested at 2 standard errors give a
+  false "keep" in roughly 4 of 10 cases, more often with few seeds. Section 4 is there to catch it.
 
 **Stop** when the first of these fires: target met; 3 rejections in a row; close to the ceiling; budget used up.
 Then the next gain is probably in the data or the problem statement, not in one more mechanism.
