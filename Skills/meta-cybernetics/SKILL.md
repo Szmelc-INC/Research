@@ -80,6 +80,9 @@ drift. Two or three outcomes are a hint, not a ranking.
    Then **test the brake**: let the world jump *against* what the loop has just learned (learned "weak knob", now
    the strongest effect ever logged) and check, in a replay or simulation, that the guard bounds that episode. Learning makes
    the loop sharper and therefore more fragile, and the first action after a jump is blind.
+   **Price the brake** too: replay ordinary episodes with and without it. Take the loosest brake that keeps the bad case
+   bounded. Jumps are rare and ordinary episodes are not, so a brake that slows every episode usually costs more
+   than it saves.
 6. **Stop** when the ratio is about 1 and the cost is back at its best for 3 episodes. Then only watch, and
    wake up on a pattern. Stop as well when the meta-budget (default: 10 % of the lower loop's cost) is used up.
 

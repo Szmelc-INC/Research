@@ -28,6 +28,7 @@ PROCEDURE
 5. Never retune inside an episode. Once the same correction has worked twice, build it into the loop, with limits and
    an off switch. Then test the brake: let the effect jump against what was just learned, up to the strongest one ever
    logged, and check in a replay that the guard bounds that episode.
+   Take the loosest brake that does it, and report what it costs in ordinary episodes.
 6. Add another level only if this one is stable and the taller stack beats the shorter one on the same episodes.
 
 LOG (one row per episode, "hold" included)
