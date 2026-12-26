@@ -1,18 +1,23 @@
 ---
 name: feedback-loops
-description: Drive a measurable quantity to a target by repeated measure → compare → adjust, without oscillating, stalling or looping forever. Use when tuning anything iteratively against a number (latency, error rate, cost, coverage, flaky tests, queue depth, worker count, learning rate, loss), when a tuning loop or training run oscillates, diverges or plateaus, when writing an autoscaler, retry, rate-limit or other controller, or when asked to "keep going until X". Not for one-shot fixes with a known answer.
+description: Method for driving a number to a target by repeated measure → compare → adjust without oscillating, stalling or looping forever. Load it BEFORE the first measurement or change whenever a task says to get, keep or hold a metric at / below / above a value by adjusting something (latency, error rate, cost, coverage, flaky tests, queue depth, workers, rate limit, learning rate, loss), when a tuning loop or training run oscillates, diverges or plateaus, when writing an autoscaler, retry, rate-limit or other controller, or for "keep going until X". Not for one-shot fixes with a known answer.
 ---
 
 # Self-regulating feedback loops
 
-You are the controller. Write the loop down, prove that the sensor works, then take small measured
-steps until a stop rule fires. Most failed loops fail for one of three reasons: nobody measured the noise,
+You are the controller. Write the loop down, prove that the sensor works, then take measured,
+computed steps until a stop rule fires. Most failed loops fail for one of three reasons: nobody measured the noise,
 the next action came before the last one showed its effect, or there was no rule for giving up.
 
 **Skip this skill** when the fix is known (just do it), when nothing can be measured (build the sensor
 first), or when a wrong action cannot be undone (ask a human; do not iterate on it).
 
+**Cheap sensor, one knob, nothing drifts?** Sweep a coarse grid in parallel first, then use the loop only to
+refine around the best value. The rest of the skill (noise, guard, stop rules, report) still applies.
+
 ## 1. Fill in the loop card before the first change
+
+Show the filled-in card to the user before you change anything, with "unknown" where you still have to measure.
 
 | Field | Question it answers |
 |---|---|
@@ -25,7 +30,8 @@ first), or when a wrong action cannot be undone (ask a human; do not iterate on 
 | **Stability check** | What pattern in the history means "too aggressive", and what do you do then? |
 | **Stop rule** | Success, budget, stall and rollback conditions, as numbers. |
 
-If a field stays empty, that is the next thing to work on. A ready-to-paste version for another agent is
+If the target must hold "always" or "for any seed", the metric is the worst case or the pass rate over many
+runs, not one reading. If a field stays empty, that is the next thing to work on. A ready-to-paste version for another agent is
 in [`prompt.md`](prompt.md).
 
 ## 2. Run the loop
@@ -40,7 +46,9 @@ in [`prompt.md`](prompt.md).
    `step | knob | metric | error | guard | decision`
 
 4. **Check stability** from the log after every step (section 3).
-5. **Stop** when a stop rule fires (section 4). Report the card, the log and which rule fired.
+5. **Stop** when a stop rule fires (section 4). Confirm the final value with fresh measurements that you did
+   not use for tuning. Report the final card, the log and which rule fired. If the target is out of reach for
+   this knob, say so with the best value found; never move the target or the sensor to claim success.
 
 ## 3. Gain, cadence and stability
 
@@ -48,6 +56,15 @@ Let **D** be the number of further decisions you make before the effect of one b
 
 - **Best: make D = 0.** Wait for the effect, then decide. A gain of 0.5–1 is then safe if your estimate of
   the knob's effect is roughly right; the loop turns unstable at 2.
+- **Compute the step, do not guess it.** Two settled readings at different knob values give the knob's effect:
+  `next = knob + gain × (target − metric) × (knob₂ − knob₁) / (metric₂ − metric₁)`. Creeping up in fixed
+  small steps wastes the budget; a computed step usually lands near the target in 2–3 moves. First
+  transform the metric so that it is roughly linear in the knob: log for multiplicative effects, `1 / latency` for a
+  queue near saturation (latency explodes there, so a straight line through raw latency overshoots). Never
+  extrapolate further than about twice the range you have measured.
+- **After a disturbance the old slope is wrong.** If the metric jumps while the knob did not move, the system
+  changed. When the guard breaks, retreat once, at once (×0.5), and then wait for the effect instead of
+  cutting again. Then recompute the step from fresh readings; do not creep back up from the bottom.
 - **If you must act while blind (D ≥ 1)**, start at a gain of about `1 / (3(D+1))`. The loop turns unstable
   near `π / (2D+1)`. More delay always means less gain, so speed up the sensor before you push harder.
 - **Unknown effect size?** Probe gently and retreat sharply: ×1.1–1.5 while it improves, ×0.5 and undo the

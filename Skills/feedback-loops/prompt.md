@@ -24,7 +24,9 @@ PROCEDURE
    at least twice the noise, or average more runs.
 2. Make one small reversible move to confirm that the knob moves the metric in the expected direction.
 3. Loop: measure → compute the error → do nothing inside the band, otherwise change only this one knob by
-   gain × error, within its range → wait one cadence → measure.
+   gain × error, within its range → wait one cadence → measure. Compute the step from the last two settled
+   readings (change in metric per change in knob) instead of guessing it. If the metric jumps while the knob
+   did not move, the system changed: retreat once if the guard broke, wait, and recompute from fresh readings.
 4. Log every step as: step | knob | metric | error | guard | decision
 5. Stop at the first stop rule that fires. Do not edit the sensor, the target or the guard to get there.
 
