@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#introduction" id="toc-introduction">1. Introduction</a></li>
+<li><a href="#the-canonical-loop" id="toc-the-canonical-loop">2. The canonical loop</a>
+<ul>
+<li><a href="#elements" id="toc-elements">2.1 Elements</a></li>
+<li><a href="#linear-closed-loop-sensitivity-and-the-waterbed" id="toc-linear-closed-loop-sensitivity-and-the-waterbed">2.2 Linear closed loop, sensitivity and the waterbed</a></li>
+<li><a href="#pid-the-workhorse" id="toc-pid-the-workhorse">2.3 PID: the workhorse</a></li>
+<li><a href="#stability-lyapunov-and-contraction" id="toc-stability-lyapunov-and-contraction">2.4 Stability: Lyapunov and contraction</a></li>
+<li><a href="#estimation-is-feedback-too" id="toc-estimation-is-feedback-too">2.5 Estimation is feedback too</a></li>
+</ul></li>
+<li><a href="#hard-limits" id="toc-hard-limits">3. Hard limits</a>
+<ul>
+<li><a href="#bodes-sensitivity-integral-the-waterbed-effect" id="toc-bodes-sensitivity-integral-the-waterbed-effect">3.1 Bode’s sensitivity integral (the waterbed effect)</a></li>
+<li><a href="#dead-time-caps-the-gain" id="toc-dead-time-caps-the-gain">3.2 Dead time caps the gain</a></li>
+<li><a href="#the-law-of-requisite-variety" id="toc-the-law-of-requisite-variety">3.3 The law of requisite variety</a></li>
+<li><a href="#the-good-regulator-theorem" id="toc-the-good-regulator-theorem">3.4 The good regulator theorem</a></li>
+</ul></li>
+<li><a href="#loops-that-regulate-loops" id="toc-loops-that-regulate-loops">4. Loops that regulate loops</a>
+<ul>
+<li><a href="#ultrastability-ashbys-homeostat" id="toc-ultrastability-ashbys-homeostat">4.1 Ultrastability: Ashby’s homeostat</a></li>
+<li><a href="#two-timescale-meta-loops" id="toc-two-timescale-meta-loops">4.2 Two-timescale meta-loops</a></li>
+<li><a href="#a-ladder-of-loop-orders" id="toc-a-ladder-of-loop-orders">4.3 A ladder of loop orders</a></li>
+<li><a href="#second-order-cybernetics" id="toc-second-order-cybernetics">4.4 Second-order cybernetics</a></li>
+</ul></li>
+<li><a href="#software-applied-loops" id="toc-software-applied-loops">5. Software: applied loops</a>
+<ul>
+<li><a href="#aimd-fairness-from-one-bit" id="toc-aimd-fairness-from-one-bit">5.1 AIMD: fairness from one bit</a></li>
+<li><a href="#autoscaling-and-reconciliation" id="toc-autoscaling-and-reconciliation">5.2 Autoscaling and reconciliation</a></li>
+<li><a href="#metastable-failures-positive-feedback-in-production" id="toc-metastable-failures-positive-feedback-in-production">5.3 Metastable failures: positive feedback in production</a></li>
+<li><a href="#error-budgets-as-integral-control" id="toc-error-budgets-as-integral-control">5.4 Error budgets as integral control</a></li>
+<li><a href="#agent-loops-a-self-referential-case-study" id="toc-agent-loops-a-self-referential-case-study">5.5 Agent loops: a self-referential case study</a></li>
+</ul></li>
+<li><a href="#machine-learning-optimisers-as-regulators" id="toc-machine-learning-optimisers-as-regulators">6. Machine learning: optimisers as regulators</a>
+<ul>
+<li><a href="#gradient-descent-is-a-feedback-loop" id="toc-gradient-descent-is-a-feedback-loop">6.1 Gradient descent is a feedback loop</a></li>
+<li><a href="#learning-rate-control-is-the-second-order-loop" id="toc-learning-rate-control-is-the-second-order-loop">6.2 Learning-rate control is the second-order loop</a></li>
+<li><a href="#reinforcement-learning-and-the-model-inside-the-regulator" id="toc-reinforcement-learning-and-the-model-inside-the-regulator">6.3 Reinforcement learning and the model inside the regulator</a></li>
+<li><a href="#positive-feedback-model-collapse" id="toc-positive-feedback-model-collapse">6.4 Positive feedback: model collapse</a></li>
+</ul></li>
+<li><a href="#proofs-of-concept" id="toc-proofs-of-concept">7. Proofs of concept</a>
+<ul>
+<li><a href="#poc-1-first--and-second-order-loops-poccontrol_loops.py-15-checks" id="toc-poc-1-first--and-second-order-loops-poccontrol_loops.py-15-checks">7.1 PoC 1: first- and second-order loops (<code>poc/control_loops.py</code>, 15 checks)</a></li>
+<li><a href="#poc-2-the-learning-rate-as-a-regulated-variable-pocadaptive_lr.py-12-checks" id="toc-poc-2-the-learning-rate-as-a-regulated-variable-pocadaptive_lr.py-12-checks">7.2 PoC 2: the learning rate as a regulated variable (<code>poc/adaptive_lr.py</code>, 12 checks)</a></li>
+<li><a href="#poc-3-aimd-fairness-pocaimd_fairness.py-4-checks" id="toc-poc-3-aimd-fairness-pocaimd_fairness.py-4-checks">7.3 PoC 3: AIMD fairness (<code>poc/aimd_fairness.py</code>, 4 checks)</a></li>
+</ul></li>
+<li><a href="#design-rules" id="toc-design-rules">8. Design rules</a></li>
+<li><a href="#open-questions-and-next-steps" id="toc-open-questions-and-next-steps">9. Open questions and next steps</a></li>
+<li><a href="#status-of-this-draft" id="toc-status-of-this-draft">10. Status of this draft</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav>
+<blockquote>
+<p><strong>DRAFT v0, not for publication.</strong> Written unattended by the Szmelc autopilot (SZTAB T-0090, part of T-0088) for Sernik’s review. All numbers in Section 7 come from the PoC scripts in <code>poc/</code>, which are rerun with <code>make poc</code> and write <code>results/*.json</code>. The bibliographic data of every reference was checked on 2026-12-26 against publisher, registry or library records. See Section 10 for how, and for what is still missing.</p>
+</blockquote>
+<h1 id="abstract">Abstract</h1>
+<p>Cybernetics is the study of systems that steer themselves by comparing what they sense with what they want and acting on the difference. That one idea, the closed feedback loop, now runs most of computing, often without the name. A gradient step is a feedback correction. A TCP sender is a regulator. A Kubernetes controller is a reconciliation loop. A learning-rate schedule is a controller wrapped around another controller. This paper collects the mathematics that these loops share. It covers the closed-loop equations, stability conditions, the hard limits (Bode’s sensitivity integral, the gain ceiling set by dead time, Ashby’s law of requisite variety) and the theory of <em>loops that regulate loops</em>: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps these ideas onto software engineering and machine learning, and backs the central claims with three small runnable proofs of concept with 34 automated checks:</p>
+<ol type="1">
+<li>P/PI/PID control with a load disturbance, a dead-time gain ceiling and an Ashby homeostat;</li>
+<li>learning-rate controllers that find the stability edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">2/\lambda_{\max}</annotation></semantics></math> of gradient descent with no Hessian knowledge;</li>
+<li>AIMD congestion control, which reaches fairness from one bit of feedback.</li>
+</ol>
+<p>The working thesis: <em>every persistent system is a regulator, and designing one means choosing its loops: what is sensed, what is compared, what acts, how fast, and who regulates the regulator.</em></p>
+<h1 id="introduction">1. Introduction</h1>
+<p>Wiener defined cybernetics as “control and communication in the animal and the machine” [Wiener 1948]. Ashby gave it its most general form: a theory of every possible machine, judged by what it can regulate [Ashby 1956]. The field later split into control engineering, systems theory, operations research, neuroscience and AI. Each kept part of the vocabulary and lost track of the others.</p>
+<p>Three trends make a unified, <em>applied</em> view useful again:</p>
+<ul>
+<li><strong>Software became a control system.</strong> Autoscalers, congestion control, rate limiters, circuit breakers, SRE error budgets, CI gates and reconciliation-based orchestrators are all closed loops with sensors, setpoints and actuators. Their outages follow the classic control failures: oscillation, windup, positive feedback and stale sensors [Hellerstein et al. 2004; Bronson et al. 2021].</li>
+<li><strong>Machine learning is feedback all the way down.</strong> An optimizer is a discrete-time dynamical system driven by an error signal. Adaptive optimizers and learning-rate controllers form a second loop around it. Reinforcement learning closes a loop through an environment. Training on model-generated data closes a loop through the world, and that loop can run away [Shumailov et al. 2024].</li>
+<li><strong>Autonomous agents need self-regulation.</strong> LLM agents that act for long stretches without a human must sense their own state, budget and errors, and correct course. That is a cybernetic problem first and a prompting problem second (Section 5.5).</li>
+</ul>
+<p>This draft aims for breadth with honest depth. Section 2 fixes the vocabulary and the canonical loop equations. Section 3 covers the hard limits. Section 4 formalises meta-regulation. Sections 5 and 6 map the theory to software and ML. Section 7 presents the PoCs. Section 8 condenses everything into design rules, and Section 9 lists open questions.</p>
+<h1 id="the-canonical-loop">2. The canonical loop</h1>
+<h2 id="elements">2.1 Elements</h2>
+<p>A regulated system has a <strong>plant</strong> with state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, a <strong>sensor</strong> reading output <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, a <strong>reference</strong> (setpoint) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, a <strong>comparator</strong> forming the error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>, a <strong>controller</strong> computing an action <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and an <strong>actuator</strong> applying it, while a <strong>disturbance</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> pushes the other way:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>e</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\dot x = f(x, u, d), \qquad y = h(x) + v, \qquad e = r - y, \qquad u = \mathcal{K}(e),
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is sensor noise. Feedback is <strong>negative</strong> when the action reduces the error (regulation, homeostasis) and <strong>positive</strong> when it amplifies the error (growth, runaway, lock-in). Most interesting systems contain both kinds.</p>
+<h2 id="linear-closed-loop-sensitivity-and-the-waterbed">2.2 Linear closed loop, sensitivity and the waterbed</h2>
+<p>For a linear plant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(s)</annotation></semantics></math> and controller <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(s)</annotation></semantics></math>, define the loop transfer function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>P</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">L = PC</annotation></semantics></math>. The closed-loop maps from reference to output and from output disturbance to output are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(s) = \frac{L(s)}{1 + L(s)}, \qquad S(s) = \frac{1}{1 + L(s)}, \qquad S(s) + T(s) = 1 .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is the <strong>sensitivity</strong>. Wherever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mo stretchy="false" form="prefix">|</mo><mo>≫</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|L| \gg 1</annotation></semantics></math>, disturbances and plant variations are suppressed by a factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≈</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|S| \approx 1/|L|</annotation></semantics></math>. That is the whole point of feedback: high loop gain buys robustness to things the designer did not model [Åström &amp; Murray 2008]. The identity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>+</mo><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">S + T = 1</annotation></semantics></math> is the first constraint: you cannot suppress disturbances (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S \approx 0</annotation></semantics></math>) and reject sensor noise (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T \approx 0</annotation></semantics></math>) at the same frequency.</p>
+<h2 id="pid-the-workhorse">2.3 PID: the workhorse</h2>
+<p>The proportional–integral–derivative law</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mspace width="0.167em"></mspace><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>K</mi><mi>i</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>τ</mi><mo>+</mo><msub><mi>K</mi><mi>d</mi></msub><mspace width="0.167em"></mspace><mfrac><mrow><mi>d</mi><mi>e</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+u(t) = K_p\, e(t) + K_i \int_0^t e(\tau)\, d\tau + K_d\, \frac{de}{dt}
+</annotation></semantics></math></p>
+<p>reacts to the present (P), the accumulated past (I) and the predicted future (D) of the error. Two facts matter in practice.</p>
+<p><strong>Proportional control leaves an offset.</strong> For a plant with DC gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, a load disturbance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> entering at the plant input and a unit step reference, the steady state of a P loop satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y = K(K_p(1 - y) + d)</annotation></semantics></math>, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>K</mi><mi>d</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>K</mi><msub><mi>K</mi><mi>p</mi></msub></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+e_{ss} = \frac{1 - K d}{1 + K K_p}. \qquad (1)
+</annotation></semantics></math></p>
+<p><strong>Integral action removes the offset.</strong> In steady state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">̇</mo></mover><mo>=</mo><msub><mi>K</mi><mi>i</mi></msub><mi>e</mi></mrow><annotation encoding="application/x-tex">\dot u = K_i e</annotation></semantics></math> must vanish, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_{ss} = 0</annotation></semantics></math> for any constant disturbance. This is the simplest instance of the <strong>internal model principle</strong>: a regulator rejects a class of disturbances exactly only if it contains a model of the signal generator of that class. An integrator models constants [Francis &amp; Wonham 1976]. PoC A (Section 7.1) checks Eq. (1) to three decimals and confirms zero offset under integral action.</p>
+<p>Real controllers also need <strong>anti-windup</strong>: when the actuator saturates, the integrator keeps accumulating error it cannot act on, and the loop overshoots badly once it leaves saturation. They also need a <strong>filtered derivative</strong>, because D amplifies sensor noise.</p>
+<h2 id="stability-lyapunov-and-contraction">2.4 Stability: Lyapunov and contraction</h2>
+<p>A loop is useful only if it is stable. Two tools cover most cases.</p>
+<ul>
+<li><strong>Lyapunov.</strong> If a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V(x) &gt; 0</annotation></semantics></math> exists with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>V</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>∇</mi><mi>V</mi><mo>⋅</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot V = \nabla V \cdot f(x) &lt; 0</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><msup><mi>x</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">x \ne x^*</annotation></semantics></math>, then the equilibrium <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mo>*</mo></msup><annotation encoding="application/x-tex">x^*</annotation></semantics></math> is asymptotically stable. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> acts as an “energy” that the loop always dissipates [Khalil 2002].</li>
+<li><strong>Contraction (discrete time).</strong> If an update <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_{k+1} = g(x_k)</annotation></semantics></math> satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mi>q</mi><mo stretchy="false" form="postfix">∥</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|g(a) - g(b)\| \le q \|a - b\|</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q &lt; 1</annotation></semantics></math>, then it has a unique fixed point and converges to it geometrically (Banach). Every iterative algorithm that “settles” (Newton’s method near a root, value iteration, gradient descent on a strongly convex function with a small enough step) is a contractive feedback loop.</li>
+</ul>
+<p>For a linear loop <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\dot x = A x</annotation></semantics></math>, stability means every eigenvalue of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> has a negative real part. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>M</mi><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_{k+1} = M x_k</annotation></semantics></math> it means every eigenvalue of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> lies inside the unit circle. The homeostat in Section 7.1 and gradient descent in Section 6.1 both reduce to these conditions.</p>
+<h2 id="estimation-is-feedback-too">2.5 Estimation is feedback too</h2>
+<p>A regulator can only act on what it believes about the plant. The Kalman filter corrects its belief with the <strong>innovation</strong>, the gap between the observed and predicted measurement:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>←</mo><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>K</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>H</mi><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\hat x \leftarrow \hat x + K\,(z - H \hat x),
+</annotation></semantics></math></p>
+<p>which is a feedback loop on belief rather than on the world [Kalman 1960]. Stochastic approximation has the same shape. The Robbins–Monro iteration</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>n</mi></msub><mo>−</mo><msub><mi>a</mi><mi>n</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>n</mi></munder><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>∞</mi><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>n</mi></munder><msubsup><mi>a</mi><mi>n</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi>∞</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\theta_{n+1} = \theta_n - a_n\,(Y_n - \alpha), \qquad \sum_n a_n = \infty, \quad \sum_n a_n^2 &lt; \infty,
+</annotation></semantics></math></p>
+<p>finds the root of an unknown, noisy function by steering on noisy error samples [Robbins &amp; Monro 1951]. SGD and temporal-difference learning are its descendants [Sutton &amp; Barto 2018].</p>
+<h1 id="hard-limits">3. Hard limits</h1>
+<p>Feedback is not free. Four results set the boundaries of what any regulator can do, whatever its cleverness.</p>
+<h2 id="bodes-sensitivity-integral-the-waterbed-effect">3.1 Bode’s sensitivity integral (the waterbed effect)</h2>
+<p>For a stable closed loop whose loop transfer function has relative degree at least two and open-loop right-half-plane poles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>k</mi></msub><annotation encoding="application/x-tex">p_k</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ω</mi><mo>=</mo><mi>π</mi><munder><mo>∑</mo><mi>k</mi></munder><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>≥</mo><mspace width="0.278em"></mspace><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^\infty \ln |S(i\omega)|\, d\omega = \pi \sum_k \operatorname{Re}(p_k) \;\ge\; 0 .
+</annotation></semantics></math></p>
+<p>Pushing sensitivity down at some frequencies pushes it up at others, like pressing on a waterbed. An unstable plant makes the trade-off strictly worse [Bode 1945; Åström &amp; Murray 2008]. In software terms, an autoscaler tuned to react instantly to load spikes amplifies noise and oscillates, and one tuned to ignore noise reacts late to real spikes. No tuning removes the trade-off. It can only move it.</p>
+<h2 id="dead-time-caps-the-gain">3.2 Dead time caps the gain</h2>
+<p>A pure delay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>L</mi><mi>s</mi></mrow></msup><annotation encoding="application/x-tex">e^{-Ls}</annotation></semantics></math> adds phase lag <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\omega L</annotation></semantics></math> without changing magnitude. For a first-order plant with dead time, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>K</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>L</mi><mi>s</mi></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(s) = K e^{-Ls}/(\tau s + 1)</annotation></semantics></math>, under P control the loop loses stability at the frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mi>u</mi></msub><annotation encoding="application/x-tex">\omega_u</annotation></semantics></math> where the phase reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">-\pi</annotation></semantics></math>, and the gain there sets the ceiling:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>u</mi></msub><mi>L</mi><mo>+</mo><mrow><mi mathvariant="normal">arctan</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ω</mi><mi>u</mi></msub><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>π</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>K</mi><mrow><mi>p</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>=</mo><mfrac><msqrt><mrow><mn>1</mn><mo>+</mo><msubsup><mi>ω</mi><mi>u</mi><mn>2</mn></msubsup><msup><mi>τ</mi><mn>2</mn></msup></mrow></msqrt><mi>K</mi></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\omega_u L + \arctan(\omega_u \tau) = \pi, \qquad K_{p,u} = \frac{\sqrt{1 + \omega_u^2 \tau^2}}{K}. \qquad (2)
+</annotation></semantics></math></p>
+<p>Without delay the same plant tolerates any gain. With delay, more aggression eventually makes it oscillate and then diverge. This is the formal reason why stale metrics, slow deploys and long feedback cycles destabilise organisations and services. The classic remedies are less gain, a faster sensor, or a model that predicts across the delay (the Smith predictor [Smith 1957]). PoC B verifies Eq. (2) by simulation just below and just above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>p</mi><mo>,</mo><mi>u</mi></mrow></msub><annotation encoding="application/x-tex">K_{p,u}</annotation></semantics></math>.</p>
+<h2 id="the-law-of-requisite-variety">3.3 The law of requisite variety</h2>
+<p>Ashby’s law states that only variety in the regulator can absorb variety in the disturbances. In entropy form, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> the disturbances, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> the regulator’s responses and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> the outcomes,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>≥</mo><mspace width="0.278em"></mspace><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(O) \;\ge\; H(D) - H(R) .
+</annotation></semantics></math></p>
+<p>To hold the outcomes in a narrow band (small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(O)</annotation></semantics></math>), the regulator needs at least as much response variety as the environment has disturbance variety [Ashby 1956]. This is a counting argument with direct engineering content. A rate limiter with one threshold cannot handle traffic with many different shapes. A test suite cannot detect failure modes it has no assertion for. An agent with three tools cannot handle a fourth kind of problem.</p>
+<h2 id="the-good-regulator-theorem">3.4 The good regulator theorem</h2>
+<p>Conant and Ashby proved that, under their assumptions, the simplest optimal regulator of a system must be a <em>model</em> of that system: its behaviour is a function of the system’s states [Conant &amp; Ashby 1970]. Together with the internal model principle (Section 2.3) this gives a strong design heuristic: <em>the quality of a regulator is bounded by the quality of the model it embodies, whether explicit or implicit.</em> Model-free reinforcement learning, for example, still learns an implicit model in its value function.</p>
+<h1 id="loops-that-regulate-loops">4. Loops that regulate loops</h1>
+<p>A first-order loop regulates an output toward a fixed setpoint with fixed gains. Living systems, organisations and learning machines also change their own gains, structure and goals. That is the domain of meta-cybernetics.</p>
+<h2 id="ultrastability-ashbys-homeostat">4.1 Ultrastability: Ashby’s homeostat</h2>
+<p>Ashby’s homeostat was four coupled electromechanical units. Each one’s output (the <strong>essential variable</strong>) had to stay within bounds. When a unit’s output left its bounds, a <strong>uniselector</strong> stepped the unit’s input weights to a new random setting, and kept stepping until the whole system found a stable configuration again [Ashby 1952]. It has two loops:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mi>E</mi><mspace width="0.167em"></mspace><mi>x</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">first-order loop (fast, continuous)</mtext></munder><mo>,</mo><mspace width="2.0em"></mspace><munder><munder><mrow><msub><mi>θ</mi><mi>i</mi></msub><mo>←</mo><mtext mathvariant="normal">random</mtext><mspace width="0.278em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> if </mtext><mspace width="0.333em"></mspace></mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>B</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">second-order loop (slow, step function)</mtext></munder><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\underbrace{\dot x = A(\theta)\,x + E\,x}_{\text{first-order loop (fast, continuous)}}, \qquad
+\underbrace{\theta_i \leftarrow \text{random} \;\text{ if } |x_i| &gt; B}_{\text{second-order loop (slow, step function)}},
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> is the environment’s coupling, which the organism does not control. The second loop does not know <em>how</em> to stabilise the first. It only knows <em>that</em> the essential variables are out of bounds, and it searches until they are back. Ashby called this <strong>ultrastability</strong>. It is the minimal formal model of adaptation, and PoC C reproduces it, including its limit: blind search recovers often, not always.</p>
+<h2 id="two-timescale-meta-loops">4.2 Two-timescale meta-loops</h2>
+<p>The continuous version of the same structure is a slow loop that adapts the parameters of a fast one:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>ε</mi><mspace width="0.167em"></mspace><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>≪</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\dot x = f(x, \theta), \qquad \dot \theta = \varepsilon\, g(x, \theta), \qquad 0 &lt; \varepsilon \ll 1 .
+</annotation></semantics></math></p>
+<p>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> is small enough, singular perturbation theory justifies analysing the fast loop with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> frozen, and the slow loop on the fast loop’s equilibrium manifold [Khalil 2002]. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> is too large, the timescales mix and the meta-loop can destabilise the loop it is meant to improve. That is the <strong>timescale separation rule</strong>, and PoC 2 (Section 7.2) shows it failing and holding on the same problem. Adaptive control (gain scheduling, model-reference adaptive control), learning-rate control and hyperparameter optimisation are instances of this structure.</p>
+<h2 id="a-ladder-of-loop-orders">4.3 A ladder of loop orders</h2>
+<p>The same structure recurs across fields under different names:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Order</th>
+<th>What is regulated</th>
+<th>Control theory</th>
+<th>Organisations</th>
+<th>Learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>nothing (open loop)</td>
+<td>feedforward</td>
+<td>fixed procedure</td>
+<td>hard-coded rule</td>
+</tr>
+<tr>
+<td>1</td>
+<td>output toward a setpoint</td>
+<td>PID, state feedback</td>
+<td>single-loop learning</td>
+<td>gradient step</td>
+</tr>
+<tr>
+<td>2</td>
+<td>the regulator’s parameters or structure</td>
+<td>adaptive control, ultrastability</td>
+<td>double-loop learning</td>
+<td>learning-rate control, meta-learning</td>
+</tr>
+<tr>
+<td>3</td>
+<td>goals, and how regulation itself is observed</td>
+<td>supervisory control</td>
+<td>Viable System Model System 5</td>
+<td>learning to choose objectives</td>
+</tr>
+</tbody>
+</table>
+<p>The organisational column follows Argyris and Schön’s single- and double-loop learning [Argyris &amp; Schön 1978], Bateson’s levels of learning [Bateson 1972] and Beer’s Viable System Model, a recursive architecture of operations (System 1), coordination (2), control (3), intelligence (4) and policy (5), in which every viable system contains and is contained in viable systems [Beer 1972]. Formally, each rung adds a slower loop whose state is a parameter of the rung below, with timescale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mn>1</mn></msub><mo>≫</mo><msub><mi>ε</mi><mn>2</mn></msub><mo>≫</mo><msub><mi>ε</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\varepsilon_1 \gg \varepsilon_2 \gg \varepsilon_3</annotation></semantics></math>.</p>
+<h2 id="second-order-cybernetics">4.4 Second-order cybernetics</h2>
+<p>Von Foerster’s “cybernetics of cybernetics” puts the observer inside the system: describing, measuring and regulating are themselves part of the loop [von Foerster 2003]. Maturana and Varela’s <em>autopoiesis</em> describes systems that continuously produce the components that produce them [Maturana &amp; Varela 1980]. In engineering terms, second-order cybernetics brings two concerns:</p>
+<ol type="1">
+<li><strong>The sensor is part of the plant.</strong> Once a measurement becomes a target, the regulated system adapts to the measurement. That is Goodhart’s law in Strathern’s formulation (“when a measure becomes a target, it ceases to be a good measure”) [Strathern 1997, p. 308], and reward hacking in RL [Amodei et al. 2016].</li>
+<li><strong>Who regulates the regulator?</strong> Every loop needs a monitor for its own health: saturated actuators, stale sensors, a disabled controller. Without one, the system fails silently.</li>
+</ol>
+<h1 id="software-applied-loops">5. Software: applied loops</h1>
+<p>Feedback control of computing systems is an established discipline [Hellerstein et al. 2004]. The table summarises common software loops in cybernetic terms.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Sensor</th>
+<th>Setpoint</th>
+<th>Actuator</th>
+<th>Typical failure</th>
+<th>Classic remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP congestion control</td>
+<td>loss / delay</td>
+<td>no congestion</td>
+<td>window size</td>
+<td>unfairness, collapse</td>
+<td>AIMD [Jacobson 1988]</td>
+</tr>
+<tr>
+<td>Horizontal autoscaler</td>
+<td>CPU / queue / RPS</td>
+<td>target utilisation</td>
+<td>replica count</td>
+<td>flapping</td>
+<td>tolerance band, stabilisation window</td>
+</tr>
+<tr>
+<td>Reconciliation controller</td>
+<td>observed state</td>
+<td>declared state</td>
+<td>API calls</td>
+<td>hot loops, fights between controllers</td>
+<td>level-triggered design, single owner</td>
+</tr>
+<tr>
+<td>Retry with backoff</td>
+<td>errors / timeouts</td>
+<td>success</td>
+<td>retry timing</td>
+<td>retry storms (positive feedback)</td>
+<td>exponential backoff + jitter, budgets</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>error rate</td>
+<td>healthy dependency</td>
+<td>open / closed state</td>
+<td>flapping</td>
+<td>half-open probing, hysteresis</td>
+</tr>
+<tr>
+<td>SRE error budget</td>
+<td>SLI vs SLO</td>
+<td>budget not exhausted</td>
+<td>release velocity</td>
+<td>ignored gate</td>
+<td>policy with teeth [Beyer et al. 2016]</td>
+</tr>
+<tr>
+<td>CI gate</td>
+<td>test results</td>
+<td>all green</td>
+<td>merge allowed</td>
+<td>flaky tests erode trust</td>
+<td>quarantine, deflake loop</td>
+</tr>
+<tr>
+<td>Agent budget governor</td>
+<td>usage telemetry</td>
+<td>allowance spent exactly at reset</td>
+<td>concurrency, effort</td>
+<td>limit hit mid-task</td>
+<td>predictive cap + hard stops</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aimd-fairness-from-one-bit">5.1 AIMD: fairness from one bit</h2>
+<p>Jacobson’s congestion avoidance [Jacobson 1988] and Chiu and Jain’s analysis [Chiu &amp; Jain 1989] are among the best-documented feedback designs in computing. Each flow sees only a binary signal (overloaded or not) and updates its rate with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>←</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>a</mi></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><mi>C</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>b</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>i</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise,</mtext></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>0</mn><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x_i \leftarrow
+\begin{cases}
+x_i + a &amp; \text{if } \sum_j x_j \le C,\\
+b\,x_i &amp; \text{otherwise,}
+\end{cases}
+\qquad a &gt; 0,\; 0 &lt; b &lt; 1 .
+</annotation></semantics></math></p>
+<p>Additive increase moves every flow by the same amount, parallel to the fairness line. Multiplicative decrease shrinks the flows proportionally, toward the origin, which reduces their absolute difference. Repeated, the two moves converge to the fair and efficient point. Chiu and Jain show that a linear control converges to efficiency and fairness, without central coordination and without truncation, only if the decrease is multiplicative and the increase has an additive component, and that a purely additive increase converges to fairness fastest. Fairness is measured with Jain’s index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">J = (\sum x_i)^2 / (n \sum x_i^2) \in [1/n, 1]</annotation></semantics></math>. With synchronised losses, the aggregate oscillates between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">bC</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, so mean utilisation is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1 + b)/2</annotation></semantics></math>. PoC 3 reproduces this.</p>
+<h2 id="autoscaling-and-reconciliation">5.2 Autoscaling and reconciliation</h2>
+<p>The Kubernetes Horizontal Pod Autoscaler computes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mtext mathvariant="normal">desired</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><msub><mi>n</mi><mtext mathvariant="normal">current</mtext></msub><mo>⋅</mo><mfrac><msub><mi>m</mi><mtext mathvariant="normal">current</mtext></msub><msub><mi>m</mi><mtext mathvariant="normal">target</mtext></msub></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+n_{\text{desired}} = \left\lceil n_{\text{current}} \cdot \frac{m_{\text{current}}}{m_{\text{target}}} \right\rceil ,
+</annotation></semantics></math></p>
+<p>a multiplicative proportional law. It is protected by a tolerance band, within which nothing is done, and a scale-down stabilisation window [Kubernetes docs, HPA]. Both are standard anti-flapping devices: the tolerance band is a dead zone and the stabilisation window is a rate limit on the actuator, needed because pod start-up and metric scraping add dead time (Section 3.2). More generally, Kubernetes controllers are <strong>reconciliation loops</strong> [Burns et al. 2016]: they compare the declared state with the observed state and act on the difference. Designed level-triggered, reacting to the current difference rather than to individual change events, they heal missed events on the next pass. This is the canonical loop of Section 2, applied to infrastructure.</p>
+<h2 id="metastable-failures-positive-feedback-in-production">5.3 Metastable failures: positive feedback in production</h2>
+<p>Bronson et al. describe <em>metastable failures</em>: a trigger such as a load spike or a cache flush pushes a system into a bad state that persists after the trigger is gone, because a positive feedback loop sustains it [Bronson et al. 2021]. Typical loops: timeouts cause retries, retries add load, load causes more timeouts. In control terms, a second, unstable equilibrium coexists with the healthy one, and the trigger moves the system across the separatrix. The remedies all <strong>cut the gain of the positive loop</strong>: retry budgets, jittered exponential backoff, load shedding, admission control. Adding capacity helps only if it moves the system back across the separatrix.</p>
+<h2 id="error-budgets-as-integral-control">5.4 Error budgets as integral control</h2>
+<p>An SLO of 99.9 % defines an error budget of 0.1 % of requests per window. Spending it is an <em>integral</em> of errors over time, and the policy “freeze risky releases when the budget is exhausted” is an integral controller acting on release velocity [Beyer et al. 2016]. Like any integral controller it removes steady-state error, here a chronic reliability shortfall, and like any integral controller it can wind up: a budget blown by one incident should not freeze releases for a whole quarter. Burn-rate alerts add derivative-like action, reacting to the slope rather than the accumulated sum.</p>
+<h2 id="agent-loops-a-self-referential-case-study">5.5 Agent loops: a self-referential case study</h2>
+<p>The system that wrote this draft is itself a stack of feedback loops, which makes it a convenient worked example.</p>
+<ul>
+<li><p><strong>First-order loop (task).</strong> An LLM agent runs observe, act, check. Each tool result is a sensor reading. Tests and assertions are comparators. In the related notes in this repository, assertion-driven architectures and recursive agent loops address exactly this level (see <a href="../../notes/ada-control-pattern-for-llm-ops-agents.md"><code>../../notes/ada-control-pattern-for-llm-ops-agents.md</code></a>, <a href="../../notes/infinite-ai-agent-loops.md"><code>../../notes/infinite-ai-agent-loops.md</code></a>, <a href="../../notes/mra-4-reference-architecture.md"><code>../../notes/mra-4-reference-architecture.md</code></a>).</p></li>
+<li><p><strong>Second-order loop (budget governor).</strong> The operator’s <code>claude-budget plan</code> tool regulates <em>how many agents run and at what effort</em> from measured usage. Its setpoint is “the weekly allowance is spent almost exactly at reset”, since allowance left at reset is wasted and running out mid-task crashes the work. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>7</mn></msub><annotation encoding="application/x-tex">u_7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>5</mn></msub><annotation encoding="application/x-tex">u_5</annotation></semantics></math> the 7-day and 5-hour usage fractions and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> the hours until the weekly reset, the rule computes a pace ratio and a concurrency cap:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>u</mi><mn>7</mn></msub></mrow><mrow><mn>0.2</mn><mspace width="0.167em"></mspace><mi>T</mi><mi>/</mi><mn>5</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo>=</mo><mfrac><mi>P</mi><mn>0.5</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">⌈</mo><mn>8</mn><mi>I</mi><mo stretchy="false" form="postfix">⌉</mo><mo>,</mo><mspace width="0.278em"></mspace><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mn>0.89</mn><mo>−</mo><msub><mi>u</mi><mn>5</mn></msub></mrow><mrow><mi>c</mi><mo>⋅</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo>,</mo><msub><mi>t</mi><mn>5</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P = \frac{1 - u_7}{0.2\, T / 5}, \qquad I = \frac{P}{0.5}, \qquad
+N = \min\!\left(\lceil 8 I \rceil,\; \left\lfloor \frac{0.89 - u_5}{c \cdot \min(15, t_5)} \right\rfloor\right),
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is a calibrated per-agent burn rate per minute and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>5</mn></msub><annotation encoding="application/x-tex">t_5</annotation></semantics></math> the minutes left in the 5-hour window. The first term is a proportional law on the pace error. The second is a <em>predictive</em> constraint: it caps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> so that the projected burn until the next checkpoint cannot cross the 89 % safety line. On top sit bang-bang hard stops: no new agents at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>5</mn></msub><mo>≥</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">u_5 \ge 0.8</annotation></semantics></math>, pause at about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.89</mn><annotation encoding="application/x-tex">0.89</annotation></semantics></math>, no new agents at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>7</mn></msub><mo>≥</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">u_7 \ge 0.9</annotation></semantics></math>. That is a textbook layering: proportional control for efficiency, model predictive constraints for safety, and a discrete supervisor for emergencies. The constants are re-calibrated when measured burn disagrees, which makes the calibration itself a slow third loop.</p></li>
+<li><p><strong>Third-order loop (board).</strong> Tasks, questions and logs on the shared SZTAB board let the human set goals and correct the agents’ direction. That is the System 5 of the arrangement.</p></li>
+</ul>
+<p>The cybernetic lens predicts this stack’s failure modes: a stale usage reading (dead time), several workers sharing one budget (coupled loops that each assume they own the actuator), and a governor without its own health monitor. All of these are on the review list for Section 9.</p>
+<h1 id="machine-learning-optimisers-as-regulators">6. Machine learning: optimisers as regulators</h1>
+<h2 id="gradient-descent-is-a-feedback-loop">6.1 Gradient descent is a feedback loop</h2>
+<p>Gradient descent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>k</mi></msub><mo>−</mo><mi>η</mi><mi>∇</mi><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{k+1} = \theta_k - \eta \nabla \mathcal{L}(\theta_k)</annotation></semantics></math> drives the error signal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi mathvariant="script">ℒ</mi></mrow><annotation encoding="application/x-tex">\nabla \mathcal{L}</annotation></semantics></math> to zero. Near a minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>θ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\theta^*</annotation></semantics></math> with Hessian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, the error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo>=</mo><msub><mi>θ</mi><mi>k</mi></msub><mo>−</mo><msup><mi>θ</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">e_k = \theta_k - \theta^*</annotation></semantics></math> evolves linearly:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>η</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">stable</mtext><mo>⇔</mo><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mfrac><mn>2</mn><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+e_{k+1} = (I - \eta H)\, e_k, \qquad \text{stable} \iff 0 &lt; \eta &lt; \frac{2}{\lambda_{\max}(H)} . \qquad (3)
+</annotation></semantics></math></p>
+<p>The learning rate is the <strong>loop gain</strong>. Too low gives slow convergence and too high gives oscillation and divergence along the stiffest direction. The condition number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_{\max}/\lambda_{\min}</annotation></semantics></math> bounds the convergence rate any single fixed gain can achieve. Treating optimisation algorithms as feedback interconnections allows robust-control tools to certify their convergence rates [Lessard et al. 2016].</p>
+<p>Momentum makes the analogy literal. The heavy-ball update <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>k</mi></msub><mo>−</mo><mi>η</mi><mi>∇</mi><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>k</mi></msub><mo>−</mo><msub><mi>θ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{k+1} = \theta_k - \eta \nabla \mathcal{L}(\theta_k) + \beta (\theta_k - \theta_{k-1})</annotation></semantics></math> [Polyak 1964] accumulates past gradients like an integral term. An et al. read SGD with momentum as PI control and added a derivative term to reduce overshoot [An et al. 2018]. Adam’s per-coordinate normalisation by a running second-moment estimate [Kingma &amp; Ba 2015] is a form of <strong>gain scheduling</strong>.</p>
+<h2 id="learning-rate-control-is-the-second-order-loop">6.2 Learning-rate control is the second-order loop</h2>
+<p>Since the gain must match the curvature, and the curvature is unknown and changes, a second loop can tune the gain online. Hypergradient descent [Baydin et al. 2018] differentiates the loss with respect to the learning rate and descends on it:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>t</mi></msub><mo>=</mo><msub><mi>η</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>β</mi><mspace width="0.167em"></mspace><mi>∇</mi><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>∇</mi><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_t = \eta_{t-1} + \beta\, \nabla \mathcal{L}(\theta_{t-1}) \cdot \nabla \mathcal{L}(\theta_{t-2}) .
+</annotation></semantics></math></p>
+<p>The sensor is the alignment of consecutive gradients. If they agree, the step was too timid, so the gain goes up. If they point in opposite directions, the iterate jumped across a valley, so the gain goes down. PoC 2 uses a scale-free, cosine-normalised multiplicative form, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>t</mi></msub><mo>=</mo><msub><mi>η</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>β</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>g</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\eta_t = \eta_{t-1}\,(1 + \beta \cos(g_{t-1}, g_{t-2}))</annotation></semantics></math>, which avoids matching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> to the gradient magnitude. An older relative, the “bold driver” heuristic, steers on the loss itself: grow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> a little after every improvement, cut it sharply and reject the step after every deterioration [Battiti 1989]. Like AIMD in Section 5.1 it probes gently and retreats sharply, but it is not AIMD: both moves are multiplicative (Battiti suggests factors of about 1.1 up and 0.5 down). Plateau-based schedulers are dead-zone controllers of the same family.</p>
+<p>The PoC result is the interesting part. <strong>Without any curvature information, both controllers drive the learning rate to within 10 % of the stability edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/\lambda_{\max}(H^*)</annotation></semantics></math> of Eq. (3) and hold it there.</strong> This is a mirror image of the “edge of stability” observed in neural network training. With a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>, the sharpness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">\lambda_{\max}</annotation></semantics></math> of the loss rises until it hovers near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">2/\eta</annotation></semantics></math> [Cohen et al. 2021], an implicit self-stabilisation of gradient descent [Damian et al. 2023]. In both cases the coupled system organises itself at the boundary of the first loop’s stability region. In our case the gain moves to meet the curvature. In theirs the curvature moves to meet the gain.</p>
+<h2 id="reinforcement-learning-and-the-model-inside-the-regulator">6.3 Reinforcement learning and the model inside the regulator</h2>
+<p>Reinforcement learning is cybernetics with a learned controller: agent and environment form a closed loop and the reward is the error signal [Sutton &amp; Barto 2018]. TD learning is a Robbins–Monro iteration (Section 2.5). Actor–critic methods pair a controller (actor) with a value model (critic), a concrete instance of the good regulator theorem (Section 3.4). Reward hacking is the second-order problem of Section 4.4: the agent regulates the measurement, not the intent [Amodei et al. 2016].</p>
+<h2 id="positive-feedback-model-collapse">6.4 Positive feedback: model collapse</h2>
+<p>When models are trained on data produced by earlier models, the training distribution becomes a function of the model. That closes a loop through the world. Shumailov et al. show that, iterated, this loop loses the tails of the original distribution and degrades models [Shumailov et al. 2024]. A one-line illustration (ours, not from that paper): fit a Gaussian by maximum likelihood to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> samples drawn from the previous generation’s fit. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb{E}[\hat\sigma^2] = \frac{n-1}{n}\sigma^2</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathbb{E}\big[\sigma_t^2\big] = \left(\frac{n-1}{n}\right)^{t} \sigma_0^2 \;\longrightarrow\; 0 ,
+</annotation></semantics></math></p>
+<p>so the expected variance decays geometrically. Without fresh data from outside the loop the system forgets its own diversity. The cybernetic remedy is to keep an external reference in the loop: retain real data and anchor each generation to it.</p>
+<h1 id="proofs-of-concept">7. Proofs of concept</h1>
+<p>The scripts import their algorithms from the <code>cybernetics</code> package of this repository (<code>algorithms/</code>, numpy only; matplotlib for plots), use fixed seeds, write their metrics to <code>results/*.json</code> and exit non-zero if any claimed behaviour is not observed. <code>make poc</code> runs them; all 34 checks pass at the time of writing.</p>
+<h2 id="poc-1-first--and-second-order-loops-poccontrol_loops.py-15-checks">7.1 PoC 1: first- and second-order loops (<code>poc/control_loops.py</code>, 15 checks)</h2>
+<p><strong>A. P, PI and PID.</strong> The plant is two lags (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\tau = 5</annotation></semantics></math> s, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau_2 = 1</annotation></semantics></math> s, DC gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K = 2</annotation></semantics></math>), with actuator saturation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>u</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|u| \le 5</annotation></semantics></math>, measurement noise and a load disturbance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>−</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">d = -0.5</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">t = 30</annotation></semantics></math> s. All loops use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>p</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K_p = 2</annotation></semantics></math>. PI adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">K_i = 0.5</annotation></semantics></math> and PID adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>d</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_d = 1</annotation></semantics></math> with a filtered derivative on the measurement and conditional-integration anti-windup.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Controller</th>
+<th>Overshoot</th>
+<th>2 % settling</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">e_{ss}</annotation></semantics></math> before disturbance</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">e_{ss}</annotation></semantics></math> after disturbance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>0 %</td>
+<td>never (offset)</td>
+<td>0.2001 (theory 0.2)</td>
+<td>0.4002 (theory 0.4)</td>
+</tr>
+<tr>
+<td>PI</td>
+<td>17.26 %</td>
+<td>7.0 s</td>
+<td>0.0000</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>PID</td>
+<td>12.67 %</td>
+<td>11.45 s</td>
+<td>0.0000</td>
+<td>0.0003</td>
+</tr>
+</tbody>
+</table>
+<p>The P loop matches Eq. (1) to within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2 \times 10^{-4}</annotation></semantics></math>, both before and after the disturbance. Integral action removes the offset down to the noise level, as the internal model principle predicts. With the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>p</mi></msub><mo>,</mo><msub><mi>K</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">K_p, K_i</annotation></semantics></math>, the D term cut overshoot from 17.3 % to 12.7 % but lengthened 2 % settling from 7.0 s to 11.5 s. Here the derivative trades speed for damping, a reminder that “add D” is not free.</p>
+<figure>
+<img src="figures/fig1-pid.png" style="width:90.0%" alt="P/PI/PID responses with a load disturbance at t = 30 s." />
+<figcaption aria-hidden="true">P/PI/PID responses with a load disturbance at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">t = 30</annotation></semantics></math> s.</figcaption>
+</figure>
+<p><strong>B. Dead time caps the gain.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\tau = 5</annotation></semantics></math> s, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K = 2</annotation></semantics></math> and a dead time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L = 1</annotation></semantics></math> s, Eq. (2) gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>u</mi></msub><mo>=</mo><mn>1.6887</mn></mrow><annotation encoding="application/x-tex">\omega_u = 1.6887</annotation></semantics></math> rad/s (period 3.72 s) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>p</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>=</mo><mn>4.2512</mn></mrow><annotation encoding="application/x-tex">K_{p,u} = 4.2512</annotation></semantics></math>. Simulated at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn><msub><mi>K</mi><mrow><mi>p</mi><mo>,</mo><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0.9 K_{p,u}</annotation></semantics></math>, the oscillation envelope shrinks by a factor of 19 (ratio 0.052 between the last and second quarters of the run). At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><msub><mi>K</mi><mrow><mi>p</mi><mo>,</mo><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1.1 K_{p,u}</annotation></semantics></math> it grows by a factor of 9.3. Without the delay the same plant is stable for every positive gain.</p>
+<figure>
+<img src="figures/fig2-dead-time.png" style="width:90.0%" alt="P control with 1 s dead time just below and just above the critical gain." />
+<figcaption aria-hidden="true">P control with 1 s dead time just below and just above the critical gain.</figcaption>
+</figure>
+<p><strong>C. Ashby’s homeostat.</strong> Four units follow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>+</mo><mi>E</mi><mo>−</mo><mn>0.6</mn><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mtext mathvariant="normal">noise</mtext></mrow><annotation encoding="application/x-tex">\dot x = (W + E - 0.6 I)\, x + \text{noise}</annotation></semantics></math>, with essential-variable bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|x_i| \le 1</annotation></semantics></math>. The ultrastable variant re-draws row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> uniformly in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math> whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x_i|</annotation></semantics></math> leaves its bounds (refractory time 2). Both variants start from the same stable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">t = 100</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">t = 200</annotation></semantics></math> the environment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> changes to a configuration that destabilises the current one.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Ultrastable: uniselector steps</th>
+<th>Time to last step</th>
+<th>Final <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\max \operatorname{Re} \lambda</annotation></semantics></math></th>
+<th>Single loop: final <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\max \operatorname{Re} \lambda</annotation></semantics></math></th>
+<th>Single loop in bounds?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–100</td>
+<td>0</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.225</mn></mrow><annotation encoding="application/x-tex">-0.225</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.225</mn></mrow><annotation encoding="application/x-tex">-0.225</annotation></semantics></math></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>100–200</td>
+<td>3</td>
+<td>11.05</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.251</mn></mrow><annotation encoding="application/x-tex">-0.251</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.498</mn></mrow><annotation encoding="application/x-tex">+0.498</annotation></semantics></math></td>
+<td>no</td>
+</tr>
+<tr>
+<td>200–300</td>
+<td>1</td>
+<td>53.45</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.338</mn></mrow><annotation encoding="application/x-tex">-0.338</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.269</mn></mrow><annotation encoding="application/x-tex">+0.269</annotation></semantics></math></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The double-loop system re-stabilises after each change with a handful of blind random steps (4 in total). The single-loop system, which lacks only the second loop, leaves its bounds and stays out. (Strictly, after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">t = 100</annotation></semantics></math> the two variants face different environments, because each change is drawn until it breaks <em>that variant’s</em> current configuration, and their noise streams diverge. The comparison is between architectures, not a paired trial.) The second loop needs no model of <em>how</em> to stabilise. It needs only a reliable signal <em>that</em> the essential variables are out of bounds, plus enough variety in its search space, which is requisite variety again. The slow recovery in the third epoch (53 s) comes from a weakly unstable mode (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mn>0.072</mn></mrow><annotation encoding="application/x-tex">\max\operatorname{Re}\lambda = 0.072</annotation></semantics></math> five seconds after the change) that takes time to reach the bound: a weak alarm signal gives a late reaction.</p>
+<p><strong>One seed is not a success rate.</strong> The table shows one run (seed 7), and that run is one of the successful half. Over 200 seeds (<code>poc/homeostat_robustness.py</code>) the second loop left the system stable at the end of the epoch after 73.5 % of the first changes and 71 % of the second ones, and after both in 50.5 % of the runs. The single loop never became stable again, which follows from its construction. In 16 % of the ultrastable runs the variables were in bounds at the end of an epoch although the matrix was unstable: the alarm had not fired yet. So the architecture is what makes recovery possible, while speed and reliability depend on the search space, the refractory time and the time available.</p>
+<figure>
+<img src="figures/fig3-homeostat.png" style="width:100.0%" alt="Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps." />
+<figcaption aria-hidden="true">Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps.</figcaption>
+</figure>
+<h2 id="poc-2-the-learning-rate-as-a-regulated-variable-pocadaptive_lr.py-12-checks">7.2 PoC 2: the learning rate as a regulated variable (<code>poc/adaptive_lr.py</code>, 12 checks)</h2>
+<p>Full-batch gradient descent on L2-regularised logistic regression with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">n = 2000</annotation></semantics></math> samples and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">d = 10</annotation></semantics></math> features scaled from 1 to 10, and noisy labels. The Hessian at the optimum has condition number 163.7, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>9.013</mn></mrow><annotation encoding="application/x-tex">\lambda_{\max}(H^*) = 9.013</annotation></semantics></math>, so the local stability edge is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>0.2219</mn></mrow><annotation encoding="application/x-tex">2/\lambda_{\max} = 0.2219</annotation></semantics></math>. The usual safe step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math> uses a global smoothness bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>25.25</mn></mrow><annotation encoding="application/x-tex">L = 25.25</annotation></semantics></math> and is therefore about 5.6 times below that edge. The optimum is found by Newton’s method. The target is a loss gap of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> within 3000 iterations. Two fixed baselines bracket the controllers: the textbook safe step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>, and an <em>oracle</em> step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo>+</mo><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(\lambda_{\max} + \lambda_{\min})</annotation></semantics></math> computed from the Hessian at the optimum, which is optimal for a quadratic and not available in practice. Both controllers start from a deliberately poor gain, 20 times below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub><mo>=</mo><mn>0.05</mn><mi>/</mi><mi>L</mi><mo>=</mo><mn>0.00198</mn></mrow><annotation encoding="application/x-tex">\eta_0 = 0.05/L = 0.00198</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\eta_0</annotation></semantics></math></th>
+<th>Iterations to gap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\le 10^{-6}</annotation></semantics></math></th>
+<th>Final gap</th>
+<th>Median <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> over the last 200 iterations, relative to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">2/\lambda_{\max}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fixed-small (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">0.05/L</annotation></semantics></math>)</td>
+<td>0.00198</td>
+<td>not reached</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.4 \times 10^{-2}</annotation></semantics></math></td>
+<td>0.009</td>
+</tr>
+<tr>
+<td>fixed-1/L (textbook safe step)</td>
+<td>0.0396</td>
+<td>2331</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.4 \times 10^{-8}</annotation></semantics></math></td>
+<td>0.178</td>
+</tr>
+<tr>
+<td>oracle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo>+</mo><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/(\lambda_{\max}+\lambda_{\min})</annotation></semantics></math> (needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mo>*</mo></msup><annotation encoding="application/x-tex">H^*</annotation></semantics></math>)</td>
+<td>0.2206</td>
+<td>529</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.8 \times 10^{-14}</annotation></semantics></math></td>
+<td>0.994</td>
+</tr>
+<tr>
+<td>fixed-large (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">2.5/\lambda_{\max}</annotation></semantics></math>)</td>
+<td>0.277</td>
+<td>not reached (oscillates)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.5 \times 10^{-2}</annotation></semantics></math></td>
+<td>1.25</td>
+</tr>
+<tr>
+<td>hypergradient, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\beta = 0.01</annotation></semantics></math> (slow outer loop)</td>
+<td>0.00198</td>
+<td><strong>883</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.8 \times 10^{-14}</annotation></semantics></math></td>
+<td><strong>0.975</strong></td>
+</tr>
+<tr>
+<td>hypergradient, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\beta = 0.1</annotation></semantics></math> (fast outer loop)</td>
+<td>0.00198</td>
+<td>not reached (limit cycle)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.3 \times 10^{-4}</annotation></semantics></math></td>
+<td>1.166</td>
+</tr>
+<tr>
+<td>bold driver (×1.1 up, ×0.5 down + reject)</td>
+<td>0.00198</td>
+<td><strong>471</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.8 \times 10^{-14}</annotation></semantics></math></td>
+<td><strong>1.077</strong></td>
+</tr>
+</tbody>
+</table>
+<p>(Bold-driver iterations include rejected steps, and each one costs a loss and gradient evaluation.) Three findings:</p>
+<ol type="1">
+<li><strong>The gain finds the edge on its own.</strong> Both well-behaved controllers raise the gain by more than 100 times and settle within 10 % of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2/\lambda_{\max}(H^*)</annotation></semantics></math>, a quantity neither of them computes. The stability edge is not a hazard to avoid but an attractor that a simple feedback law locates (Section 6.2).</li>
+<li><strong>Timescale separation is not optional.</strong> The <em>same</em> hypergradient controller with a ten times faster outer loop (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\beta = 0.1</annotation></semantics></math>) overshoots to 4.8 times the edge, then falls into a limit cycle and stalls at a gap of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.3 \times 10^{-4}</annotation></semantics></math>. This is the failure Section 4.2 predicts when the meta-loop is not much slower than the loop it tunes.</li>
+<li><strong>Close to the oracle without curvature information.</strong> The textbook safe step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math> needs 2331 iterations and the oracle step needs 529. Starting 20 times below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>, the slow hypergradient controller needs 883 iterations (2.6 times fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>, 1.7 times the oracle). Bold driver needs 471 (4.9 times fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>, slightly fewer than the oracle, rejected steps included). The fixed rate set just beyond the edge never converges. This is one deterministic, convex problem. Section 9 lists the stochastic follow-up.</li>
+</ol>
+<figure>
+<img src="figures/fig4-adaptive-lr.png" style="width:100.0%" alt="Loss gap (left) and learning-rate trajectories (right); the dashed red line marks the stability edge of Eq. (3)." />
+<figcaption aria-hidden="true">Loss gap (left) and learning-rate trajectories (right); the dashed red line marks the stability edge of Eq. (3).</figcaption>
+</figure>
+<h2 id="poc-3-aimd-fairness-pocaimd_fairness.py-4-checks">7.3 PoC 3: AIMD fairness (<code>poc/aimd_fairness.py</code>, 4 checks)</h2>
+<p>Two flows share capacity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">C = 100</annotation></semantics></math> and start at rates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>80</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(80, 5)</annotation></semantics></math> (Jain index 0.562). Increase is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>×</mi><mn>1.05</mn></mrow><annotation encoding="application/x-tex">\times 1.05</annotation></semantics></math>, decrease is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>×</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\times 0.5</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>. Averages are over the last 200 of 600 steps.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Law</th>
+<th>Jain index</th>
+<th>Mean utilisation</th>
+<th>Final rate ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIMD</td>
+<td><strong>1.000</strong></td>
+<td>0.745 (theory <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">(1+b)/2 = 0.75</annotation></semantics></math>)</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>AIAD</td>
+<td>0.635</td>
+<td>0.990</td>
+<td>6.8</td>
+</tr>
+<tr>
+<td>MIMD</td>
+<td>0.562 (unchanged)</td>
+<td>0.738</td>
+<td>16.0 (unchanged)</td>
+</tr>
+<tr>
+<td>MIAD</td>
+<td>0.500 (one flow starved)</td>
+<td>1.015 (overloaded)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><msup><mn>10</mn><mn>11</mn></msup></mrow><annotation encoding="application/x-tex">\approx 10^{11}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Only AIMD reaches the fair point, at the predicted utilisation. MIMD preserves the initial ratio exactly (16:1), so it stays exactly as unfair as it started. MIAD hands the whole link to one flow and keeps it overloaded. A single bit of shared feedback and the right asymmetry of gains are enough for distributed fairness, with no communication between the flows.</p>
+<figure>
+<img src="figures/fig5-aimd.png" style="width:70.0%" alt="Chiu–Jain phase plot: trajectories of the four linear laws." />
+<figcaption aria-hidden="true">Chiu–Jain phase plot: trajectories of the four linear laws.</figcaption>
+</figure>
+<h1 id="design-rules">8. Design rules</h1>
+<p>The theory and the PoCs condense into a checklist for anyone building a self-regulating system:</p>
+<ol type="1">
+<li><strong>Name the loop.</strong> For each regulated quantity, write down sensor, setpoint, comparator, actuator, disturbance and <em>loop delay</em>. Unnamed loops still exist; they are just untuned.</li>
+<li><strong>Respect the dead-time ceiling.</strong> Gain must fall as delay grows (Eq. 2). Speed up the sensor before making the controller more aggressive.</li>
+<li><strong>Integrate to remove offsets, and bound the integrator.</strong> Use integral action where chronic error matters, with anti-windup wherever the actuator saturates (budgets, quotas, replica limits).</li>
+<li><strong>Separate timescales.</strong> A meta-loop must be at least about ten times slower than the loop it tunes. PoC 2 shows the failure at a ratio of ten.</li>
+<li><strong>Match variety.</strong> The regulator’s repertoire must cover the disturbance repertoire (Section 3.3). When it cannot, add a second-order loop that changes the repertoire (Section 4.1).</li>
+<li><strong>Hunt for positive loops.</strong> Retries, caches, recommendation feedback and synthetic training data create amplifying loops. Find them, cap their gain and keep an external reference in the loop (Sections 5.3 and 6.4).</li>
+<li><strong>Guard the sensor.</strong> If the measurement is the target, the system will optimise the measurement. Use several partly independent signals and keep the essential variables themselves observable (Section 4.4).</li>
+<li><strong>Monitor the regulator.</strong> Every controller needs a health signal: actuator saturation, stale input, oscillation detection. A silent regulator is worse than none, because people trust it.</li>
+<li><strong>Layer controls.</strong> Use smooth control for efficiency, predictive constraints for safety and discrete hard stops for emergencies (Section 5.5). Each layer should be simple enough to reason about.</li>
+<li><strong>Prefer level-triggered loops.</strong> Reconcile toward the declared state instead of reacting to edges, so that missed events heal themselves (Section 5.2).</li>
+</ol>
+<h1 id="open-questions-and-next-steps">9. Open questions and next steps</h1>
+<ul>
+<li><strong>A unified “loop order” calculus.</strong> Section 4.3 is a table, not a theory. Can stability of an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-level hierarchy be certified compositionally, for example with nested singular perturbation bounds or small-gain arguments per level?</li>
+<li><strong>Stochastic version of PoC 2.</strong> Do hypergradient and bold-driver controllers still locate the (noisier) edge with mini-batch gradients? How does the result relate to the edge-of-stability dynamics of neural networks?</li>
+<li><strong>A homeostat for agents.</strong> Implement ultrastability for LLM agents: essential variables (budget, error rate, test status), bounds, and a random or structured re-configuration step (prompt, tool set, model, effort) when they are violated. Compare it with hand-written retry logic.</li>
+<li><strong>Analysis of the budget governor.</strong> Model the governor of Section 5.5 with several workers sharing one budget, which makes it a coupled multi-agent loop. Check for oscillation and for unfair starvation between workers, an AIMD-style question.</li>
+<li><strong>Requisite variety in software testing.</strong> Can the entropy form of Ashby’s law give a useful lower bound on test-suite size or assertion diversity for a given fault model?</li>
+</ul>
+<h1 id="status-of-this-draft">10. Status of this draft</h1>
+<ul>
+<li><strong>Done:</strong> outline, core theory (Sections 2–4), software and ML mappings (Sections 5–6), three runnable PoCs (plus a 200-seed robustness study) with 34 automated checks and five figures (Section 7), design rules (Section 8).</li>
+<li><strong>References:</strong> all 35 were checked on 2026-12-26. Authors, title, venue, year, volume and pages come from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was opened for three: Battiti 1989, Chiu &amp; Jain 1989 (one claim corrected for each) and Strathern 1997 (quotation confirmed). The other citations were not checked claim by claim.</li>
+<li><strong>Missing before publication:</strong> a claim-by-claim check of the remaining citations; a related-work section on modern adaptive control and safe RL; a stochastic PoC 2; proofreading by a human; a decision on venue and visibility (Sernik’s call); a decision on whether Section 5.5 stays, since it reproduces formulas from private tooling and configuration. The PDF could not be built on the authoring host, which has no LaTeX distribution. The <code>.tex</code> is generated by pandoc and should compile with <code>make pdf</code> wherever LaTeX is installed. This is untested.</li>
+</ul>
+<h1 id="references">References</h1>
+<p><em>Bibliographic data checked on 2026-12-26 (Section 10). Page counts refer to the edition cited.</em></p>
+<ul>
+<li>[Amodei et al. 2016] D. Amodei, C. Olah, J. Steinhardt, P. Christiano, J. Schulman, D. Mané. <em>Concrete Problems in AI Safety.</em> arXiv preprint, 2016. <a href="https://arxiv.org/abs/1606.06565">arXiv:1606.06565</a>.</li>
+<li>[An et al. 2018] W. An, H. Wang, Q. Sun, J. Xu, Q. Dai, L. Zhang. <em>A PID Controller Approach for Stochastic Optimization of Deep Networks.</em> IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2018, pp. 8522–8531. <a href="https://doi.org/10.1109/CVPR.2018.00889">doi:10.1109/CVPR.2018.00889</a>.</li>
+<li>[Argyris &amp; Schön 1978] C. Argyris, D. A. Schön. <em>Organizational Learning: A Theory of Action Perspective.</em> Addison-Wesley, 1978, 344 pp. ISBN 0-201-00174-8.</li>
+<li>[Ashby 1952] W. R. Ashby. <em>Design for a Brain.</em> Chapman &amp; Hall, 1952, ix + 260 pp. Scan of the 1954 Wiley printing: <a href="https://doi.org/10.5962/bhl.title.6969">doi:10.5962/bhl.title.6969</a>.</li>
+<li>[Ashby 1956] W. R. Ashby. <em>An Introduction to Cybernetics.</em> Chapman &amp; Hall, 1956, 295 pp. Scan of the 1956 Wiley printing: <a href="https://doi.org/10.5962/bhl.title.5851">doi:10.5962/bhl.title.5851</a>.</li>
+<li>[Åström &amp; Murray 2008] K. J. Åström, R. M. Murray. <em>Feedback Systems: An Introduction for Scientists and Engineers.</em> Princeton University Press, 2008. <a href="https://doi.org/10.1515/9781400828739">doi:10.1515/9781400828739</a>. 2nd ed. 2021, ISBN 978-0-691-21347-7.</li>
+<li>[Bateson 1972] G. Bateson. <em>Steps to an Ecology of Mind.</em> Chandler, 1972. ISBN 0-8102-0447-9.</li>
+<li>[Battiti 1989] R. Battiti. <em>Accelerated Backpropagation Learning: Two Optimization Methods.</em> Complex Systems 3(4), 1989, pp. 331–342. <a href="https://content.wolfram.com/sites/13/2018/02/03-4-2.pdf">Publisher PDF</a> (no DOI).</li>
+<li>[Baydin et al. 2018] A. G. Baydin, R. Cornish, D. Martínez Rubio, M. Schmidt, F. Wood. <em>Online Learning Rate Adaptation with Hypergradient Descent.</em> ICLR, 2018. <a href="https://arxiv.org/abs/1703.04782">arXiv:1703.04782</a>.</li>
+<li>[Beer 1972] S. Beer. <em>Brain of the Firm.</em> Allen Lane The Penguin Press, 1972, 319 pp. ISBN 0-7139-0219-1.</li>
+<li>[Beyer et al. 2016] B. Beyer, C. Jones, J. Petoff, N. R. Murphy (eds.). <em>Site Reliability Engineering: How Google Runs Production Systems.</em> O’Reilly, 2016. ISBN 978-1-4919-2912-4. Error budgets: ch. 3, <a href="https://sre.google/sre-book/embracing-risk/"><em>Embracing Risk</em></a>.</li>
+<li>[Bode 1945] H. W. Bode. <em>Network Analysis and Feedback Amplifier Design.</em> Van Nostrand, 1945, xii + 551 pp.</li>
+<li>[Bronson et al. 2021] N. Bronson, A. Aghayev, A. Charapko, T. Zhu. <em>Metastable Failures in Distributed Systems.</em> Workshop on Hot Topics in Operating Systems (HotOS ’21), 2021, pp. 221–227. <a href="https://doi.org/10.1145/3458336.3465286">doi:10.1145/3458336.3465286</a>.</li>
+<li>[Burns et al. 2016] B. Burns, B. Grant, D. Oppenheimer, E. Brewer, J. Wilkes. <em>Borg, Omega, and Kubernetes.</em> ACM Queue 14(1), 2016, pp. 70–93. <a href="https://doi.org/10.1145/2898442.2898444">doi:10.1145/2898442.2898444</a>.</li>
+<li>[Chiu &amp; Jain 1989] D.-M. Chiu, R. Jain. <em>Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks.</em> Computer Networks and ISDN Systems 17(1), 1989, pp. 1–14. <a href="https://doi.org/10.1016/0169-7552(89)90019-6">doi:10.1016/0169-7552(89)90019-6</a>.</li>
+<li>[Cohen et al. 2021] J. M. Cohen, S. Kaur, Y. Li, J. Z. Kolter, A. Talwalkar. <em>Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability.</em> ICLR, 2021. <a href="https://arxiv.org/abs/2103.00065">arXiv:2103.00065</a>.</li>
+<li>[Conant &amp; Ashby 1970] R. C. Conant, W. R. Ashby. <em>Every Good Regulator of a System Must Be a Model of That System.</em> International Journal of Systems Science 1(2), 1970, pp. 89–97. <a href="https://doi.org/10.1080/00207727008920220">doi:10.1080/00207727008920220</a>.</li>
+<li>[Damian et al. 2023] A. Damian, E. Nichani, J. D. Lee. <em>Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability.</em> ICLR, 2023. <a href="https://arxiv.org/abs/2209.15594">arXiv:2209.15594</a>.</li>
+<li>[Francis &amp; Wonham 1976] B. A. Francis, W. M. Wonham. <em>The Internal Model Principle of Control Theory.</em> Automatica 12(5), 1976, pp. 457–465. <a href="https://doi.org/10.1016/0005-1098(76)90006-6">doi:10.1016/0005-1098(76)90006-6</a>.</li>
+<li>[Hellerstein et al. 2004] J. L. Hellerstein, Y. Diao, S. Parekh, D. M. Tilbury. <em>Feedback Control of Computing Systems.</em> Wiley-IEEE Press, 2004. <a href="https://doi.org/10.1002/047166880X">doi:10.1002/047166880X</a>.</li>
+<li>[Jacobson 1988] V. Jacobson. <em>Congestion Avoidance and Control.</em> ACM SIGCOMM ’88, 1988, pp. 314–329. <a href="https://doi.org/10.1145/52324.52356">doi:10.1145/52324.52356</a>.</li>
+<li>[Kalman 1960] R. E. Kalman. <em>A New Approach to Linear Filtering and Prediction Problems.</em> Journal of Basic Engineering 82(1), 1960, pp. 35–45. <a href="https://doi.org/10.1115/1.3662552">doi:10.1115/1.3662552</a>.</li>
+<li>[Khalil 2002] H. K. Khalil. <em>Nonlinear Systems</em> (3rd ed.). Prentice Hall, 2002, xv + 750 pp. ISBN 0-13-067389-7.</li>
+<li>[Kingma &amp; Ba 2015] D. P. Kingma, J. Ba. <em>Adam: A Method for Stochastic Optimization.</em> ICLR, 2015. <a href="https://arxiv.org/abs/1412.6980">arXiv:1412.6980</a>.</li>
+<li>[Kubernetes docs, HPA] The Kubernetes Authors. <em>Horizontal Pod Autoscaling</em> (official documentation, section “Algorithm details”). <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/" class="uri">https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/</a>, accessed 2026-12-26.</li>
+<li>[Lessard et al. 2016] L. Lessard, B. Recht, A. Packard. <em>Analysis and Design of Optimization Algorithms via Integral Quadratic Constraints.</em> SIAM Journal on Optimization 26(1), 2016, pp. 57–95. <a href="https://doi.org/10.1137/15M1009597">doi:10.1137/15M1009597</a>.</li>
+<li>[Maturana &amp; Varela 1980] H. R. Maturana, F. J. Varela. <em>Autopoiesis and Cognition: The Realization of the Living.</em> Reidel, 1980. <a href="https://doi.org/10.1007/978-94-009-8947-4">doi:10.1007/978-94-009-8947-4</a>.</li>
+<li>[Polyak 1964] B. T. Polyak. <em>Some Methods of Speeding Up the Convergence of Iteration Methods.</em> USSR Computational Mathematics and Mathematical Physics 4(5), 1964, pp. 1–17. <a href="https://doi.org/10.1016/0041-5553(64)90137-5">doi:10.1016/0041-5553(64)90137-5</a>.</li>
+<li>[Robbins &amp; Monro 1951] H. Robbins, S. Monro. <em>A Stochastic Approximation Method.</em> Annals of Mathematical Statistics 22(3), 1951, pp. 400–407. <a href="https://doi.org/10.1214/aoms/1177729586">doi:10.1214/aoms/1177729586</a>.</li>
+<li>[Shumailov et al. 2024] I. Shumailov, Z. Shumaylov, Y. Zhao, N. Papernot, R. Anderson, Y. Gal. <em>AI Models Collapse When Trained on Recursively Generated Data.</em> Nature 631, 2024, pp. 755–759. <a href="https://doi.org/10.1038/s41586-024-07566-y">doi:10.1038/s41586-024-07566-y</a>.</li>
+<li>[Smith 1957] O. J. M. Smith. <em>Closer Control of Loops with Dead Time.</em> Chemical Engineering Progress 53(5), 1957, pp. 217–219 (no DOI).</li>
+<li>[Strathern 1997] M. Strathern. <em>“Improving Ratings”: Audit in the British University System.</em> European Review 5(3), 1997, pp. 305–321. <a href="https://doi.org/10.1017/S1062798700002660">doi:10.1017/S1062798700002660</a>.</li>
+<li>[Sutton &amp; Barto 2018] R. S. Sutton, A. G. Barto. <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press, 2018, xxii + 526 pp. ISBN 978-0-262-03924-6.</li>
+<li>[von Foerster 2003] H. von Foerster. <em>Understanding Understanding: Essays on Cybernetics and Cognition.</em> Springer, 2003. <a href="https://doi.org/10.1007/b97451">doi:10.1007/b97451</a>.</li>
+<li>[Wiener 1948] N. Wiener. <em>Cybernetics: Or Control and Communication in the Animal and the Machine.</em> The Technology Press / Wiley / Hermann, 1948, 194 pp. MIT Press reissue, 2019: <a href="https://doi.org/10.7551/mitpress/11810.001.0001">doi:10.7551/mitpress/11810.001.0001</a>.</li>
+</ul>
+</body>
+</html>

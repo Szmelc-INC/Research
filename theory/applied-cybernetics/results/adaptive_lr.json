@@ -1,0 +1,93 @@
+{
+  "problem": {
+    "n": 2000,
+    "d": 10,
+    "l2": 0.01,
+    "loss_star": 0.2803158,
+    "grad_norm_star": 6.22e-17,
+    "L_global": 25.2545,
+    "lambda_max_H_star": 9.0132,
+    "lambda_min_H_star": 0.05507,
+    "condition_number": 163.7,
+    "stability_edge_2_over_lambda_max": 0.2219
+  },
+  "runs": {
+    "fixed-small": {
+      "eta0": 0.00198,
+      "iters_to_gap_1e-6": null,
+      "final_gap": 0.03441,
+      "iters_run": 3000,
+      "eta_final": 0.002,
+      "eta_max_over_edge": 0.009,
+      "eta_tail_median_over_edge": 0.009
+    },
+    "fixed-1/L": {
+      "eta0": 0.0396,
+      "iters_to_gap_1e-6": 2331,
+      "final_gap": 5.377e-08,
+      "iters_run": 3000,
+      "eta_final": 0.0396,
+      "eta_max_over_edge": 0.178,
+      "eta_tail_median_over_edge": 0.178
+    },
+    "fixed-large": {
+      "eta0": 0.27737,
+      "iters_to_gap_1e-6": null,
+      "final_gap": 0.08513,
+      "iters_run": 3000,
+      "eta_final": 0.2774,
+      "eta_max_over_edge": 1.25,
+      "eta_tail_median_over_edge": 1.25
+    },
+    "oracle": {
+      "eta0": 0.22055,
+      "iters_to_gap_1e-6": 529,
+      "final_gap": 9.792e-14,
+      "iters_run": 1190,
+      "eta_final": 0.2206,
+      "eta_max_over_edge": 0.994,
+      "eta_tail_median_over_edge": 0.994
+    },
+    "hd-slow": {
+      "eta0": 0.00198,
+      "iters_to_gap_1e-6": 883,
+      "final_gap": 9.787e-14,
+      "iters_run": 1551,
+      "eta_final": 0.2966,
+      "eta_max_over_edge": 1.669,
+      "eta_tail_median_over_edge": 0.975
+    },
+    "hd-fast": {
+      "eta0": 0.00198,
+      "iters_to_gap_1e-6": null,
+      "final_gap": 0.0002255,
+      "iters_run": 3000,
+      "eta_final": 0.3409,
+      "eta_max_over_edge": 4.774,
+      "eta_tail_median_over_edge": 1.166
+    },
+    "bold-driver": {
+      "eta0": 0.00198,
+      "iters_to_gap_1e-6": 471,
+      "final_gap": 9.803e-14,
+      "iters_run": 1185,
+      "eta_final": 0.2476,
+      "eta_max_over_edge": 5.294,
+      "eta_tail_median_over_edge": 1.077
+    }
+  },
+  "checks": {
+    "fixed-large starts beyond the stability edge": true,
+    "fixed-large never reaches the target": true,
+    "fixed-small does not reach the target in the budget": true,
+    "hd-slow reaches the target": true,
+    "fixed-1/L reaches the target (baseline is not vacuous)": true,
+    "hd-slow gain settles within 10% of 2/lambda_max(H*)": true,
+    "bold-driver gain settles within 10% of 2/lambda_max(H*)": true,
+    "hd-fast (outer loop too fast) misses the target": true,
+    "bold-driver reaches the target": true,
+    "both controllers need fewer iterations than fixed-1/L": true,
+    "both controllers within 2x of the oracle step (which needs H*)": true,
+    "controllers raised the gain >= 10x": true
+  }
+}
