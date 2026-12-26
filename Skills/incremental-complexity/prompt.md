@@ -19,7 +19,8 @@ PROCEDURE
    implement only that → measure with the same data, seeds and tuning effort → log the row → keep and
    commit, or revert and really delete the code.
 3. Within the noise counts as "revert". A rejected idea may return only after the stack under it has changed.
-4. At the end: remove each kept mechanism in turn (ablation) and drop the ones that do not matter; try the
+4. At the end: remove each kept mechanism in turn, and each part of a step that brought several parts at once (inputs,
+   terms, rules); drop everything that does not matter; try the
    simplest known alternative to the most expensive one; then run baseline and final once on the held-out data.
 Do not change the metric, the data split or the keep rule on the way.
 

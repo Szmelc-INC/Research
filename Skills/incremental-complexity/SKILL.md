@@ -14,13 +14,13 @@ known and cheap, or when the parts only work together (then the whole group is o
 
 ## Required output: the ladder log
 
-Print this table with row 0 filled in **before you write any improvement**, append one row per step as you go
-(also the failures), and show the whole table in the final report:
+Measure row 0 **before you write any improvement**, add one row per step as you go, also the failures (in a
+file if the work is longer than one sitting), and show the whole table in the final report:
 
 `step | one mechanism | why this one | metric ± noise | Δ vs best | cost | keep / revert`
 
 Above it, state four things in one line each: the metric and its command, the guard (what must not break), the
-keep rule as a number, and the stop rule. For work longer than one sitting, keep the log in a file.
+keep rule as a number, and the stop rule.
 
 ## 1. Freeze the measurement
 
@@ -48,7 +48,9 @@ the ceiling means you are done.
 3. **Change only that.** Same data, seeds, budget and tuning effort as the current best. Two changes in one step
    means that you learn nothing about either.
 4. **Measure, apply the keep rule, log the row.**
-5. **Keep → commit** (one commit per step). **Revert → really remove the code**, including flags and helpers.
+5. **Several cheap candidates at once** are fine if each one is a separate variant of the *same* current best. Keep
+   only the winner, then measure the others again on top of it.
+6. **Keep → commit** (one commit per step). **Revert → really remove the code**, including flags and helpers.
    Do not leave it "for later"; the log remembers it.
 
 Rules that people break most often:
@@ -56,6 +58,8 @@ Rules that people break most often:
 - **Within the noise = revert.** "Slightly better" and "should help in theory" are not evidence. If the step matters, buy
   more seeds, and decide the number before you look.
 - **Tune both sides equally.** A tuned newcomer against an untuned baseline always wins. Same number of settings for each.
+- **A bundle is not one mechanism.** "Linear model on all 8 inputs", "all pairwise products" or "a library with its defaults"
+  bring in many parts at once. You may take the bundle as a step, but write "bundle" in the log and take it apart in section 4.
 - **A rejection is valid only for that stack.** When something it depends on changes, a rejected idea may be
   tried again as a new step. Say what changed.
 - **Many tries on the same data find luck.** Twenty useless ideas tested at 2 standard errors give a
@@ -66,8 +70,9 @@ Then the next gain is probably in the data or the problem statement, not in one 
 
 ## 4. Prove the final stack
 
-1. **Leave-one-out ablation:** remove each kept mechanism in turn and measure. Drop those whose removal does not
-   hurt; later steps often make earlier ones redundant. After a drop, repeat it for the rest.
+1. **Leave-one-out ablation:** remove each kept mechanism in turn and measure, **and each part of a bundle** (every input,
+   term, rule, prompt section). Drop everything whose removal does not hurt; later steps often make earlier ones
+   redundant, and dead parts can cost accuracy. After a drop, repeat it for the rest.
 2. **Cheap rival:** before you ship the most expensive rung, try the simplest known alternative to it with the same data.
    If they tie, ship the cheap one.
 3. **Held-out check, once:** baseline and final stack on the data from section 1. A gain that shrinks a lot
