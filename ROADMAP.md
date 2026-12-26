@@ -16,7 +16,7 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 3 | Model collapse as a feedback loop | cybernetics | 1 4 3 / 2 2 | 3.00 | 6.00 | **T-0223** | – |
 | 4 | Applied Cybernetics: citations | cybernetics | 2 4 2 / 3 2 | 2.67 | 5.33 | T-0142 | – |
 | 5 | Stability of loops over loops | cybernetics | 1 5 4 / 3 3 | 2.22 | 4.44 | **T-0224** | – |
-| 6 | Prompt engineering: the method | prompting | 1 5 4 / 3 2 | 3.33 | 4.33 | T-0204 | – |
+| 6 | Prompt engineering: the method | prompting | 1 5 4 / 3 2 | 3.33 | 4.33 | T-0204, done: [results](Machine-Learning/Prompt-Engineering/README.md) | – |
 | 7 | Can the synergy matrix be learned? | equations | 1 3 3 / 2 2 | 2.25 | 3.60 | – | T-0222 |
 | 8 | Final Equation: one canonical statement | equations | 1 5 4 / 3 3 | 2.22 | 3.56 | T-0201 | – |
 | 9 | Applied Cybernetics v1 | cybernetics | 1 5 4 / 4 3 | 1.67 | 3.33 | T-0202 | T-0142 |
@@ -24,11 +24,11 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 11 | Can word statistics detect slop? | ML | 1 3 3 / 2 2 | 2.25 | 2.25 | – | – |
 | 12 | Requisite variety of a test suite | cybernetics | 1 3 2 / 2 3 | 1.00 | 2.00 | – | – |
 | 13 | Which ordering rule fits real work? | equations | 1 5 3 / 4 3 | 1.25 | 2.00 | – | T-0210 |
-| 14 | Polish or English prompts | prompting | 1 3 2 / 2 2 | 1.50 | 1.95 | – | T-0204 |
+| 14 | Polish or English prompts | prompting | 1 3 2 / 2 2 | 1.50 | 1.95 | – | – |
 | 15 | Meta-cybernetics in maths and ML | cybernetics | 1 5 3 / 5 4 | 0.75 | 1.50 | T-0203 | – |
 | 16 | A homeostat for agents | cybernetics | 1 4 3 / 4 4 | 0.75 | 1.50 | – | T-0224 |
 | 17 | What quantization costs | ML | 1 3 3 / 3 2 | 1.50 | 1.50 | – | – |
-| 18 | Which standing rules earn their tokens? | prompting | 1 4 3 / 4 3 | 1.00 | 1.30 | – | T-0204 |
+| 18 | Which standing rules earn their tokens? | prompting | 1 4 3 / 4 3 | 1.00 | 1.30 | – | – |
 | 19 | Observe a medium, predict its future | cybernetics | 1 4 3 / 5 4 | 0.60 | 1.20 | T-0212 | – |
 | 20 | KAN for symbolic regression | ML | 1 2 2 / 3 3 | 0.44 | 0.44 | – | – |
 
@@ -41,7 +41,7 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 3 | Measure how much real data per generation keeps the variance and the rare modes | Cybernetics | paper §6.4 |
 | 4 | Check each cited claim against the full text and fix the paper | Cybernetics | paper §10 |
 | 5 | Level-by-level stability bound against the exact result; safe gain and timescale ratios for T-0210 | Cybernetics | paper §9, §4.2 |
-| 6 | Principles, before/after examples and an A/B test on a fixed task set | Research | T-0204 |
+| 6 | Done 2026-12-26: [principles, before/after examples, A/B test](Machine-Learning/Prompt-Engineering/README.md) | Research | T-0204 |
 | 7 | Run the whitepaper's `OnlineSynergyCalibrator` on simulated runs with a known B; report the error per entry | Research | whitepaper §4 |
 | 8 | `FINAL-EQUATION.md` with definitions, derivation, a computed example and the v5→v12 changelog; repair Eq. 28 and 95 | Research | [equations with status gap](https://github.com/sernik77/Cybernetics/blob/main/equations/README.md) |
 | 9 | Finish v1: stochastic PoC 2, related work, result tables from real runs | Cybernetics | paper §10 |
@@ -53,7 +53,7 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 15 | Gradient descent → tuned → self-tuning, one runnable step per layer, gain measured at each | Cybernetics | paper §6 |
 | 16 | Local model on 20 small coding tasks: re-configure on failure against plain retry, by pass rate and tokens | Cybernetics | paper §9 |
 | 17 | One small model at Q8, Q4 and Q2 on the R9700: perplexity, tok/s, VRAM | Research | [micro LLM note](Machine-Learning/Notes/micro-llm-extreme-quantization.md) §1.1 |
-| 18 | Remove one block of `CLAUDE.md` at a time and rerun the T-0204 task set | Research | [incremental-complexity](Skills/incremental-complexity/SKILL.md) §4 |
+| 18 | Remove one block of `CLAUDE.md` or `SZMELC.md` at a time and rerun E1 of the T-0204 eval on qwen | Research | [incremental-complexity](Skills/incremental-complexity/SKILL.md) §4 |
 | 19 | EWMA and a Bayesian update on the budget log, scored by calibration and error per horizon | Cybernetics | T-0212 |
 | 20 | KAN, a small MLP and a polynomial fit on 5 equations from the catalogue: error and recovered form | Research | [algorithm design note](Machine-Learning/Notes/designing-ml-algorithms.md) |
 
