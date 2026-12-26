@@ -105,6 +105,14 @@ Formal models and equation catalogues: the Final Equation framework and its supp
     - [Autonomous capability acceleration whitepaper](Mathematics/Final-Equation/whitepaper/autonomous-capability-acceleration-whitepaper.tex) `tex`
     - [Second order tensor synergy control](Mathematics/Final-Equation/whitepaper/second-order-tensor-synergy-control.pdf) `pdf`
 
+### [Networks](Networks/)
+
+Category folder for network/protocol/distributed-compute research (repo: `~/code/Research`, github `sernik77/Research`, private, T-0087).
+
+- [HyperClusters ()](Networks/HyperClusters.md) `md`
+- [SzmelcNET — protocols & networks 101 (from the ground up, Sernik perspective)](Networks/SzmelcNET.md) `md`
+- [Very-Distributed-Computing — clients as computation nodes via web-engine rendering](Networks/Very-Distributed-Computing.md) `md`
+
 ### [Semantics](Semantics/)
 
 Meaning and instruction design: how wording shapes model behaviour (per-model prompt contracts).
