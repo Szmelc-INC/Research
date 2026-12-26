@@ -32,18 +32,9 @@ research notes moved here from `sernik77/ARTIFACTORY` on 2026-12-25; their `MANI
 
 ### [Cybernetics](Cybernetics/)
 
-Control, feedback and systems design for autonomous agents and human–machine organizations.
+Control, feedback and systems design for autonomous agents and human–machine organizations. Moved to its own repository: [`sernik77/Cybernetics`](https://github.com/sernik77/Cybernetics).
 
-- **[Research Notes](Cybernetics/Notes/)** — Cybernetics synthesis notes moved from `sernik77/ARTIFACTORY` (2026-12-25); provenance per file in `MANIFEST.tsv`.
-  - [Assertion-Driven Architecture: Control Pattern for LLM Ops Agents](Cybernetics/Notes/ada-control-pattern-for-llm-ops-agents.md) `md`
-  - [ADA: Formal Control Pattern and Deterministic Runtime Specification](Cybernetics/Notes/ada-formal-runtime-specification.md) `md`
-  - [ADA for Operational Agents: State Verification, Orchestration and Inference](Cybernetics/Notes/ada-state-verification-and-inference.md) `md`
-  - [Architecture of Cognition and Systemic Collapse](Cybernetics/Notes/architecture-of-cognition-and-systemic-collapse.md) `md`
-  - [AROS: Autonomous Recursive Operations System](Cybernetics/Notes/aros-autonomous-recursive-operations-system.md) `md`
-  - [Decentralized Consensus and State Management](Cybernetics/Notes/decentralized-consensus-state-management.md) `md`
-  - [Infinite AI Agent Loops Architecture](Cybernetics/Notes/infinite-ai-agent-loops.md) `md`
-  - [JEV-Type Decision Models (System One)](Cybernetics/Notes/jev-system-one-decision-models.md) `md`
-  - [MRA-4: Minimal Recursive Agent Reference Architecture](Cybernetics/Notes/mra-4-reference-architecture.md) `md`
+- *(no papers here)*
 
 ### [Cybersecurity](Cybersecurity/)
 
@@ -106,19 +97,19 @@ Formal models and equation catalogues: the Final Equation framework and its supp
 
 Meaning and instruction design: how wording shapes model behaviour (per-model prompt contracts).
 
-- *(no papers yet)*
+- *(no papers here)*
 
 ### [Semiotics](Semiotics/)
 
 Signs and glyphs: ASCII/Unicode visual language for TUIs and text art.
 
-- *(no papers yet)*
+- *(no papers here)*
 
 ### [Sernityka](Sernityka/)
 
 Szmelc Inc lore and self-description: the organization, its repos and conventions.
 
-- *(no papers yet)*
+- *(no papers here)*
 
 ### [Skills](Skills/)
 
