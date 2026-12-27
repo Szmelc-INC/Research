@@ -3,7 +3,7 @@
 Keeps the polkit agent alive, because without it every password prompt hangs, and reports a dead desktop portal.
 
 **Order:** 1
-**Source:** `~/.important/scripts/session-watchdog.sh` and `session-watchdog.timer` (user unit), read on 2026-12-26.
+**Source:** a watchdog shell script and its user timer, read on 2026-12-26.
 
 | Field | Value |
 |---|---|

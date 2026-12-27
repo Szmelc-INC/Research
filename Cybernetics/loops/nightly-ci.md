@@ -3,7 +3,7 @@
 Runs CI once a day, and only in repositories whose default branch moved, so that regressions surface without paying for idle runs.
 
 **Order:** 1
-**Source:** `~/.local/bin/gh-nightly-ci` and `gh-nightly-ci.timer` (user unit), read on 2026-12-26.
+**Source:** a CI dispatcher script and its user timer, read on 2026-12-26.
 
 | Field | Value |
 |---|---|

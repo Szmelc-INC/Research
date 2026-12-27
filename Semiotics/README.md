@@ -3,7 +3,7 @@
 Signs and glyphs: ASCII/Unicode visual language for TUIs and text art.
 
 Candidate category. Source material is not imported yet (it is working notes, not papers):
-`~/PROJECTS-X/FUNDAMENTALS/SEMIOTYKA/` (mirror: `/mnt/szmelc/@projects/projects/wiedza/FUNDAMENTALS/SEMIOTYKA/`).
+local archive: `SEMIOTYKA/` (not imported).
 
 | file | title | lines |
 |---|---|---|

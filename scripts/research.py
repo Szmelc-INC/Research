@@ -188,8 +188,8 @@ def check() -> int:
             elif md5(target) != digest:
                 errors.append(f"{manifest.relative_to(ROOT)}:{n}: md5 mismatch for {rel}")
             for src in sources.split(" | "):
-                if src.startswith(("http://", "https://")):
-                    continue  # remote provenance (e.g. moved from another repo)
+                if src.startswith(("http://", "https://", "local archive:")):
+                    continue  # remote or local-archive provenance (not checkable here)
                 sp = Path(src).expanduser()
                 if not sp.exists():
                     warnings.append(f"source gone (ok if moved on purpose): {src}")

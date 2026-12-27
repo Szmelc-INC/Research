@@ -1,6 +1,6 @@
 # Emergence, Self-Organization, and Criticality as Mathematical Foundations for the Final-Equation Framework
 
-Research notes for the report writer. Target: the v3.0 phase/criticality layer (Eq. 36–37) and its upgrade path to a v7.0 "emergence-driven capability dynamics" narrative. Every major finding carries an explicit **Mapping** to a framework equation with an honest verdict (sound / needs refinement / wrong). Framework equations are quoted verbatim from `/home/silverx/PROJECTS-X/MATH/final-equation-v6.html`.
+Research notes for the report writer. Target: the v3.0 phase/criticality layer (Eq. 36–37) and its upgrade path to a v7.0 "emergence-driven capability dynamics" narrative. Every major finding carries an explicit **Mapping** to a framework equation with an honest verdict (sound / needs refinement / wrong). Framework equations are quoted verbatim from `final-equation-v6.html` (local archive; see `versions/`).
 
 ## 0. Framework anchors and notation hygiene (read first)
 

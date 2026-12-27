@@ -44,8 +44,6 @@ This folder was the `sernik77/Cybernetics` repository; it was merged back into `
 history on 2026-12-27. The Final Equation catalogue ([`../Mathematics/Final-Equation/`](../Mathematics/Final-Equation/))
 and the [`feedback-loops` skill](../Skills/feedback-loops/) live next to it in this repository.
 
-> **Before this repository is ever made public:** `loops/` and §5.5 of the paper describe private tooling and need a review.
-
 ## License
 
 [MIT](../LICENSE)

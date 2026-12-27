@@ -17,7 +17,7 @@ Decides how many agents run, and at what effort, so that the weekly Claude allow
 | **Stop rule** | No new agents at u₅ ≥ 0.80 or u₇ ≥ 0.90; PAUSE at u₅ ≥ 0.89; at most 1 agent on non-live data |
 
 The autopilot runs the same function with other constants: spawn stop 0.88, pause 0.97, burn 0.0054, and until
-2027-01-03 a ratio of 0.1 instead of 0.2 (`~/.config/agentic/autopilot.json`, read on 2026-12-26).
+2027-01-03 a ratio of 0.1 instead of 0.2 (the autopilot config, read on 2026-12-26).
 
 ## Failure modes
 

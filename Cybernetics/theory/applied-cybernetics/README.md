@@ -1,8 +1,8 @@
-# Applied Cybernetics whitepaper — DRAFT v0
+# Applied Cybernetics whitepaper — working draft v0
 
 Feedback loops, self-regulation and loops-that-regulate-loops in mathematics, software and machine learning, with runnable proofs of concept.
 
-> **Status: DRAFT v0, waiting for Sernik's review.** Written unattended by the autopilot (SZTAB T-0090,
+> **Status: working draft v0.** Written unattended by the autopilot (SZTAB T-0090,
 > part of T-0088), moved here from the unpushed `draft-v0` branch of `sernik77/Research` at `3674e83` (T-0211). Not published. Bibliographic data of all 35 references was checked
 > on 2026-12-26 (DOIs, pages, ISBNs added); what the sources say was checked only for the cases named in Section 10.
 

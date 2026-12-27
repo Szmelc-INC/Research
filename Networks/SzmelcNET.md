@@ -1,6 +1,6 @@
 # SzmelcNET — protocols & networks 101 (from the ground up, Sernik perspective)
 
-*Draft v1 · T-0190 · Sernik 2026-12-26 · repo ~/code/Research (private, T-0087)*
+*Draft v1 · T-0190 · Sernik 2026-12-26*
 
 > Status: draft. The "bridge to SzmelcNET design (T-0188/T-0189)" below is **provisional** — those specs were not readable from this lane, so every "in SzmelcNET we…" line is an inference from the task statement, not a quote. Verify against T-0188/T-0189 before finalizing.
 

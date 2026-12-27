@@ -3,7 +3,7 @@
 Tells a person when the weekly allowance crosses a threshold or is about to run out early.
 
 **Order:** 2 (watches the budget regulators)
-**Source:** `claude-budget-watch.timer` and `.service` (user units), `docs/claude-budget.md` section "Alerts" in `Szmelc-INC/Agentic-101` @ `5b41971`.
+**Source:** a user timer and its service unit, `docs/claude-budget.md` section "Alerts" in `Szmelc-INC/Agentic-101` @ `5b41971`.
 
 | Field | Value |
 |---|---|
@@ -19,5 +19,5 @@ Tells a person when the weekly allowance crosses a threshold or is about to run 
 ## Failure modes
 
 - **Nobody reacts.** Without a person at the screen it only informs. The planner and the guard must hold on their own.
-- **Two watchers.** An older `szmelc-budget-watch.timer` runs at the same minutes, so the same event can be
+- **Two watchers.** An older user timer runs at the same minutes, so the same event can be
   reported twice.
