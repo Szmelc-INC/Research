@@ -1,8 +1,8 @@
 # Very-Distributed-Computing — clients as computation nodes via web-engine rendering
 
-*Draft v1 · T-0190 · Sernik 2026-12-26 · repo ~/code/Research (private, T-0087)*
+*Draft v1 · T-0190 · Sernik 2026-12-26*
 
-> Status: draft. Uses standard web platform knowledge (WebAssembly, WebGPU, Web Workers). No internal sources (`mem search`, ATOMIC digests, `~/.important/compute/`) were reachable from this lane; any "per Sernik" claim in the repo is not quoted here.
+> Status: draft. Uses standard web platform knowledge (WebAssembly, WebGPU, Web Workers). No internal sources (`mem search`, ATOMIC digests, local compute inventory notes) were reachable from this lane; any "per Sernik" claim in the repo is not quoted here.
 
 ---
 

@@ -1,6 +1,6 @@
 # HyperClusters ()
 
-*Draft v1 · T-0190 · Sernik 2026-12-26 · repo ~/code/Research (private, T-0087)*
+*Draft v1 · T-0190 · Sernik 2026-12-26*
 
 > Status: shallow draft. The task gave only the title "HyperClusters ()" with an empty subtitle, and instructed: *ask Sernik one closed question in SZTAB for the intended meaning before going deep.* This document therefore records (a) our working interpretation, clearly labeled as an assumption, (b) the SZTAB question to ask, and (c) the shallow scaffold we *can* write without that answer.
 

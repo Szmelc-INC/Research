@@ -1,6 +1,6 @@
 # Networks
 
-Category folder for network/protocol/distributed-compute research (repo: `~/code/Research`, github `sernik77/Research`, private, T-0087).
+Category folder for network/protocol/distributed-compute research.
 
 Task T-0190 (Sernik 2026-12-26) — draft docs:
 
@@ -13,7 +13,7 @@ Task T-0190 (Sernik 2026-12-26) — draft docs:
 Open items
 - HyperClusters intended meaning: one closed question in SZTAB (see HyperClusters.md); until answered, the doc stays shallow.
 - Themed to T-0188/T-0189 are provisional: those specs were not readable from this lane.
-- Internal sources (`mem search` szmelc/network/distributed/cluster, ATOMIC digests, `~/.important/compute/` ARMY.md/INVENTORY.md) unreachable from this lane.
+- Internal sources (`mem search` szmelc/network/distributed/cluster, ATOMIC digests, local compute inventory notes) unreachable from this lane.
 
 Repo steps (cannot run in this lane, see VERIFY.md)
 - `make index` to register the category, `make check` to gate, land via PR.

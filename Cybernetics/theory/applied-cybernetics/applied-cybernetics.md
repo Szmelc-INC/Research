@@ -1,6 +1,6 @@
-# Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)
+# Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)
 
-> **DRAFT v0, not for publication.** Written unattended by the Szmelc autopilot (SZTAB T-0090, part of
+> **Working draft v0.** Written unattended by the Szmelc autopilot (SZTAB T-0090, part of
 > T-0088) for Sernik's review. All numbers in Section 7 come from the PoC scripts in `poc/`, which are
 > rerun with `make poc` and write `results/*.json`. The bibliographic data of every reference was checked
 > on 2026-12-26 against publisher, registry or library records. See Section 10 for how, and for what is
@@ -371,7 +371,7 @@ example.
   [`../../notes/ada-control-pattern-for-llm-ops-agents.md`](../../notes/ada-control-pattern-for-llm-ops-agents.md),
   [`../../notes/infinite-ai-agent-loops.md`](../../notes/infinite-ai-agent-loops.md),
   [`../../notes/mra-4-reference-architecture.md`](../../notes/mra-4-reference-architecture.md)).
-- **Second-order loop (budget governor).** The operator's `claude-budget plan` tool regulates *how many
+- **Second-order loop (budget governor).** The operator's budget-planner tool regulates *how many
   agents run and at what effort* from measured usage. Its setpoint is "the weekly allowance is spent
   almost exactly at reset", since allowance left at reset is wasted and running out mid-task crashes the
   work. With $u_7$ and $u_5$ the 7-day and 5-hour usage fractions and $T$ the hours until the weekly
@@ -389,7 +389,7 @@ example.
   no new agents at $u_7 \ge 0.9$. That is a textbook layering: proportional control for efficiency, model
   predictive constraints for safety, and a discrete supervisor for emergencies. The constants are
   re-calibrated when measured burn disagrees, which makes the calibration itself a slow third loop.
-- **Third-order loop (board).** Tasks, questions and logs on the shared SZTAB board let the human set
+- **Third-order loop (board).** Tasks, questions and logs on a shared task board let the human set
   goals and correct the agents' direction. That is the System 5 of the arrangement.
 
 The cybernetic lens predicts this stack's failure modes: a stale usage reading (dead time), several

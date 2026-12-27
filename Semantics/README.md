@@ -3,7 +3,7 @@
 Meaning and instruction design: how wording shapes model behaviour (per-model prompt contracts).
 
 Candidate category. Source material is not imported yet (it is working notes, not papers):
-`~/PROJECTS-X/FUNDAMENTALS/SEMANTYKA/` (mirror: `/mnt/szmelc/@projects/projects/wiedza/FUNDAMENTALS/SEMANTYKA/`).
+local archive: `SEMANTYKA/` (not imported).
 
 | file | title | lines |
 |---|---|---|

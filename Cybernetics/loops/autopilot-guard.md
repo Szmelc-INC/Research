@@ -12,7 +12,7 @@ Stops unattended workers before the usage limit does, and lets them save their w
 | **Actuator** | Three positions: run, hold (workers may only call `git`, `sz`, …), kill (stop the units) |
 | **Error** | Distance to the thresholds; only the sign matters |
 | **Gain** | Bang-bang: hold at 0.97 / 0.985, kill at 0.99 / 0.993 |
-| **Cadence** | 1 minute (`szmelc-autopilot.timer`) |
+| **Cadence** | 1 minute (a user timer) |
 | **Stability check** | Hysteresis: a hold is lifted only when u₅ < 0.5, which only a window reset causes |
 | **Stop rule** | None, it runs until the timer goes off; two workers that fail within 5 minutes stop the whole autopilot |
 

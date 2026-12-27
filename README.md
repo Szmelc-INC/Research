@@ -128,10 +128,10 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
   - [RAPID: ordering work as a control problem](Cybernetics/notes/rapid.md) `md`
 - scripts/
 - **[Theory](Cybernetics/theory/)** — - [Applied Cybernetics](applied-cybernetics/applied-cybernetics.md) (draft v0): the shared mathematics of feedback, its hard
-  - **[Applied Cybernetics whitepaper — DRAFT v0](Cybernetics/theory/applied-cybernetics/)** — Feedback loops, self-regulation and loops-that-regulate-loops in mathematics, software and machine learning, with runnable proofs of concept.
-    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.html) `html`
-    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.md) `md`
-    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (DRAFT v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.tex) `tex`
+  - **[Applied Cybernetics whitepaper — working draft v0](Cybernetics/theory/applied-cybernetics/)** — Feedback loops, self-regulation and loops-that-regulate-loops in mathematics, software and machine learning, with runnable proofs of concept.
+    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.html) `html`
+    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.md) `md`
+    - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.tex) `tex`
     - figures/
     - poc/
     - results/
@@ -208,7 +208,7 @@ Formal models and equation catalogues: the Final Equation framework and its supp
 
 ### [Networks](Networks/)
 
-Category folder for network/protocol/distributed-compute research (repo: `~/code/Research`, github `sernik77/Research`, private, T-0087).
+Category folder for network/protocol/distributed-compute research.
 
 - [HyperClusters ()](Networks/HyperClusters.md) `md`
 - [SzmelcNET — protocols & networks 101 (from the ground up, Sernik perspective)](Networks/SzmelcNET.md) `md`
@@ -257,7 +257,7 @@ Research turned into agent skills: each folder is a working `SKILL.md` with a pr
 
 ## Open decisions
 
-- `Semantics/`, `Semiotics/`, `Sernityka/`: what to import from `~/PROJECTS-X/FUNDAMENTALS` — SZTAB Q-0020 (1).
+- `Semantics/`, `Semiotics/`, `Sernityka/`: what to import from the local FUNDAMENTALS archive.
 
 ## License
 
