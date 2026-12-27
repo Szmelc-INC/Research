@@ -1,0 +1,121 @@
+{
+  "A_pid": {
+    "P": {
+      "gains": {
+        "kp": 2.0,
+        "ki": 0.0,
+        "kd": 0.0
+      },
+      "overshoot_pct": 0.0,
+      "settling_s": null,
+      "e_ss_before_dist": 0.2001,
+      "e_ss_after_dist": 0.4002
+    },
+    "PI": {
+      "gains": {
+        "kp": 2.0,
+        "ki": 0.5,
+        "kd": 0.0
+      },
+      "overshoot_pct": 17.26,
+      "settling_s": 7.0,
+      "e_ss_before_dist": 0.0,
+      "e_ss_after_dist": 0.0005
+    },
+    "PID": {
+      "gains": {
+        "kp": 2.0,
+        "ki": 0.5,
+        "kd": 1.0
+      },
+      "overshoot_pct": 12.67,
+      "settling_s": 11.45,
+      "e_ss_before_dist": 0.0,
+      "e_ss_after_dist": 0.0003
+    },
+    "P_theory": {
+      "e_ss_before_dist": 0.2,
+      "e_ss_after_dist": 0.4
+    }
+  },
+  "B_dead_time": {
+    "delay_s": 1.0,
+    "critical_kp": 4.2512,
+    "crossover_rad_s": 1.6887,
+    "oscillation_period_s": 3.721,
+    "envelope_ratio_0.9Ku": 0.0524,
+    "envelope_ratio_1.1Ku": 9.3192
+  },
+  "C_homeostat": {
+    "ultrastable": [
+      {
+        "start": 0.0,
+        "uniselector_steps": 0,
+        "time_to_last_step": 0.0,
+        "max_re_eig_5s_after_start": -0.225,
+        "max_re_eig_at_end": -0.225,
+        "essential_vars_in_bounds_last20s": true
+      },
+      {
+        "start": 100.0,
+        "uniselector_steps": 3,
+        "time_to_last_step": 11.05,
+        "max_re_eig_5s_after_start": 0.498,
+        "max_re_eig_at_end": -0.251,
+        "essential_vars_in_bounds_last20s": true
+      },
+      {
+        "start": 200.0,
+        "uniselector_steps": 1,
+        "time_to_last_step": 53.45,
+        "max_re_eig_5s_after_start": 0.072,
+        "max_re_eig_at_end": -0.338,
+        "essential_vars_in_bounds_last20s": true
+      }
+    ],
+    "single_loop": [
+      {
+        "start": 0.0,
+        "uniselector_steps": 0,
+        "time_to_last_step": 0.0,
+        "max_re_eig_5s_after_start": -0.225,
+        "max_re_eig_at_end": -0.225,
+        "essential_vars_in_bounds_last20s": true
+      },
+      {
+        "start": 100.0,
+        "uniselector_steps": 0,
+        "time_to_last_step": 0.0,
+        "max_re_eig_5s_after_start": 0.498,
+        "max_re_eig_at_end": 0.498,
+        "essential_vars_in_bounds_last20s": false
+      },
+      {
+        "start": 200.0,
+        "uniselector_steps": 0,
+        "time_to_last_step": 0.0,
+        "max_re_eig_5s_after_start": 0.269,
+        "max_re_eig_at_end": 0.269,
+        "essential_vars_in_bounds_last20s": false
+      }
+    ],
+    "total_uniselector_steps": 4
+  },
+  "checks": {
+    "P e_ss matches 1/(1+K*Kp)": true,
+    "P e_ss after disturbance matches (1-K*d)/(1+K*Kp)": true,
+    "PI rejects step disturbance (|e_ss|<0.01)": true,
+    "PID rejects step disturbance (|e_ss|<0.01)": true,
+    "D term lowers overshoot vs PI (same Kp, Ki)": true,
+    "0.9*Ku decays (envelope ratio < 1)": true,
+    "1.1*Ku grows (envelope ratio > 1)": true,
+    "ultrastable epoch 0: stable at end": true,
+    "ultrastable epoch 0: essential vars in bounds": true,
+    "ultrastable epoch 1: stable at end": true,
+    "ultrastable epoch 1: essential vars in bounds": true,
+    "ultrastable epoch 2: stable at end": true,
+    "ultrastable epoch 2: essential vars in bounds": true,
+    "single-loop system: in bounds before the first env change": true,
+    "single-loop system: out of bounds after every env change": true
+  }
+}

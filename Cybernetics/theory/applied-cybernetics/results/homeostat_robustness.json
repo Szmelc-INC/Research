@@ -1,0 +1,34 @@
+{
+  "seeds": 200,
+  "variants": {
+    "ultrastable": {
+      "stable_after_change": [
+        0.735,
+        0.71
+      ],
+      "in_bounds_after_change": [
+        0.74,
+        0.755
+      ],
+      "stable_after_both": 0.505,
+      "in_bounds_but_unstable": 0.16
+    },
+    "single_loop": {
+      "stable_after_change": [
+        0.0,
+        0.0
+      ],
+      "in_bounds_after_change": [
+        0.06,
+        0.01
+      ],
+      "stable_after_both": 0.0,
+      "in_bounds_but_unstable": 0.06
+    }
+  },
+  "checks": {
+    "the second loop recovers from most single changes": true,
+    "but not from all of them": true,
+    "the single loop never becomes stable again": true
+  }
+}

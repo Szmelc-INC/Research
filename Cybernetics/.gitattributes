@@ -1,0 +1,5 @@
+# Generated papers and figures: diffs are noise.
+*.html -diff linguist-generated
+*.tex  -diff linguist-generated
+*.json -diff
+*.png  binary
