@@ -100,15 +100,10 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
 
 [![Python ≥ 3.10](https://img.shields.io/badge/python-%E2%89%A5%203.10-blue)](pyproject.toml)
 
-- .benchmarks/
-- .ruff_cache/
-  - 0.17.6/
 - **[Algorithms](Cybernetics/algorithms/)** — The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one mechanism.
   - cybernetics/
-    - __pycache__/
     - results/
   - tests/
-    - __pycache__/
 - **[Equations](Cybernetics/equations/)** — 28 equations. Each one has code that computes it, a test, and a worked number produced by that code when this page was built.
 - **[Loops](Cybernetics/loops/)** — Real feedback loops that run on Sernik's machine, one card per loop. Every card was written from the code or
   - [Autopilot guard](Cybernetics/loops/autopilot-guard.md) `md`
