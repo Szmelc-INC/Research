@@ -113,6 +113,9 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
   - [Nightly CI](Cybernetics/loops/nightly-ci.md) `md`
   - [Session watchdog](Cybernetics/loops/session-watchdog.md) `md`
   - [SZTAB board](Cybernetics/loops/sztab-board.md) `md`
+- **[meta-cybernetics — Applied Meta-Cybernetics in Math & Machine Learning](Cybernetics/meta-cybernetics/)** — Five-step ladder of self-referential algorithms. Location: `Cybernetics/meta-cybernetics/`
+  - [VERIFY — commands run and their exact results](Cybernetics/meta-cybernetics/VERIFY.md) `md`
+  - [Applied Meta-Cybernetics in Math & Machine Learning](Cybernetics/meta-cybernetics/WHITEPAPER.md) `md`
 - **[Notes](Cybernetics/notes/)** — Working notes and synthesis texts on control, agents and organisation. They are source material, not checked claims.
   - [Assertion-Driven Architecture: Control Pattern for LLM Ops Agents](Cybernetics/notes/ada-control-pattern-for-llm-ops-agents.md) `md`
   - [ADA: Formal Control Pattern and Deterministic Runtime Specification](Cybernetics/notes/ada-formal-runtime-specification.md) `md`
