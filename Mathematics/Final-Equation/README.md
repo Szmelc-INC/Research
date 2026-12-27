@@ -2,7 +2,7 @@
 
 "Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration" — an evolving equation catalogue and whitepaper on steering autonomous agents by leverage instead of linear task order (v1.0 objective → v12.0 catalogue).
 
-**Latest: [v12.0 catalogue](final-equation-v12.html)** (also `latest.html`). Note: SZTAB T-0087 named v11 as the
+**Latest: [v12.0 catalogue](final-equation-v12.html)** (also `latest.html`). Note: an earlier task note named v11 as the
 latest, but the local download `final-equation-v12.html` (title "Final Equation v12.0", 2026-12-17 09:03, after v11 at
 08:58) is newer, so v12 is marked latest and v11 sits in `versions/`.
 
