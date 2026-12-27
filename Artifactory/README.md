@@ -3,7 +3,7 @@
 The **Artifactory** is a git-backed store of knowledge artifacts: research notes, docs, guides, decisions, cheatsheets and prototypes, all as plain Markdown that GitHub renders.
 The **Artifact Factory** is how they get made: templates, the `bin/af` CLI, and a Claude Code skill (`/artifact-factory`) that researches, writes, imports and maintains them.
 
-Finished research papers and notes with original work live in the private [`sernik77/Research`](https://github.com/sernik77/Research) repo; 24 such notes were moved there on 2026-12-25.
+This folder was the `Szmelc-INC/ARTIFACTORY` repository, merged into `Research` with its full history on 2026-12-27. Finished research notes with original work live in the category folders of `Research`; 24 such notes were moved there on 2026-12-25 (see the `MANIFEST.tsv` files in `../Cybersecurity/Notes/`, `../Cybernetics/notes/`, `../Epistemology/Notes/` and `../Machine-Learning/Notes/`).
 
 Browse everything in **[CATALOG.md](CATALOG.md)**.
 

@@ -43,12 +43,12 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 5 | Level-by-level stability bound against the exact result; safe gain and timescale ratios for T-0210 | Cybernetics | paper §9, §4.2 |
 | 6 | Done 2026-12-26: [principles, before/after examples, A/B test](Machine-Learning/Prompt-Engineering/README.md) | Research | T-0204 |
 | 7 | Run the whitepaper's `OnlineSynergyCalibrator` on simulated runs with a known B; report the error per entry | Research | whitepaper §4 |
-| 8 | `FINAL-EQUATION.md` with definitions, derivation, a computed example and the v5→v12 changelog; repair Eq. 28 and 95 | Research | [equations with status gap](https://github.com/sernik77/Cybernetics/blob/main/equations/README.md) |
+| 8 | `FINAL-EQUATION.md` with definitions, derivation, a computed example and the v5→v12 changelog; repair Eq. 28 and 95 | Research | [equations with status gap](Cybernetics/equations/README.md) |
 | 9 | Finish v1: stochastic PoC 2, related work, result tables from real runs | Cybernetics | paper §10 |
-| 10 | Design doc and metrics log for L0–L4, then one loop at a time | Agentic-101 | [ranker card](https://github.com/sernik77/Cybernetics/blob/main/loops/autopilot-ranker.md) |
+| 10 | Design doc and metrics log for L0–L4, then one loop at a time | Agentic-101 | [ranker card](Cybernetics/loops/autopilot-ranker.md) |
 | 11 | MATTR, MTLD, entropy and Yule's K on human against model text of equal length; AUC per metric | Research | [slop note](Machine-Learning/Notes/ai-slop-mitigation.md) §2 |
 | 12 | Mutation-test the `cybernetics` package and compare the kill rate with assertion entropy | Cybernetics | paper §9 |
-| 13 | Replay finished SZTAB tasks: RAPID, U·V/C and Δ²Φ against real cost and rework | Cybernetics | [RAPID note](https://github.com/sernik77/Cybernetics/blob/main/notes/rapid.md) |
+| 13 | Replay finished SZTAB tasks: RAPID, U·V/C and Δ²Φ against real cost and rework | Cybernetics | [RAPID note](Cybernetics/notes/rapid.md) |
 | 14 | The T-0204 task set in both languages on 3 local models: pass rate and tokens | Research | [micro LLM note](Machine-Learning/Notes/micro-llm-extreme-quantization.md) |
 | 15 | Gradient descent → tuned → self-tuning, one runnable step per layer, gain measured at each | Cybernetics | paper §6 |
 | 16 | Local model on 20 small coding tasks: re-configure on failure against plain retry, by pass rate and tokens | Cybernetics | paper §9 |
@@ -57,7 +57,7 @@ learning at all, reached 1393. Either the claim gets a real experiment or it get
 | 19 | EWMA and a Bayesian update on the budget log, scored by calibration and error per horizon | Cybernetics | T-0212 |
 | 20 | KAN, a small MLP and a polynomial fit on 5 equations from the catalogue: error and recovered form | Research | [algorithm design note](Machine-Learning/Notes/designing-ml-algorithms.md) |
 
-"Paper" is [Applied Cybernetics](https://github.com/sernik77/Cybernetics/blob/main/theory/applied-cybernetics/applied-cybernetics.md).
+"Paper" is [Applied Cybernetics](Cybernetics/theory/applied-cybernetics/applied-cybernetics.md).
 Repositories: `sernik77/Research` (this one), `sernik77/Cybernetics`, `Szmelc-INC/Agentic-101`.
 
 ## How the score works

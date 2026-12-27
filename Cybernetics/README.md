@@ -1,7 +1,7 @@
 # Cybernetics
 
 [![Python ≥ 3.10](https://img.shields.io/badge/python-%E2%89%A5%203.10-blue)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE)
 
 Feedback loops, self-regulation and loops that regulate loops: the theory, equations with code that computes them,
 tested algorithms, and a catalogue of real loops.
@@ -40,12 +40,12 @@ To add an equation, write the function, a test that checks a property (not the f
 
 ## Relation to `Research`
 
-This repository is the home of cybernetics: the paper and the notes moved here from
-[`sernik77/Research`](https://github.com/sernik77/Research), which keeps a pointer. The Final Equation catalogue and the
-`feedback-loops` skill stay there and are linked, not copied.
+This folder was the `sernik77/Cybernetics` repository; it was merged back into `Research` with its full
+history on 2026-12-27. The Final Equation catalogue ([`../Mathematics/Final-Equation/`](../Mathematics/Final-Equation/))
+and the [`feedback-loops` skill](../Skills/feedback-loops/) live next to it in this repository.
 
 > **Before this repository is ever made public:** `loops/` and §5.5 of the paper describe private tooling and need a review.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../LICENSE)
