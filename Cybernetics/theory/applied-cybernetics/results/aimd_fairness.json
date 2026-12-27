@@ -1,0 +1,36 @@
+{
+  "capacity": 100.0,
+  "x0": [
+    80.0,
+    5.0
+  ],
+  "jain_initial": 0.5623,
+  "laws": {
+    "AIMD": {
+      "jain_tail_mean": 1.0,
+      "utilisation_tail_mean": 0.7446,
+      "rate_ratio_final": 1.0
+    },
+    "AIAD": {
+      "jain_tail_mean": 0.6353,
+      "utilisation_tail_mean": 0.9901,
+      "rate_ratio_final": 6.769
+    },
+    "MIMD": {
+      "jain_tail_mean": 0.5623,
+      "utilisation_tail_mean": 0.7375,
+      "rate_ratio_final": 16.0
+    },
+    "MIAD": {
+      "jain_tail_mean": 0.5,
+      "utilisation_tail_mean": 1.0154,
+      "rate_ratio_final": 102800000000.0
+    }
+  },
+  "checks": {
+    "AIMD converges to fairness (Jain > 0.99)": true,
+    "AIMD stays efficient (utilisation > 0.7)": true,
+    "MIMD keeps the initial unfairness (|J - J0| < 0.02)": true,
+    "AIAD does not reach fairness (Jain < 0.9)": true
+  }
+}

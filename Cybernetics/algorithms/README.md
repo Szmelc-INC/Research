@@ -1,0 +1,24 @@
+# Algorithms
+
+The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one mechanism.
+
+| Module | What it does |
+|---|---|
+| [`pid`](cybernetics/pid.py) | P, PI and PID with filtered derivative, anti-windup, saturation and load disturbance |
+| [`deadtime`](cybernetics/deadtime.py) | Gain ceilings set by delay, continuous and discrete |
+| [`loops`](cybernetics/loops.py) | Sensitivity, Bode's integral, contraction, scalar Kalman filter, requisite variety |
+| [`homeostat`](cybernetics/homeostat.py) | Ashby's homeostat: blind second-order search for stability |
+| [`learning_rate`](cybernetics/learning_rate.py) | Controllers around the gain of gradient descent |
+| [`aimd`](cybernetics/aimd.py) | Fair sharing from one bit of feedback |
+| [`collapse`](cybernetics/collapse.py) | Model collapse: a Gaussian refitted to its own samples, with real data mixed in |
+| [`final_equation`](cybernetics/final_equation.py) | The computable part of the Final Equation catalogue |
+| [`budget`](cybernetics/budget.py) | Budget planner and guard of the autopilot, with a closed-loop simulation |
+| [`rapid`](cybernetics/rapid.py) | RAPID task ordering and its benchmark |
+| [`equations`](cybernetics/equations.py) | Registry behind [`equations/README.md`](../equations/README.md) |
+
+```python
+from cybernetics.deadtime import discrete_gain_limit
+discrete_gain_limit(2)   # 0.618: with two blind decisions, correct at most 62 % of the error per step
+```
+
+Install with `pip install -e .` in the repository root, or set `PYTHONPATH=algorithms`. Tests: `make test`.
