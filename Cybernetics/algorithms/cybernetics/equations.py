@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import aimd, budget, collapse, deadtime, learning_rate, loops, pid, rapid
+from . import aimd, budget, collapse, deadtime, forecast, learning_rate, loops, pid, rapid
 from . import final_equation as fe
 
 STATUSES = ("computed", "corrected", "gap")
@@ -94,6 +94,19 @@ def _plan() -> str:
     return f"u₅ = 0.51 (59 min left), u₇ = 0.19 (37.2 h left): {p.tier}, N = {p.agents}, I = {p.intensity:.2f}"
 
 
+def _packets() -> str:
+    q = forecast.negative_binomial_quantiles(3.0, 2.0, 7.0)
+    return f"a = 3, b = 2 (mean rate 1.5), 7 steps ahead: mean 10.5, 90 % between {q[0]:.0f} and {q[-1]:.0f} packets"
+
+
+def _learned_cap() -> str:
+    cap = budget.BurnForecast()
+    before = cap.agents(0.4, 15)
+    for _ in range(8):
+        cap.observe(15, 15 * 3 * budget.Consts().b5)
+    return f"u₅ = 0.4, 15 min: {before} agents on the prior, {cap.agents(0.4, 15)} after eight checks at three times the burn"
+
+
 def _rapid() -> str:
     a = rapid.Task("contract", value=4, stability=5, cost=2, rework=1)
     b = [rapid.Task(x, ("contract",)) for x in "xy"]
@@ -154,6 +167,23 @@ EQUATIONS = [
              "The learning rate is a loop gain; a controller around it finds this edge without knowing H.",
              "learning_rate:run", "test_control.py::test_learning_rate_loop_finds_the_edge",
              _edge, "applied-cybernetics §6.1"),
+    Equation("packet-forecast", LEARN, "Bayesian forecast of a flow",
+             r"\lambda \sim \Gamma(a, b), \quad N_h \mid \lambda \sim \mathrm{Poisson}(h \lambda) \ \Rightarrow\ "
+             r"\mathbb E[N_h] = \frac{a h}{b}, \quad \operatorname{Var}[N_h] = \frac{a h}{b}\left(1 + \frac{h}{b}\right)",
+             "What a counter will show h steps ahead. The first term is luck and grows like h; the second is ignorance "
+             "of the rate and grows like h². [Note](../notes/forecasting.md).",
+             "forecast:negative_binomial_quantiles",
+             "test_forecast.py::test_negative_binomial_is_the_gamma_poisson_predictive", _packets,
+             "Gelman et al., Bayesian Data Analysis, §2.6"),
+    Equation("conformal-gain", LEARN, "Calibration as a loop with dead time",
+             r"o_{t+1} = o_t + g\, s\, (\tau - \mathbf 1[y_t \le q_t + o_t]), \quad g = \frac{1}{3h} < "
+             r"2 \sin\frac{\pi}{2(2h - 1)}",
+             "The offset o integrates the misses of quantile τ. A forecast h steps ahead is judged h steps later, so the "
+             "loop has dead time D = h − 1 and its gain must fall like 1/h. s is the spread of the h-step flow.",
+             "forecast:conformal_gain", "test_forecast.py::test_conformal_gain_stays_inside_the_dead_time_limit",
+             lambda: ", ".join(f"h = {h}: g = {forecast.conformal_gain(h):.3f} (limit "
+                               f"{deadtime.discrete_gain_limit(h - 1):.3f})" for h in (1, 6, 24)),
+             "after Gibbs & Candès 2021"),
     Equation("jain", LEARN, "Jain's fairness index",
              r"J(x) = \frac{(\sum_i x_i)^2}{n \sum_i x_i^2}",
              "Of the four linear laws with one-bit feedback only AIMD drives it to 1 and stays efficient.",
@@ -272,6 +302,11 @@ EQUATIONS = [
              "The cap keeps the 5h window below 0.89 as long as the true burn is at most the estimated one. The pace law "
              "saturates at its floor of one agent, which alone spends the weekly allowance in 19 hours of work.",
              "budget:simulate", "test_regulators.py::test_agent_count_cannot_pace_the_week", _governor),
+    Equation("budget-learned-cap", SELF, "Budget cap from a forecast",
+             r"N_5 = \max\{n : u_5 + e^{m} Q_{0.95}(n\, \Delta t) \le 0.89\}",
+             "The constant burn is replaced by the 95 % quantile of a learned forecast; m is the margin of a second loop "
+             "that counts misses. Simulation only. [Note](../notes/forecasting.md).",
+             "budget:BurnForecast", "test_forecast.py::test_burn_forecast_learns_the_true_burn", _learned_cap),
     Equation("rapid-priority", SELF, "RAPID priority",
              r"\text{priority} = \frac{U \cdot V \cdot I}{C \cdot R}",
              "U counts the waiting tasks, the other factors are scored 1–5. A heuristic, not an optimum.",

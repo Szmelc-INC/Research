@@ -29,5 +29,6 @@ The autopilot runs the same function with other constants: spawn stop 0.88, paus
   agents run (duty), which the formula treats as a constant. Real workers also wait and finish, so this is an upper bound
   on the speed, not a forecast.
 - **The burn constant drifts.** If agents really burn three times the estimate, the cap fails and u₅ hits 1 (simulated).
-  Recalibrating the constant from measured burn is a slower loop, and today a person runs it.
+  Recalibrating the constant from measured burn is a slower loop, and today a person runs it. In simulation a learned
+  forecast in its place cuts the overshoot ([note](../notes/forecasting.md)).
 - **Stale sensor.** On snapshots the planner allows one agent only: it degrades instead of trusting old data.

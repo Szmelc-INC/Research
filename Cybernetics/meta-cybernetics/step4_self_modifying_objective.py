@@ -31,7 +31,6 @@ normal equations). Results are reproducible (fixed seeds).
 import math
 import random
 
-
 # ----------------------------------------------------------------------
 # Small dense linear algebra (stdlib only)
 # ----------------------------------------------------------------------
@@ -190,7 +189,7 @@ def main():
     print(f"ridge regression, d={d}, n_train={n_train}, n_val={n_val}")
     print(f"meta-tasks: {len(meta_tasks)}, grid-val tasks: {len(grid_tasks)}, "
           f"held-out tasks: {len(held_out)}")
-    print(f"meta-objective = mean validation loss over task batch")
+    print("meta-objective = mean validation loss over task batch")
     print()
     print("-- self-modification trace (log-space gradient descent) --")
     print(f"  meta-objective at start: {first:.6e}, at end: {last:.6e}")

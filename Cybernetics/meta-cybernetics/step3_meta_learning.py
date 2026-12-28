@@ -21,7 +21,6 @@ Measured output:
 import math
 import random
 
-
 # ----------------------------------------------------------------------
 # Task family: quadratics sharing curvatures a, task-specific centers b
 # ----------------------------------------------------------------------

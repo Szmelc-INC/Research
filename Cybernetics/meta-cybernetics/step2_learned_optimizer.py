@@ -26,7 +26,6 @@ Design notes (v3):
 import math
 import random
 
-
 # ----------------------------------------------------------------------
 # Task family (identical to steps 0/1): f = Σ a_i (θ_i - b_i)^2
 # ----------------------------------------------------------------------
@@ -116,8 +115,10 @@ def meta_gradient(p, tasks, T=24, h_scale=1e-4):
     g = []
     for i, pi in enumerate(p):
         h = h_scale * max(1.0, abs(pi))
-        p_hi = list(p); p_hi[i] = pi + h
-        p_lo = list(p); p_lo[i] = pi - h
+        p_hi = list(p)
+        p_hi[i] = pi + h
+        p_lo = list(p)
+        p_lo[i] = pi - h
         g.append((meta_objective(p_hi, tasks, T) -
                   meta_objective(p_lo, tasks, T)) / (2.0 * h))
     return g
@@ -215,8 +216,8 @@ def main():
     print("=" * 66)
     print(f"meta-tasks: {len(meta_tasks)}, grid-val tasks: {len(grid_tasks)}, "
           f"held-out tasks: {len(eval_tasks)} (D={D})")
-    print(f"parametric rule: lr_i <- lr_i * exp(gamma*sign(g_i*g_prev_i))")
-    print(f"inner budget T = 24; meta-objective = MEDIAN inner loss")
+    print("parametric rule: lr_i <- lr_i * exp(gamma*sign(g_i*g_prev_i))")
+    print("inner budget T = 24; meta-objective = MEDIAN inner loss")
     print()
     print("-- hand-tuned baseline (grid search) --")
     print(f"  best grid params p = (lr0={grid_p[0]:.4f}, "

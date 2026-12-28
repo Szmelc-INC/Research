@@ -3,6 +3,7 @@
 Working notes and synthesis texts on control, agents and organisation. They are source material, not checked claims.
 
 - [RAPID: ordering work as a control problem](rapid.md): distilled here, with a measurement
+- [Forecasting a medium: a ladder from EWMA to a learned model](forecasting.md): scored on real series and in a closed loop
 - [Model collapse: how much real data holds the loop](model-collapse.md): a closed form, checked by simulation
 
 Imported research notes, unchanged. They came from `sernik77/ARTIFACTORY` through `sernik77/Research`

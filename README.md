@@ -104,7 +104,7 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
   - cybernetics/
     - results/
   - tests/
-- **[Equations](Cybernetics/equations/)** — 28 equations. Each one has code that computes it, a test, and a worked number produced by that code when this page was built.
+- **[Equations](Cybernetics/equations/)** — 31 equations. Each one has code that computes it, a test, and a worked number produced by that code when this page was built.
 - **[Loops](Cybernetics/loops/)** — Real feedback loops that run on Sernik's machine, one card per loop. Every card was written from the code or
   - [Autopilot guard](Cybernetics/loops/autopilot-guard.md) `md`
   - [Autopilot ranker](Cybernetics/loops/autopilot-ranker.md) `md`
@@ -123,6 +123,7 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
   - [Architecture of Cognition and Systemic Collapse](Cybernetics/notes/architecture-of-cognition-and-systemic-collapse.md) `md`
   - [AROS: Autonomous Recursive Operations System](Cybernetics/notes/aros-autonomous-recursive-operations-system.md) `md`
   - [Decentralized Consensus and State Management](Cybernetics/notes/decentralized-consensus-state-management.md) `md`
+  - [Forecasting a medium: a ladder from EWMA to a learned model](Cybernetics/notes/forecasting.md) `md`
   - [Infinite AI Agent Loops Architecture](Cybernetics/notes/infinite-ai-agent-loops.md) `md`
   - [JEV-Type Decision Models (System One)](Cybernetics/notes/jev-system-one-decision-models.md) `md`
   - [Model collapse, part 2: rare modes and a character trigram (T-0223)](Cybernetics/notes/model-collapse-rare-ngram.md) `md`
