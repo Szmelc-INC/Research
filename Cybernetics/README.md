@@ -23,6 +23,8 @@ tested algorithms, and a catalogue of real loops.
   spends 90 % of the weekly allowance in 26 hours. [Loop card](loops/budget-planner.md)
 - **Three Final Equation claims do not hold as stated:** the contraction bound (Eq. 28), λ_L = ln ρ(M_t) for changing
   matrices (Eq. 95), and the upper phase boundary, whose debt coupling is asserted but not given (Eq. 95). [Equations with status "gap"](equations/README.md)
+- **The best forecaster on past data was not the best on new data.** A hidden Markov model led on development data; on 8
+  held-out windows of a faster medium, EWMA, Bayes and Kalman filters led it. [Note](notes/forecasting.md)
 - **RAPID beats a linear plan** by 14 % in delay cost on random plans, and a shorter formula beats RAPID on that
   measure. [Note](notes/rapid.md)
 

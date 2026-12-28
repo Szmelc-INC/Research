@@ -72,8 +72,8 @@ def main():
     print("STEP 0  Baseline: fixed-learning-rate gradient descent")
     print("=" * 62)
     print(f"problem: D={len(a)}, curvatures in [0.1, 5] (log-uniform)")
-    print(f"learning rate        : 0.2 (fixed)")
-    print(f"target loss          : 1e-6")
+    print("learning rate        : 0.2 (fixed)")
+    print("target loss          : 1e-6")
     print(f"starting loss        : {m['start']:.6e}")
     print(f"iters to target      : {m['iters_to_target']} "
           f"(reached={m['reached']})")

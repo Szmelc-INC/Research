@@ -13,6 +13,8 @@ The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one me
 | [`collapse`](cybernetics/collapse.py) | Model collapse: a Gaussian refitted to its own samples, with real data mixed in |
 | [`final_equation`](cybernetics/final_equation.py) | The computable part of the Final Equation catalogue |
 | [`budget`](cybernetics/budget.py) | Budget planner and guard of the autopilot, with a closed-loop simulation |
+| [`forecast`](cybernetics/forecast.py) | Watch a flow, forecast it with uncertainty: EWMA, Bayes, Kalman, HMM, particle filter, quantile regression, conformal loop |
+| [`forecast_usage`](cybernetics/forecast_usage.py) | Scores that ladder on real series and in the budget loop |
 | [`rapid`](cybernetics/rapid.py) | RAPID task ordering and its benchmark |
 | [`equations`](cybernetics/equations.py) | Registry behind [`equations/README.md`](../equations/README.md) |
 
