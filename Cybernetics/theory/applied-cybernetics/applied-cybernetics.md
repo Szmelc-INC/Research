@@ -29,8 +29,8 @@ what is sensed, what is compared, what acts, how fast, and who regulates the reg
 
 ## 1. Introduction
 
-Wiener named the field and stated its scope in his book's subtitle: *control and communication in the
-animal and the machine* [Wiener 1948].
+Wiener named the field, defining it as "the entire field of control and communication theory, whether in
+the machine or in the animal" [Wiener 1948, Introduction].
 Ashby gave it its most general form: its subject matter is "the domain of 'all possible machines'", and
 regulation is its central problem [Ashby 1956, S.1/3; Part III]. The field later split into control engineering, systems theory, operations research,
 neuroscience and AI. Each kept part of the vocabulary and lost track of the others.
@@ -81,7 +81,7 @@ $$
 
 $S$ is the **sensitivity**. Wherever $|L| \gg 1$, disturbances and plant variations are suppressed by a
 factor $|S| \approx 1/|L|$. That is the whole point of feedback: high loop gain buys robustness to things
-the designer did not model [Åström & Murray 2008]. The identity $S + T = 1$ is the first constraint: you
+the designer did not model [Åström & Murray 2008, p. 3]. The identity $S + T = 1$ is the first constraint: you
 cannot suppress disturbances ($S \approx 0$) and reject sensor noise ($T \approx 0$) at the same
 frequency.
 
@@ -140,7 +140,8 @@ $$
 \hat x \leftarrow \hat x + K\,(z - H \hat x),
 $$
 
-which is a feedback loop on belief rather than on the world [Kalman 1960]. Stochastic approximation has
+which is a feedback loop on belief rather than on the world (Kalman himself notes that the optimal filter
+"is a feedback system" [Kalman 1960, remark (m) after Theorem 3]). Stochastic approximation has
 the same shape. The Robbins–Monro iteration
 
 $$
@@ -148,7 +149,7 @@ $$
 $$
 
 finds the root of an unknown, noisy function by steering on noisy error samples [Robbins & Monro 1951].
-SGD and temporal-difference learning are its descendants [Sutton & Barto 2018].
+SGD and temporal-difference learning are its descendants [Sutton & Barto 2018, pp. 33, 124].
 
 ## 3. Hard limits
 
@@ -165,7 +166,9 @@ $$
 $$
 
 Pushing sensitivity down at some frequencies pushes it up at others, like pressing on a waterbed. An
-unstable plant makes the trade-off strictly worse [Bode 1945; Åström & Murray 2008]. In software terms,
+unstable plant makes the trade-off strictly worse. Bode proved the zero-sum case, for a single-loop
+amplifier of more than one stage [Bode 1945, §13.6, p. 285]; the form with unstable poles is Theorem 11.1
+of [Åström & Murray 2008, p. 336]. In software terms,
 an autoscaler tuned to react instantly to load spikes amplifies noise and oscillates, and one tuned to
 ignore noise reacts late to real spikes. No tuning removes the trade-off. It can only move it.
 
@@ -206,6 +209,7 @@ cannot handle a fourth kind of problem.
 
 Conant and Ashby proved that, under their assumptions, the simplest optimal regulator of a system must
 be a *model* of that system: its behaviour is a function of the system's states [Conant & Ashby 1970].
+Optimal regulators that are not models can exist, but they are unnecessarily complex.
 Together with the internal model principle (Section 2.3) this gives a strong design heuristic: *the
 quality of a regulator is bounded by the quality of the model it embodies, whether explicit or
 implicit.* Model-free reinforcement learning, for example, still learns an implicit model in its value
@@ -219,10 +223,12 @@ of meta-cybernetics.
 
 ### 4.1 Ultrastability: Ashby's homeostat
 
-Ashby's homeostat was four coupled electromechanical units. Each one's output (the **essential
-variable**) had to stay within bounds. When a unit's output left its bounds, a **uniselector** stepped
-the unit's input weights to a new random setting, and kept stepping until the whole system found a
-stable configuration again [Ashby 1952]. It has two loops:
+Ashby's homeostat was four coupled electromechanical units. Each one's main variable, the deviation of a
+magnet, had to stay within bounds. When it diverged too far, a **uniselector** stepped the unit's input
+parameters through settings taken from a table of random numbers, and kept stepping until the whole
+system found a stable configuration again [Ashby 1952, S.8/8, pp. 93–96]. In an organism the bounds
+surround the normal values of its **essential variables**, those that matter for survival [Ashby 1952,
+S.3/14; p. 105]. The machine has two loops:
 
 $$
 \underbrace{\dot x = A(\theta)\,x + E\,x}_{\text{first-order loop (fast, continuous)}}, \qquad
@@ -450,10 +456,12 @@ to meet the curvature. In theirs the curvature moves to meet the gain.
 ### 6.3 Reinforcement learning and the model inside the regulator
 
 Reinforcement learning is cybernetics with a learned controller: agent and environment form a closed
-loop and the reward is the error signal [Sutton & Barto 2018]. TD learning is a Robbins–Monro iteration
+loop [Sutton & Barto 2018, ch. 3]. The reward is not itself an error signal: it evaluates the action taken
+and does not say which action was correct [Sutton & Barto 2018, ch. 2]. The error that drives learning is
+the TD error, computed from reward and value estimates [Sutton & Barto 2018, p. 121]. TD learning is a Robbins–Monro iteration
 (Section 2.5). Actor–critic methods pair a controller (actor) with a value model (critic), a concrete
 instance of the good regulator theorem (Section 3.4). Reward hacking is the second-order problem of
-Section 4.4: the agent regulates the measurement, not the intent [Amodei et al. 2016].
+Section 4.4: the agent regulates the measurement, not the intent [Amodei et al. 2016, Section 4].
 
 ### 6.4 Positive feedback: model collapse
 
@@ -657,13 +665,18 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
   al. 2021, Burns et al. 2016 (level-triggered wording is not from that paper, now separated), Baydin et
   al. 2018 (update rule), Cohen et al. 2021, Jacobson 1988 (AIMD), the Kubernetes HPA page (formula,
   0.1 tolerance, scale-down window) and SRE ch. 3 (budget halts releases, called a "control loop" there).
-  Abstract only: An et al. 2018, Shumailov et al. 2024. Wiener 1948: no full text reachable, so the
-  sentence now rests only on the book's subtitle. The remaining citations (textbooks and classic papers:
-  Ashby 1952, Åström & Murray, Bode, Khalil, Kalman, Robbins & Monro, Smith, Francis & Wonham, Conant &
-  Ashby, Polyak, Kingma & Ba, Lessard et al., Damian et al., Amodei et al., Sutton & Barto, Argyris &
-  Schön, Bateson, Beer, von Foerster, Maturana & Varela, Hellerstein et al.) are cited for their
-  standard, widely restated results and were checked against those, not reopened page by page.
-- **Missing before publication:** page-level confirmation of the textbook citations above; a related-work section on modern adaptive control and safe RL; a stochastic PoC 2; proofreading
+  Abstract only: An et al. 2018, Shumailov et al. 2024.
+- **Page-level check (2026-12-28, third pass):** openly available texts were searched for the passage
+  behind each claim. Confirmed: Wiener 1948 (2019 reissue), Ashby 1952 (1954 printing), Bode 1945, Åström
+  & Murray 2008, Sutton & Barto 2018, Conant & Ashby 1970, Kalman 1960 (a retyped copy, hence no page
+  number), Amodei et al., Kingma & Ba (moment estimates only; "gain scheduling" is our reading), Lessard
+  et al. and Damian et al. Three claims were corrected: Bode's theorem does not cover unstable plants, the
+  homeostat's bounded quantity is a main variable, and Sutton & Barto do not call the reward an error
+  signal.
+- **Not opened (no open full text reached):** Khalil, Francis & Wonham, Robbins & Monro, Smith, Polyak,
+  Argyris & Schön, Bateson, Beer, von Foerster 2003, Maturana & Varela and Hellerstein et al. These are
+  still cited for their standard, widely restated results, without page numbers.
+- **Missing before publication:** page-level confirmation of the eleven sources not opened; a related-work section on modern adaptive control and safe RL; a stochastic PoC 2; proofreading
   by a human; a decision on venue and visibility (Sernik's call); a decision on whether Section 5.5 stays,
   since it reproduces formulas from private tooling and configuration. The PDF could not be built on the
   authoring host, which has no LaTeX distribution. The `.tex` is generated by pandoc and should compile
