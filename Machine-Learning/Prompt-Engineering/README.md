@@ -194,4 +194,4 @@ Each principle names its label and the strongest evidence behind it.
 - ROADMAP topic 18, which standing rules earn their tokens. Remove one block of SZMELC.md at a time and rerun E1 on qwen;
   the harness supports it, since each arm is a file in `eval/systems/`.
 - A fair `positive` test, and `question_last` at 8k+ tokens.
-- The skill built from this note: SZTAB T-0260.
+- Done 2026-12-29 (T-0260): the skill built from this note, [prompt-engineering](../../Skills/prompt-engineering/SKILL.md).

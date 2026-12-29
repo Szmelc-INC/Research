@@ -45,7 +45,7 @@ EX_NOTE = "Example note: 7 Feb 25: 3 nails at 12 each; 2 brushes at 30 each. Pai
 EX_ITEMS = '{"date": "2025-02-07", "paid_by": "Iga", "items": [{"name": "nails", "qty": 3, "price": 12}, {"name": "brushes", "qty": 2, "price": 30}]'
 
 
-def prompt(contract=True, example=True, code_sums=True, plain=True, date_rule=True):
+def prompt(contract=True, example=True, code_sums=True, plain=True, date_rule=False, code_dates=True):
     p = (CONTRACT + ("" if code_sums else TOTAL)) if contract else VAGUE
     if contract is False and code_sums:
         p = p.replace(", the items and the total", " and the items")
@@ -53,25 +53,38 @@ def prompt(contract=True, example=True, code_sums=True, plain=True, date_rule=Tr
     p = p if plain else SHOUT + p + RECHECK
     if example:
         p += f"\n\n{EX_NOTE}\nExample reply: {EX_ITEMS}{'' if code_sums else ', \"total\": 96'}}}"
+    if code_dates:
+        p = p.replace("YYYY-MM-DD", "copied exactly as written in the note").replace('"2025-02-07"', '"7 Feb 25"')
     return p, code_sums
 
 
 VERSIONS = {
-    "0 vague, loud": prompt(False, False, False, False, False),
-    "1 + contract": prompt(True, False, False, False, False),
-    "2 + example": prompt(True, True, False, False, False),
-    "3 + code sums": prompt(True, True, True, False, False),
-    "4 + plain wording": prompt(date_rule=False),
-    "5 + date rule": prompt(),
+    "0 vague, loud": prompt(False, False, False, False, code_dates=False),
+    "1 + contract": prompt(True, False, False, False, code_dates=False),
+    "2 + example": prompt(True, True, False, False, code_dates=False),
+    "3 + code sums": prompt(True, True, True, False, code_dates=False),
+    "4 + plain wording": prompt(code_dates=False),
+    "5 + date rule": prompt(date_rule=True, code_dates=False),
+    "6 rule → code dates": prompt(),
     "final − contract": prompt(contract=False),
     "final − example": prompt(example=False),
 }
 
 
+def iso(text):
+    for form in ("%Y-%m-%d", "%d %b %y", "%B %d, %Y", "%d.%m.%Y"):
+        try:
+            return dt.datetime.strptime(text, form).date().isoformat()
+        except ValueError:
+            pass
+    return text
+
+
 def grade(out, want, code_sums):
-    """(fields, usable). The program adds the total itself when code_sums is set."""
+    """(fields, usable). The program parses the date, and adds the total itself when code_sums is set."""
     try:
         r = json.loads(out)
+        r["date"] = iso(r["date"])
         if code_sums:
             r["total"] = sum(i["qty"] * i["price"] for i in r["items"])
         return set(r) == set(want) and all(r[k] == want[k] for k in want if k != "total"), r == want
@@ -104,7 +117,7 @@ def interval(diffs, rng, n=4000):
 
 def run(model, versions, notes, show, pool):
     prev = None
-    print(f"\n{model}\n\n| version | fields | usable | Δ usable [95% CI] | tokens in / out |\n|---|--:|--:|--:|--:|")
+    print(f"\n{model}\n\n| version | fields | usable | Δ usable vs last kept [95% CI] | tokens in / out |\n|---|--:|--:|--:|--:|")
     fails = []
     for v in versions:
         text, code_sums = VERSIONS[v]
@@ -118,6 +131,8 @@ def run(model, versions, notes, show, pool):
         mean = lambda k: sum(o[k] for o in outs) / len(outs)
         print(f"| {v} | {100 * sum(a for a, _ in g) / len(g):.0f} % | {sum(use) / len(use):.0f} % | {delta} | {mean(1):.0f} / {mean(2):.0f} |", flush=True)
         fails += [f"[{v}] want {json.dumps(n[1])}\n  got {o[0]!r}" for o, n, s in zip(outs, notes, g) if not s[1]][:show]
+        if v.startswith("5"):
+            continue  # undone: the next version starts from 4 again
         if not v.startswith("final"):
             prev = final = use
     print(*fails, sep="\n")
@@ -131,6 +146,7 @@ def check():
     assert grade("```json\n" + json.dumps(want) + "\n```", want, False) == (False, False)
     assert grade(json.dumps(dict(want, total=want["total"] + 1)), want, False) == (True, False)
     assert grade(json.dumps(dict(want, date="28 Jan")), want, False) == (False, False)
+    assert [iso(x) for x in ("2.08.2025", "7 Feb 25", "May 18, 2025")] == ["2025-08-02", "2025-02-07", "2025-05-18"]
     assert grade("sorry", want, True) == (False, False)
     assert grade('{"items": "none"}', want, True) == (False, False)
     print("grader ok\n\nexample note:", text)
@@ -154,4 +170,4 @@ if __name__ == "__main__":
         for m in a.models:
             run(m, list(VERSIONS), dev, a.show, pool)
             print("\nHeld-out notes, used once:", end="")
-            run(m, ["0 vague, loud", "5 + date rule"], held, 0, pool)
+            run(m, ["0 vague, loud", "6 rule → code dates"], held, 0, pool)

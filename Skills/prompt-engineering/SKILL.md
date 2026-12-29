@@ -25,7 +25,7 @@ step 5 decides.
 
 Collect 3–5 real inputs and, if the prompt exists, its real failures. Read the raw outputs before changing a word.
 
-1. **Code computes, the model extracts.** Sums, dates arithmetic, sorting, counting, lookups and joins go to code. The model
+1. **Code computes, the model extracts.** Sums, date arithmetic, sorting, counting, lookups and joins go to code. The model
    returns the parts. *Measured:* +14 points pooled and 70 % fewer output tokens; clear on two of three models.
 2. **One job per call** when accuracy matters more than tokens. *Measured:* +14 points, for 3× the input tokens. Keep small,
    related fields of one record together; split jobs of different kinds.
@@ -38,8 +38,9 @@ Collect 3–5 real inputs and, if the prompt exists, its real failures. Read the
    contract. *Measured:* exact form +66 points, correctness unchanged. If the API can enforce a schema, use that as well.
 2. **One worked example,** input → output, in exactly the final form. *Measured:* +45 points, the strongest effect. Take a
    case that shows the hard part, use values that cannot be mistaken for the real input, and never use a test case.
-3. **State the rules that the input leaves open:** is 3.12 a day or a month first, singular or plural, which currency.
-   Ambiguity looks like a model error and no better wording elsewhere repairs it.
+3. **State the rules that the input leaves open:** is 3.12. a day or a month first, singular or plural, which currency.
+   Ambiguity looks like a model error. If the model ignores the rule, let it copy the text as written and apply the rule in
+   code; in the [worked example](examples/expense-notes.md) only that worked.
 4. **Never limit the length of the working.** If the model has to reason in the open, let it, and fix only the last line:
    ``End with a line `ANSWER: <value>` ``. *Measured:* "1–4 short lines" broke arithmetic that was right without it.
    For extraction there is no working, so "nothing else" is fine.
