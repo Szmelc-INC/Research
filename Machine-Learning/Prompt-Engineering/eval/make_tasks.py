@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate tasks.jsonl. Every answer is computed, never typed in. Fixed seeds, so the set is reproducible.
 
-  make_tasks.py [E3_SEED [OUT.jsonl [LEVEL]]]    another seed and file for pilots, so tuning never sees the published E3 tasks
+  make_tasks.py [E3_SEED [OUT.jsonl]]    another seed and file for pilots, so tuning never sees the published E3 tasks
 """
-import contextlib, io, itertools, json, random, sys
+import contextlib, io, json, random, sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -160,8 +160,7 @@ for i in range(12):
 # --- E3: hard tasks that compare models; one prompt each, working allowed ---------------------------
 H = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 3380)
 WORK = "\nWork it out step by step." + END
-LEVEL = int(sys.argv[3]) if len(sys.argv) > 3 else 1  # difficulty picked by pilots on other seeds
-STEPS, BOXES, ROWS, HITS, BEFORE, NOTES = [(35, 6, 90, (5, 9), .5, 8), (50, 7, 140, (8, 13), .15, 12)][LEVEL]
+STEPS, BOXES, ROWS, HITS, NOTES = 50, 7, 140, (8, 13), 12  # difficulty picked by pilots on other seeds
 
 
 def trace_hard():
@@ -215,45 +214,6 @@ def join():
             sum(r[3] for r in hit), "answer")
 
 
-def clues():
-    people = H.sample(NAMES, 8)
-    order = people[:]
-    H.shuffle(order)
-    pos = {p: k for k, p in enumerate(order)}
-    pool = []
-    for a, b in itertools.permutations(people, 2):
-        gap = pos[b] - pos[a]
-        if gap > 0 and H.random() < BEFORE:
-            pool.append((f"{a} finished somewhere before {b}.", lambda p, a=a, b=b: p[a] < p[b]))
-        if abs(gap) == 1 and a < b:
-            pool.append((f"{a} and {b} finished next to each other.", lambda p, a=a, b=b: abs(p[a] - p[b]) == 1))
-        if gap > 1:
-            pool.append((f"Exactly {gap - 1} {'person' if gap == 2 else 'people'} finished between {a} and {b}.",
-                         lambda p, a=a, b=b, g=gap: abs(p[a] - p[b]) == g))
-    for a in people:
-        if pos[a] not in (0, 7):
-            pool.append((f"{a} was neither first nor last.", lambda p, a=a: p[a] not in (0, 7)))
-    H.shuffle(pool)
-    perms = [{p: k for k, p in enumerate(o)} for o in itertools.permutations(people)]
-    used, left = [], perms
-    for text, ok in pool:
-        keep = [p for p in left if ok(p)]
-        if len(keep) < len(left):
-            used.append((text, ok))
-            left = keep
-        if len(left) == 1:
-            break
-    else:
-        return clues()  # these clues leave more than one order
-    for c in used[:]:  # drop clues that the others already imply
-        rest = [x for x in used if x is not c]
-        if sum(all(ok(p) for _, ok in rest) for p in perms) == 1:
-            used = rest
-    assert [p for p in perms if all(ok(p) for _, ok in used)] == [pos]
-    return (f"Eight people ran a race, with no ties: {', '.join(sorted(people))}.\n" + "\n".join(t for t, _ in used)
-            + f"\n\nGive the finishing order from first to last, names separated by commas.{WORK}", ",".join(order), "answer")
-
-
 def records():
     want, notes = [], []
     for _ in range(NOTES):
@@ -266,12 +226,12 @@ def records():
     want = [w for _, w in sorted(want, key=lambda x: x[0], reverse=True)]
     return ("Notes from 2026:\n" + "\n".join(f"- {n}" for n in notes) + "\n\nTurn them into a JSON array: one object per "
             "note, newest first. Keys: host (string, lower case), at (ISO 8601 with minutes, no seconds or zone), mb (integer, the module "
-            "size in MB, 1 GB = 1024 MB), done (boolean), priority (string, or null if not given), by (string, lower case).\n"
+            "size in MB, 1 GB = 1024 MB), done (boolean), priority (\"low\" or \"high\", or null if not given), by (string, lower case).\n"
             "Work out the sizes and the order first." + END.replace("<answer>", "<the array on one line, no code fence>"), want, "records")
 
 
 for i in range(12):
-    for fam in (trace_hard, state, join, clues, records):
+    for fam in (trace_hard, state, join, records):
         q, a, g = fam()
         add("E3", fam.__name__, i, {"base": q}, a, g)
 

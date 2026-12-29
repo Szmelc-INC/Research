@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OPTS = dict(num_ctx=8192, num_predict=1200, temperature=0.7, top_p=0.9)
-EXP_OPTS = {"E3": dict(num_ctx=16384, num_predict=10000)}  # hard tasks need room to work; E1/E2 keep the published limit
+EXP_OPTS = {"E3": dict(num_ctx=24576, num_predict=16000)}  # hard tasks need room to work; E1/E2 keep the published limit
 
 
 def norm(s):

@@ -27,7 +27,11 @@ beyond that.
   - E1 has 48 single-turn tasks: arithmetic in EN and PL, ordering, Python tracing, sorting, weekdays, globs and a log
     lookup. Each task runs under 5 system prompts.
   - E2 has 8 wording patterns with 12 tasks each. Each task comes in a "before" and an "after" prompt, and changes one
-    thing only.
+    thing only. Since 2026-12-29 `format_only` stands in for the invalid `positive` (§5); the other tasks are unchanged.
+  - E3 (2026-12-29, T-0338) has 4 hard families with 12 tasks each, one prompt per task, to compare larger local models:
+    `trace_hard` (a loop with branches and list writes), `state` (50 moves, swaps and pours over 7 boxes), `join`
+    (filter 140 log rows on 4 conditions, then sum) and `records` (12 notes into a sorted JSON array). The model may
+    show its working. Limits: `num_ctx=24576`, `num_predict=16000`.
 - **Scoring:** `score` means the answer is right. `strict` means it is right and in exactly the requested form.
 - **Intervals:** paired by task, from a bootstrap over tasks.
 - **Full tables:** [results/report.md](results/report.md). Raw runs with outputs are in
@@ -70,6 +74,21 @@ E2, one wording pattern at a time, "after" against "before":
 | `shouting`: calm wording against capitals and threats | no difference |
 
 Single-turn tasks cannot test live appends, granular pushes or DAG scheduling, so nothing here is evidence about those.
+
+### Addendum before the E3 and `format_only` run (2026-12-29, T-0338)
+
+Known at this point: pilots of 3–4 tasks per family on other seeds, used to fix the graders and pick the difficulty.
+At the final size `qwen3.8:27b` got `state` 4/4, `join` 3/4 and `records` 4/4, and `trace_hard` 3/3;
+`gemma-4-12b` got `state` 2/4, `records` 2/4 and `trace_hard` 1/3. After the pilots, the `records` prompt was changed to
+name the allowed priorities, because one answer had failed on an unclear spec, and the token limit went up. A fifth
+family, `clues` (ordering puzzles), was dropped: 100% in every pilot cell, so it could not separate anything.
+
+1. `gemma-4-12b` scores below `qwen3.8:27b` over all E3 families (the interval excludes 0).
+2. The three Qwen3.8-27B variants are not separated. That would mean "no difference found", not "equal".
+3. `format_only`: no difference, with both arms near the ceiling (it was 100% strict for two small models in the pilot).
+
+Limit known in advance: `qwen3.8:27b` is close to the ceiling, so E3 can show that a model is worse than it, but hardly
+that one is better.
 
 ## 3. Results
 
