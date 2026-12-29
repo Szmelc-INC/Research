@@ -61,7 +61,11 @@ def main() -> int:
             "median_peak_gain_over_edge": round(float(np.median(peak)), 2),
         }
     r = res["rules"]
+    late = {name: x["late_gain_within_10pct_of_edge"] for name, x in r.items()}
     res["checks"] = {
+        "slow controllers and the bold driver settle within 10 % of the edge on nearly every problem":
+            min(late[n] for n in ("beta=0.003", "beta=0.01", "beta=0.03", "bold-driver")) > 0.95,
+        "fast controllers rarely do": max(late["beta=0.1"], late["beta=0.3"]) < 0.3,
         "beta=0.01 reaches the target on every problem": r["beta=0.01"]["missed_target"] == 0,
         "bold driver reaches the target on every problem": r["bold-driver"]["missed_target"] == 0,
         "beta=0.1 misses it on many problems, not on all": 0.2 < r["beta=0.1"]["missed_target"] < 0.8,

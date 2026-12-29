@@ -17,7 +17,7 @@ Moves the autopilot's worker cap up or down so that the 5-hour window lands near
 | **Stop rule** | None. It holds the level on data that is not live, past the spawn stop (u₅ ≥ 0.88) and while the kill switch is on; a new window starts at level 1 |
 
 The numbers are the defaults in `config.go`. A slower layer (`pace.go`) feeds it before every step: the ratio comes from measured limits
-when they are known, and when the unspent weekly allowance fills at least 90 % of what the remaining windows can carry, a *speedrun* opens the whole ladder and
+when they are known (while a manual ratio is in force, the lower of the two), and when the unspent weekly allowance fills at least 90 % of what the remaining windows can carry, a *speedrun* opens the whole ladder and
 starts at its top. It ends below 75 %, so readings near the line do not toggle it.
 
 ## What it changes for the planner

@@ -92,7 +92,7 @@
 
 \section{Abstract}\label{abstract}
 
-Cybernetics is the study of systems that steer themselves by comparing what they sense with what they want and acting on the difference. That one idea, the closed feedback loop, now runs most of computing, often without the name. A gradient step is a feedback correction. A TCP sender is a regulator. A Kubernetes controller is a reconciliation loop. A learning-rate schedule is a controller wrapped around another controller. This paper collects the mathematics that these loops share. It covers the closed-loop equations, stability conditions, the hard limits (Bode's sensitivity integral, the gain ceiling set by dead time, Ashby's law of requisite variety) and the theory of \emph{loops that regulate loops}: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps these ideas onto software engineering and machine learning, and backs the central claims with three small runnable proofs of concept and two studies over 200 seeds, with 38 automated checks:
+Cybernetics is the study of systems that steer themselves by comparing what they sense with what they want and acting on the difference. That one idea, the closed feedback loop, now runs most of computing, often without the name. A gradient step is a feedback correction. A TCP sender is a regulator. A Kubernetes controller is a reconciliation loop. A learning-rate schedule is a controller wrapped around another controller. This paper collects the mathematics that these loops share. It covers the closed-loop equations, stability conditions, the hard limits (Bode's sensitivity integral, the gain ceiling set by dead time, Ashby's law of requisite variety) and the theory of \emph{loops that regulate loops}: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps these ideas onto software engineering and machine learning, and backs the central claims with three small runnable proofs of concept and two studies over 200 seeds, with 40 automated checks:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -449,7 +449,7 @@ so the expected variance decays geometrically. Without fresh data from outside t
 
 \section{7. Proofs of concept}\label{proofs-of-concept}
 
-The scripts import their algorithms from the \texttt{cybernetics} package of this repository (\texttt{algorithms/}, numpy only; matplotlib for plots), use fixed seeds, write their metrics to \texttt{results/*.json} and exit non-zero if any claimed behaviour is not observed. \texttt{make\ poc} runs them; all 38 checks pass at the time of writing.
+The scripts import their algorithms from the \texttt{cybernetics} package of this repository (\texttt{algorithms/}, numpy only; matplotlib for plots), use fixed seeds, write their metrics to \texttt{results/*.json} and exit non-zero if any claimed behaviour is not observed. \texttt{make\ poc} runs them; all 40 checks pass at the time of writing.
 
 \subsection{\texorpdfstring{7.1 PoC 1: first- and second-order loops (\texttt{poc/control\_loops.py}, 15 checks)}{7.1 PoC 1: first- and second-order loops (poc/control\_loops.py, 15 checks)}}\label{poc-1-first--and-second-order-loops-poccontrol_loops.py-15-checks}
 
@@ -544,7 +544,7 @@ The double-loop system re-stabilises after each change with a handful of blind r
 \caption{Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps.}
 \end{figure}
 
-\subsection{\texorpdfstring{7.2 PoC 2: the learning rate as a regulated variable (\texttt{poc/adaptive\_lr.py}, 12 checks; \texttt{poc/lr\_seed\_sweep.py}, 4 checks)}{7.2 PoC 2: the learning rate as a regulated variable (poc/adaptive\_lr.py, 12 checks; poc/lr\_seed\_sweep.py, 4 checks)}}\label{poc-2-the-learning-rate-as-a-regulated-variable-pocadaptive_lr.py-12-checks-poclr_seed_sweep.py-4-checks}
+\subsection{\texorpdfstring{7.2 PoC 2: the learning rate as a regulated variable (\texttt{poc/adaptive\_lr.py}, 12 checks; \texttt{poc/lr\_seed\_sweep.py}, 6 checks)}{7.2 PoC 2: the learning rate as a regulated variable (poc/adaptive\_lr.py, 12 checks; poc/lr\_seed\_sweep.py, 6 checks)}}\label{poc-2-the-learning-rate-as-a-regulated-variable-pocadaptive_lr.py-12-checks-poclr_seed_sweep.py-6-checks}
 
 Full-batch gradient descent on L2-regularised logistic regression with \(n = 2000\) samples and \(d = 10\) features scaled from 1 to 10, and noisy labels. The Hessian at the optimum has condition number 163.7, \(\lambda_{\max}(H^*) = 9.013\), so the local stability edge is \(2/\lambda_{\max} = 0.2219\). The usual safe step \(1/L\) uses a global smoothness bound \(L = 25.25\) and is therefore about 5.6 times below that edge. The optimum is found by Newton's method. The target is a loss gap of \(10^{-6}\) within 3000 iterations. Two fixed baselines bracket the controllers: the textbook safe step \(1/L\), and an \emph{oracle} step \(2/(\lambda_{\max} + \lambda_{\min})\) computed from the Hessian at the optimum, which is optimal for a quadratic and not available in practice. Both controllers start from a deliberately poor gain, 20 times below \(1/L\): \(\eta_0 = 0.05/L = 0.00198\).
 
@@ -725,7 +725,7 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Done:} outline, core theory (Sections 2--4), software and ML mappings (Sections 5--6), three runnable PoCs (plus two 200-seed studies) with 38 automated checks and five figures (Section 7), design rules (Section 8).
+  \textbf{Done:} outline, core theory (Sections 2--4), software and ML mappings (Sections 5--6), three runnable PoCs (plus two 200-seed studies) with 40 automated checks and five figures (Section 7), design rules (Section 8).
 \item
   \textbf{References:} all 35 were checked on 2026-12-26. Authors, title, venue, year, volume and pages come from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was opened for three: Battiti 1989, Chiu \& Jain 1989 (one claim corrected for each) and Strathern 1997 (quotation confirmed).
 \item

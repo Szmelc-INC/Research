@@ -17,7 +17,7 @@ closed-loop equations, stability conditions, the hard limits (Bode's sensitivity
 ceiling set by dead time, Ashby's law of requisite variety) and the theory of *loops that regulate
 loops*: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps
 these ideas onto software engineering and machine learning, and backs the central claims with three small
-runnable proofs of concept and two studies over 200 seeds, with 38 automated checks:
+runnable proofs of concept and two studies over 200 seeds, with 40 automated checks:
 
 1. P/PI/PID control with a load disturbance, a dead-time gain ceiling and an Ashby homeostat;
 2. learning-rate controllers that find the stability edge $2/\lambda_{\max}$ of gradient descent with no
@@ -492,7 +492,7 @@ real data and anchor each generation to it.
 
 The scripts import their algorithms from the `cybernetics` package of this repository (`algorithms/`, numpy only; matplotlib for plots), use fixed seeds, write their metrics to
 `results/*.json` and exit non-zero if any claimed behaviour is not observed. `make poc` runs them; all
-38 checks pass at the time of writing.
+40 checks pass at the time of writing.
 
 ### 7.1 PoC 1: first- and second-order loops (`poc/control_loops.py`, 15 checks)
 
@@ -555,7 +555,7 @@ makes recovery possible, while speed and reliability depend on the search space,
 
 ![Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps.](figures/fig3-homeostat.png){width=100%}
 
-### 7.2 PoC 2: the learning rate as a regulated variable (`poc/adaptive_lr.py`, 12 checks; `poc/lr_seed_sweep.py`, 4 checks)
+### 7.2 PoC 2: the learning rate as a regulated variable (`poc/adaptive_lr.py`, 12 checks; `poc/lr_seed_sweep.py`, 6 checks)
 
 Full-batch gradient descent on L2-regularised logistic regression with $n = 2000$ samples and $d = 10$
 features scaled from 1 to 10, and noisy labels. The Hessian at the optimum has condition number 163.7,
@@ -688,7 +688,7 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
 ## 10. Status of this draft
 
 - **Done:** outline, core theory (Sections 2–4), software and ML mappings (Sections 5–6), three runnable
-  PoCs (plus two 200-seed studies) with 38 automated checks and five figures (Section 7), design rules (Section 8).
+  PoCs (plus two 200-seed studies) with 40 automated checks and five figures (Section 7), design rules (Section 8).
 - **References:** all 35 were checked on 2026-12-26. Authors, title, venue, year, volume and pages come
   from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or
   published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was

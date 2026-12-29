@@ -40,6 +40,8 @@
     }
   },
   "checks": {
+    "slow controllers and the bold driver settle within 10 % of the edge on nearly every problem": true,
+    "fast controllers rarely do": true,
     "beta=0.01 reaches the target on every problem": true,
     "bold driver reaches the target on every problem": true,
     "beta=0.1 misses it on many problems, not on all": true,
