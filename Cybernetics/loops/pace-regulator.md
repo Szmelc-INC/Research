@@ -3,7 +3,7 @@
 Moves the autopilot's worker cap up or down so that the 5-hour window lands near its target at the reset and the weekly allowance is neither wasted nor gone early.
 
 **Order:** 2 (sets the worker cap that the scheduler obeys)
-**Source:** `internal/autopilot/regulate.go` and `pace.go`, limits in `config.go`, `Szmelc-INC/Agentic` @ `71cf570`; not ported to this repository.
+**Source:** `internal/autopilot/regulate.go` and `pace.go`, limits in `config.go`, `Szmelc-INC/Agentic` @ `71cf570`; ported to [`regulator`](../algorithms/cybernetics/regulator.py) and tested against the Go test cases.
 
 | Field | Value |
 |---|---|
@@ -23,11 +23,43 @@ starts at its top. It ends below 75 %, so readings near the line do not toggle i
 ## What it changes for the planner
 
 It addresses two failure modes of the [budget planner](budget-planner.md). Its ladder has a level with zero workers, which
-the planner's pace law cannot reach, and it corrects the pace from the measured burn rate instead of a constant. Whether that is
-enough to spread a week of steady work has not been simulated here.
+the planner's pace law cannot reach, and it corrects the pace from the measured burn rate instead of a constant.
+
+**That helps, but it does not pace the week.** In the closed-loop simulation
+([`budget.simulate`](../algorithms/cybernetics/budget.py) with a `PaceRegulator`, work always waiting) the regulator moves the point where
+90 % of the weekly allowance is gone from 26 to 75 hours; with the autopilot's own constants from 23 to 70. An even pace would get there
+after 151 hours. Hours until 90 % of the week is gone:
+
+<!-- table:pace -->
+| Setting | No regulator | As built | Never freezes | Fixed target per window |
+| --- | --- | --- | --- | --- |
+| Planner defaults | 26 h | 75 h | 85 h | 150 h |
+| … true burn × 0.5 | 30 h | 125 h | 125 h | 149 h |
+| … true burn × 2 | 21 h | 40 h | 45 h | 85 h |
+| … ratio 0.1 | 52 h | 65 h | 90 h | 150 h |
+| Autopilot constants | 23 h | 70 h | 85 h | 150 h |
+<!-- /table -->
+
+The last two columns change one thing each:
+
+- **Never freezes** removes the reversal limit. It gains between 0 and 25 hours.
+- **Fixed target per window** is an experiment that the Go code does not have. The built target is u₅ + need₇ · t₅: it starts from what is
+  already spent, so it moves up with every overspend. After a pause the measured rate is 0, the projection falls below that target, and the
+  worker is let in again, even when the window has used several times its share. A target set once per window, the even share of
+  what was left at its start, remembers the overspend. That alone brings the default case close to the even pace.
+
+At twice the burn the fixed target is not enough either: the half hour at level 1 that opens every window already costs more than the
+window's share.
+
+The simulation favours the regulator in one point: a lower level stops workers at once, while real ones run on until they finish. It
+also leaves out the guard, the trickle worker and an empty queue, and it lets HIGH mode burn as much as NORMAL. The
+timing of the steps matters a little: a clock that starts 15 minutes later gives 75 instead of 70 hours.
 
 ## Failure modes
 
+- **The target forgets.** It is measured from the current u₅, so an overspend inside a window is never paid back in that window (see above).
+- **The freeze can lock the worker in.** One worker burns too much and none too little, so the level alternates between 0 and 1. The third
+  reversal freezes it, in the simulated first windows at level 1, and the window then runs to the spawn stop.
 - **Coarse ladder, short memory.** The levels are whole workers and every new 5h window starts again at level 1, so whatever the regulator
   learned about the pace in the last window is lost.
 - **The rate is measured over one interval.** A worker that starts or ends inside the 30 minutes changes the reading, and the

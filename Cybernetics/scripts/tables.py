@@ -2,7 +2,7 @@
 
 A table lives between ``<!-- table:NAME -->`` and ``<!-- /table -->`` and is rewritten by ``repo.py build``. A claim
 is a piece of a sentence with its numbers filled in from the results; ``repo.py check`` fails when the text does
-not contain it. No experiment is rerun here, except the budget simulation, which takes milliseconds.
+not contain it. No experiment is rerun here, except the budget simulations, which take milliseconds.
 """
 from __future__ import annotations
 
@@ -11,13 +11,14 @@ import re
 from pathlib import Path
 
 from cybernetics import budget
+from cybernetics.regulator import PaceRegulator, RegLimits
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = re.compile(r"(<!-- table:([\w-]+) -->\n)(.*?)(<!-- /table -->)", re.S)
 FILES = ("notes/rapid.md", "notes/model-collapse.md", "notes/model-collapse-rare-ngram.md", "notes/forecasting.md",
-         "theory/applied-cybernetics/applied-cybernetics.md")
+         "loops/pace-regulator.md", "theory/applied-cybernetics/applied-cybernetics.md")
 EXPECTED = {"rapid", "collapse", "rare-modes", "trigram", "controller", "forecast-scores", "forecast-cover",
-            "forecast-loop", "lr-sweep"}
+            "forecast-loop", "lr-sweep", "pace"}
 
 
 def load(name: str, base: str = "algorithms/cybernetics/results") -> dict:
@@ -128,6 +129,25 @@ def lr_sweep() -> str:
                      "Median peak $\\eta$ / edge"], rows)
 
 
+def hours_to_90(c: budget.Consts, burn: float = budget.Consts.b5, lim: RegLimits | None = None, phase: float = 0) -> int:
+    """Whole hours until 90 % of the week is spent; ``lim`` adds the pace regulator."""
+    reg = PaceRegulator(c.ratio, lim, phase=phase) if lim else None
+    return int(next(t for t, _, u7, _ in budget.simulate(lambda _: burn, c=c, regulator=reg) if u7 >= 0.9))
+
+
+AUTOPILOT = budget.Consts(b5=0.0054, spawn5=0.88, pause5=0.97)
+PACE = {"without": None, "as built": RegLimits(), "no freeze": RegLimits(max_reversals=10**6),
+        "fixed target": RegLimits(fixed_target=True)}
+
+
+def pace() -> str:
+    c, b = budget.Consts(), budget.Consts.b5
+    rows = {"Planner defaults": (c, b), "… true burn × 0.5": (c, b / 2), "… true burn × 2": (c, 2 * b),
+            "… ratio 0.1": (budget.Consts(ratio=0.1), b), "Autopilot constants": (AUTOPILOT, b)}
+    return markdown(["Setting", "No regulator", "As built", "Never freezes", "Fixed target per window"],
+                    [[label, *(f"{hours_to_90(*r, lim)} h" for lim in PACE.values())] for label, r in rows.items()])
+
+
 def render(name: str) -> str:
     return globals()[name.replace("-", "_")]()
 
@@ -137,25 +157,28 @@ def with_tables(path: str) -> str:
     return TABLE.sub(lambda m: f"{m[1]}{render(m[2]) if m[2] in EXPECTED else m[3]}\n{m[4]}", text)
 
 
-def hours_to_90(ratio: float) -> int:
-    c = budget.Consts(ratio=ratio)
-    return int(next(t for t, _, u7, _ in budget.simulate(lambda _: c.b5, c=c) if u7 >= 0.9))
-
-
 def claims() -> list[tuple[str, str]]:
     home = paper("homeostat_robustness")["variants"]["ultrastable"]
     first, second = home["stable_after_change"]
     rare = load("collapse_rare_ngram")
     of = {p: f"{100 * r['of_ceiling']:.0f}" for p, r in rare["rare"].items()}
     sweep = paper("lr_seed_sweep")
-    linear, tenth = hours_to_90(0.2), hours_to_90(0.1)
+    default = budget.Consts()
+    linear, tenth = hours_to_90(default), hours_to_90(budget.Consts(ratio=0.1))
+    built, thawed, fixed = (hours_to_90(default, lim=PACE[k]) for k in ("as built", "no freeze", "fixed target"))
+    auto, auto_built = hours_to_90(AUTOPILOT), hours_to_90(AUTOPILOT, lim=RegLimits())
+    shifted = hours_to_90(AUTOPILOT, lim=RegLimits(), phase=15)
     p = "theory/applied-cybernetics/applied-cybernetics.md"
     checks = sum(len(paper(f.stem)["checks"]) for f in (ROOT / "theory/applied-cybernetics/results").glob("*.json"))
     return [
         ("README.md", f"after about {50 * (first + second):.0f} % of environment changes (200 seeds)"),
         ("README.md", f"spends 90 % of the weekly allowance in {linear} hours"),
+        ("README.md", f"moves that to {built} hours, and a fixed target per window to {fixed}"),
         ("README.md", f"**RAPID beats a linear plan** by {100 * (1 - load('rapid')['RAPID  U V I / (C R)']['cost']):.0f} %"),
         ("loops/budget-planner.md", f"gone after {linear} hours; with the ratio at 0.1 it is {tenth} hours"),
+        ("loops/budget-planner.md", f"stretches the {linear} hours to {built}"),
+        ("loops/pace-regulator.md", f"from {linear} to {built} hours; with the autopilot's own constants from {auto} to {auto_built}"),
+        ("loops/pace-regulator.md", f"minutes later gives {shifted} instead of {auto_built} hours"),
         ("notes/model-collapse-rare-ngram.md", f"**{rare['rare_ceiling']:.3f}**"),
         ("notes/model-collapse-rare-ngram.md", f"About 20% real data keeps {of['0.2']}% of what is attainable"),
         ("notes/model-collapse-rare-ngram.md", f"settles at p ≈ {rare['controller']['p_second_half_mean']:.2f}"),
@@ -164,6 +187,9 @@ def claims() -> list[tuple[str, str]]:
         (p, f"after {pct(first)} of the first changes and {pct(second)} of the second ones"),
         (p, f"after both in {pct(home['stable_after_both'])} of the runs"),
         (p, f"90 % of the weekly allowance is gone after {linear} hours"),
+        (p, f"after {built} hours instead of {linear}"),
+        (p, f"without the freeze it is {thawed} hours"),
+        (p, f"it is {fixed} hours, close to the 151 of an even pace"),
         (p, f"Over {sweep['seeds']} random problems"),
         (p, f"with {checks} automated checks"),
         (p, f"all {checks} checks pass"),

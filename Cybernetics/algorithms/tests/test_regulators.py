@@ -4,6 +4,15 @@ import itertools
 import numpy as np
 import pytest
 from cybernetics import budget, rapid
+from cybernetics.regulator import (
+    LADDER,
+    PaceRegulator,
+    RegLimits,
+    RegState,
+    Sample,
+    regulate_step,
+    speedrun_hours,
+)
 
 GOLDEN = [  # TestPlanGolden of Agentic-101 internal/budget/plan/plan_test.go at 5b41971
     (True, 0.51, 59, 0.19, 37.2, "MAX", 5, 0.54, 1.09),
@@ -34,6 +43,75 @@ def test_agent_count_cannot_pace_the_week():
     rows = budget.simulate(lambda t: budget.Consts().b5)
     assert next(r[0] for r in rows if r[2] >= 0.9) < 48        # spent within two of seven days
     assert min(r[3] for r in rows if r[1] < 0.6 and r[2] < 0.9) >= 1
+
+
+PREV = Sample(10000, 0.30, 0.5, 20, 200)
+TOP = len(LADDER) - 1
+
+
+def later(u5, h7, m5, at=PREV.at + 1800):
+    return Sample(at, u5, 0.5, h7, m5)
+
+
+@pytest.mark.parametrize("level,reversals,s,running,want", [  # TestRegulateStep of Agentic regulate_test.go at 71cf570
+    (1, 0, later(0.32, 20, 170), 1, 2),
+    (1, 0, later(0.32, 100, 170), 1, 1),
+    (3, 0, later(0.40, 100, 170), 2, 2),
+    (3, 0, later(0.50, 20, 170), 2, 1),
+    (2, 0, later(0.32, 20, 170), 0, 2),
+    (3, 0, later(0.90, 20, 170), 2, 3),
+    (1, 3, later(0.32, 20, 170), 1, 1),
+    (1, 0, later(0.31, 20, 195, PREV.at + 300), 1, 1),
+    (4, 0, later(0.05, 20, 290), 3, 1),
+    (3, 0, later(0.20, 20, 170), 2, 3),
+    (TOP, 0, later(0.32, 20, 170), 4, TOP),
+])
+def test_regulator_agrees_with_the_go_cases(level, reversals, s, running, want):
+    st, why = regulate_step(RegState(level, PREV.window, PREV, 0, reversals), s, running, 0.1)
+    assert st.level == want, why
+
+
+def test_regulator_counts_reversals_and_obeys_the_worker_cap():
+    st, _ = regulate_step(RegState(2, PREV.window, PREV, 1), later(0.40, 100, 170), 1, 0.1)
+    assert (st.level, st.reversals, st.last_dir) == (1, 1, -1)
+    one = RegLimits(max_workers=1)
+    assert one.top == 2 and RegLimits().top == TOP
+    for level in (2, 4):
+        assert regulate_step(RegState(level, PREV.window, PREV), later(0.32, 20, 170), 1, 0.1, one)[0].level == 2
+
+
+def test_regulator_replays_the_autopilot_log():
+    st, noon = RegState(), 12 * 3600       # TestRegulateReplaysLog: 2026-12-26, seconds of the day
+    for at, reset, u5, running, reason in [
+        (noon + 3422, 60600, 0.92, 1, "first sample"), (noon + 3425, 60600, 0.92, 1, "too soon"),
+        (noon + 5285, 60600, 0.95, 0, "past the spawn stop"), (noon + 14523, 60600, 0.98, 0, "past the spawn stop"),
+        (noon + 16386, 60600, 0.98, 0, "past the spawn stop"), (noon + 18242, 78600, 0.25, 1, "new 5h window"),
+    ]:
+        st, why = regulate_step(st, Sample(at, u5, 0.67, 15, (reset - at) // 60), running, 0.1)
+        assert st.level == 1 and why == reason
+
+
+def test_speedrun_has_hysteresis_and_opens_the_ladder():
+    lim = RegLimits()
+    assert speedrun_hours(0.0, 0.0, 168, 300, 0.2, False, lim) == 0
+    need = (0.985 - 0.5) / 0.2                      # 2.4 full windows
+    hours = 5 * need / 0.95 / 0.8                   # which fill 80 % of what is left
+    assert speedrun_hours(0.0, 0.5, hours, 300, 0.2, False, lim) == 0
+    assert speedrun_hours(0.0, 0.5, hours, 300, 0.2, True, lim) == hours
+    assert regulate_step(RegState(), PREV, 0, 0.2, speedrun=10)[0].level == TOP
+
+
+def test_pace_regulator_slows_the_week_but_only_a_fixed_target_paces_it():
+    def hour(**lim):
+        reg = PaceRegulator(lim=RegLimits(**lim))
+        rows = budget.simulate(lambda t: budget.Consts().b5, regulator=reg)
+        return next(r[0] for r in rows if r[2] >= 0.9), reg
+
+    built, reg = hour()
+    assert 48 < built < 96                                     # better than 26 h, far from an even 151 h
+    assert any(why == "frozen" and level == 1 for _, level, _, why in reg.trace)
+    assert built < hour(max_reversals=99)[0] < 96              # the freeze is not the main cause
+    assert 144 < hour(fixed_target=True)[0] < 160
 
 
 def test_guard_has_hysteresis():

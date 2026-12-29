@@ -403,7 +403,16 @@ example.
   the week. Below that floor the law saturates, and only the hard stops still act. Real workers wait and finish, so
   26 hours is an upper bound on the speed, not a forecast. The lesson is general: check that the smallest step of the
   actuator is finer than the correction the loop needs. If it is not, regulate another variable, here *when* agents run
-  (duty) instead of how many. A later [pace regulator](../../loops/pace-regulator.md) does have a zero-worker step.
+  (duty) instead of how many.
+
+  **A finer actuator is not enough.** A later [pace regulator](../../loops/pace-regulator.md) can switch all workers off
+  and steers by the measured burn. In the same simulation 90 % of the allowance is then gone after 75 hours instead of 26,
+  still far from the week. One cause is a guard against oscillation: after three reversals in a 5-hour window the level
+  freezes, sometimes with the worker on; without the freeze it is 85 hours. The larger cause is the setpoint. The target for
+  the window is computed from the current usage, so every overspend raises it, and the error that should call for a longer
+  pause disappears. With one fixed target per window, the even share of what was left at its start, it is 150 hours, close to the 151 of an even pace.
+  That variant is tested in simulation only, and at twice the burn it falls short too. The lesson: a
+  setpoint that is recomputed from the measured state must not absorb the error.
 - **Third-order loop (board).** Tasks, questions and logs on a shared task board let the human set
   goals and correct the agents' direction. That is the System 5 of the arrangement.
 
