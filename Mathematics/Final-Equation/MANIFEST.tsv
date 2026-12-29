@@ -28,3 +28,14 @@ notes/deepseek-review-b9ltf0ae4b49d7ngp9.md	054ec450576d79347c4f7e48f9fa8335	loc
 notes/deepseek-review-b9ltf0ae4b49d7ngp9.json	b5012bf0f652da3d1cb3615b18bac909	local archive: deepseek-share-b9ltf0ae4b49d7ngp9.json
 FINAL-EQUATION.md	46d27ed5a186ce96b0fcda4f70ec9b7f	authored here
 FINAL-EQUATION.tex	43ab1684f75d20421482241c5b795fee	authored here
+benchmark/baselines.py	e7184a9e40ca48118a78affd8b28cce4	authored here
+benchmark/check_env.py	336066e1ab98d6bc62f9e31e016a44ce	authored here
+benchmark/env.py	f55d4fe5b497aa6e7e0bff7169c8c6dc	authored here
+benchmark/ppo.py	6c2a59947c00020b9a330db1f49d638b	authored here
+benchmark/results/baselines_deterministic.tsv	d5cdffba7d0381122553fc0b57f45734	authored here
+benchmark/results/baselines_random.tsv	82a2dcade2d26e8fdacba6bd182bdc6c	authored here
+benchmark/results/ppo_lambda.tsv	ed0d053c02ab95e4bdf4da8118cda3c7	authored here
+benchmark/results/ppo_runs.tsv	8411991991a72eca77eecf506bfa1d44	authored here
+benchmark/results/ppo_summary.tsv	feb369bd37cb1d6d6bf139520220eb47	authored here
+benchmark/results/random_episodes_h30.tsv	8ac0dbce3d31b3b45a3896ebdcad475e	authored here
+benchmark/run_ppo.py	9ca32713621a9034fb3a3a51388f5464	authored here

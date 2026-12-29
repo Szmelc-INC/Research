@@ -198,6 +198,8 @@ Formal models and equation catalogues: the Final Equation framework and its supp
   - [The Final Equation: consolidated statement (v12.0)](Mathematics/Final-Equation/FINAL-EQUATION.md) `md`
   - [The Final Equation: consolidated statement (v12.0)](Mathematics/Final-Equation/FINAL-EQUATION.tex) `tex`
   - [Final Equation v12.0 — Complete Equation Catalogue](Mathematics/Final-Equation/final-equation-v12.html) `html` — **latest**
+  - **[Whitepaper benchmark: reproduction of §5.2–5.3](Mathematics/Final-Equation/benchmark/)** — The whitepaper reports that second-order PPO (λ = 0.5) reaches Φ₃₀ = 1091.44 and first-order PPO (λ = 0) 782.40. It publishes the environment and the networks, but no training loop, step budget or number of seeds. This folder reruns the environment with a PPO of our own and compares it with search that learns nothing.
+    - results/
   - notes/
     - [DeepSeek Shared Conversation](Mathematics/Final-Equation/notes/deepseek-review-b9ltf0ae4b49d7ngp9.md) `md`
     - [Entropy pays, emergence selects: formalizing the Final Equation](Mathematics/Final-Equation/notes/entropia-i-emergencja.md) `md`
