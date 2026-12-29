@@ -250,7 +250,7 @@ File notes: v5 survives only as a figures file, so its row is taken from the tex
 5. **Circular option value.** Eqs. 11 and 19 define $`\tilde\Phi`$ and $`O_t`$ through each other. Existence and uniqueness of a solution are not shown.
 6. **Safety.** $`V_{\mathrm{safe}}`$ (Eq. 21) measures violations. That it decreases under the policy is not proved, so it is not yet a Lyapunov function.
 7. **Honest mean of the audit.** R6 needs the expected dissipation of an honest agent, and the audited agent must not be the one that supplies it.
-8. **Evidence.** The published benchmark of the whitepaper has not been reproduced here. The example uses the same surrogate and is no substitute for a test on real work.
+8. **Evidence.** The whitepaper benchmark has been rerun with our own PPO, see [benchmark/README.md](benchmark/README.md) (PR #22). At equal budget the acceleration term shows no gain in Φ. The example uses the same surrogate and is no substitute for a test on real work.
 9. **Openness.** Is there a consistent structure for "no last version"? A preorder without greatest and least elements would do; a topos cannot.
 
 Related: [equations with code and tests](../../Cybernetics/equations/README.md), which covers 21 of the catalogue's equations and found the gaps in Eqs. 28, 90 and 95.
