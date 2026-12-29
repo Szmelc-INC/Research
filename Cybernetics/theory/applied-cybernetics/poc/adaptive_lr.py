@@ -12,7 +12,7 @@ the second-order loop that tunes the gain of the first one. Compared:
   fixed-large   eta = 2.5 / lambda_max(H*)  (beyond the local stability edge)
   hd-slow       hypergradient feedback, cosine-normalised multiplicative form:
                 eta_t = eta_{t-1} * (1 + beta * cos(g_t, g_{t-1})), beta = 0.01
-  hd-fast       the same controller with beta = 0.1 (outer loop too fast)
+  hd-fast       the same controller with beta = 0.1 (fails on this problem; see lr_seed_sweep.py)
   bold-driver   loss feedback with asymmetric gains: eta *= 1.1 after a
                 decrease, eta *= 0.5 and reject the step after an increase
 
@@ -83,7 +83,7 @@ def main() -> int:
         "fixed-1/L reaches the target (baseline is not vacuous)": r["fixed-1/L"]["iters_to_gap_1e-6"] is not None,
         "hd-slow gain settles within 10% of 2/lambda_max(H*)": abs(r["hd-slow"]["eta_tail_median_over_edge"] - 1) <= 0.1,
         "bold-driver gain settles within 10% of 2/lambda_max(H*)": abs(r["bold-driver"]["eta_tail_median_over_edge"] - 1) <= 0.1,
-        "hd-fast (outer loop too fast) misses the target": r["hd-fast"]["iters_to_gap_1e-6"] is None,
+        "hd-fast misses the target on this problem": r["hd-fast"]["iters_to_gap_1e-6"] is None,
         "bold-driver reaches the target": r["bold-driver"]["iters_to_gap_1e-6"] is not None,
         "both controllers need fewer iterations than fixed-1/L": all(
             r[c]["iters_to_gap_1e-6"] is not None and r["fixed-1/L"]["iters_to_gap_1e-6"] is not None

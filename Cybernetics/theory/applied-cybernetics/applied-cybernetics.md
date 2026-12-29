@@ -17,7 +17,7 @@ closed-loop equations, stability conditions, the hard limits (Bode's sensitivity
 ceiling set by dead time, Ashby's law of requisite variety) and the theory of *loops that regulate
 loops*: ultrastability, adaptive control, double-loop learning and second-order cybernetics. It then maps
 these ideas onto software engineering and machine learning, and backs the central claims with three small
-runnable proofs of concept with 34 automated checks:
+runnable proofs of concept and two studies over 200 seeds, with 38 automated checks:
 
 1. P/PI/PID control with a load disturbance, a dead-time gain ceiling and an Ashby homeostat;
 2. learning-rate controllers that find the stability edge $2/\lambda_{\max}$ of gradient descent with no
@@ -251,8 +251,8 @@ $$
 When $\varepsilon$ is small enough, singular perturbation theory justifies analysing the fast loop with
 $\theta$ frozen, and the slow loop on the fast loop's equilibrium manifold [Khalil 2002]. When
 $\varepsilon$ is too large, the timescales mix and the meta-loop can destabilise the loop it is meant to
-improve. That is the **timescale separation rule**, and PoC 2 (Section 7.2) shows it failing and holding
-on the same problem. Adaptive control (gain scheduling, model-reference adaptive control), learning-rate
+improve. That is the **timescale separation rule**. PoC 2 (Section 7.2) shows a fast meta-loop losing
+its regulated variable, and also that this does not always harm the task. Adaptive control (gain scheduling, model-reference adaptive control), learning-rate
 control and hyperparameter optimisation are instances of this structure.
 
 ### 4.3 A ladder of loop orders
@@ -392,9 +392,18 @@ example.
   window. The first term is a proportional law on the pace error. The second is a *predictive*
   constraint: it caps $N$ so that the projected burn until the next checkpoint cannot cross the 89 %
   safety line. On top sit bang-bang hard stops: no new agents at $u_5 \ge 0.8$, pause at about $0.89$,
-  no new agents at $u_7 \ge 0.9$. That is a textbook layering: proportional control for efficiency, model
+  no new agents at $u_7 \ge 0.9$. The layering is the textbook one: proportional control for efficiency, model
   predictive constraints for safety, and a discrete supervisor for emergencies. The constants are
   re-calibrated when measured burn disagrees, which makes the calibration itself a slow third loop.
+
+  **The efficiency layer does not reach its setpoint.** In a closed-loop simulation with the default constants and
+  work always waiting, 90 % of the weekly allowance is gone after 26 hours instead of seven days
+  ([loop card](../../loops/budget-planner.md)). The cause is the actuator, not the gain: the proportional term never
+  goes below one agent, and one agent working without a break already burns about nine times the rate that would last
+  the week. Below that floor the law saturates, and only the hard stops still act. Real workers wait and finish, so
+  26 hours is an upper bound on the speed, not a forecast. The lesson is general: check that the smallest step of the
+  actuator is finer than the correction the loop needs. If it is not, regulate another variable, here *when* agents run
+  (duty) instead of how many. A later [pace regulator](../../loops/pace-regulator.md) does have a zero-worker step.
 - **Third-order loop (board).** Tasks, questions and logs on a shared task board let the human set
   goals and correct the agents' direction. That is the System 5 of the arrangement.
 
@@ -483,7 +492,7 @@ real data and anchor each generation to it.
 
 The scripts import their algorithms from the `cybernetics` package of this repository (`algorithms/`, numpy only; matplotlib for plots), use fixed seeds, write their metrics to
 `results/*.json` and exit non-zero if any claimed behaviour is not observed. `make poc` runs them; all
-34 checks pass at the time of writing.
+38 checks pass at the time of writing.
 
 ### 7.1 PoC 1: first- and second-order loops (`poc/control_loops.py`, 15 checks)
 
@@ -546,7 +555,7 @@ makes recovery possible, while speed and reliability depend on the search space,
 
 ![Homeostat: ultrastable (left) vs single loop (right). Dashed lines mark environment changes; red lines mark uniselector steps.](figures/fig3-homeostat.png){width=100%}
 
-### 7.2 PoC 2: the learning rate as a regulated variable (`poc/adaptive_lr.py`, 12 checks)
+### 7.2 PoC 2: the learning rate as a regulated variable (`poc/adaptive_lr.py`, 12 checks; `poc/lr_seed_sweep.py`, 4 checks)
 
 Full-batch gradient descent on L2-regularised logistic regression with $n = 2000$ samples and $d = 10$
 features scaled from 1 to 10, and noisy labels. The Hessian at the optimum has condition number 163.7,
@@ -575,16 +584,37 @@ Three findings:
    times and settle within 10 % of $2/\lambda_{\max}(H^*)$, a quantity neither of them computes. The
    stability edge is not a hazard to avoid but an attractor that a simple feedback law locates
    (Section 6.2).
-2. **Timescale separation is not optional.** The *same* hypergradient controller with a ten times faster
-   outer loop ($\beta = 0.1$) overshoots to 4.8 times the edge, then falls into a limit cycle and stalls
-   at a gap of $2.3 \times 10^{-4}$. This is the failure Section 4.2 predicts when the meta-loop is not
-   much slower than the loop it tunes.
+2. **A fast outer loop loses the gain, and here also the target.** The *same* hypergradient controller with a ten
+   times larger $\beta = 0.1$ overshoots to 4.8 times the edge, then falls into a limit cycle and stalls
+   at a gap of $2.3 \times 10^{-4}$. That is the failure Section 4.2 warns of. The seed sweep below shows how far it
+   generalises.
 3. **Close to the oracle without curvature information.** The textbook safe step $1/L$ needs 2331
    iterations and the oracle step needs 529. Starting 20 times below $1/L$, the slow hypergradient
    controller needs 883 iterations (2.6 times fewer than $1/L$, 1.7 times the oracle). Bold driver needs
    471 (4.9 times fewer than $1/L$, slightly fewer than the oracle, rejected steps included). The fixed
    rate set just beyond the edge never converges. This is one deterministic, convex problem. Section 9
    lists the stochastic follow-up.
+
+**One problem is not a rule.** Over 200 random problems of the same kind (`poc/lr_seed_sweep.py`; same start and
+budget of 3000 iterations):
+
+<!-- table:lr-sweep -->
+| Rule | Missed the target | Median iterations when reached | Late $\eta$ within 10 % of the edge | Median peak $\eta$ / edge |
+| --- | --- | --- | --- | --- |
+| hypergradient, $\beta = 0.003$ | 0 % | 1434 | 99.5 % | 1.3 |
+| hypergradient, $\beta = 0.01$ | 0 % | 775 | 100 % | 1.8 |
+| hypergradient, $\beta = 0.03$ | 2 % | 470 | 98.5 % | 2.7 |
+| hypergradient, $\beta = 0.1$ | 63.5 % | 369 | 13 % | 5.1 |
+| hypergradient, $\beta = 0.3$ | 1 % | 181 | 0 % | 5.7 |
+| bold driver | 0 % | 303 | 100 % | 5.4 |
+<!-- /table -->
+
+What holds on nearly all of them is the *regulation*: the slow controllers ($\beta \le 0.03$) and the bold driver end within 10 % of the
+edge, the fast ones ($\beta \ge 0.1$) rarely or never do. What does not follow is that a faster outer loop spoils the *task*.
+$\beta = 0.1$ misses the target on most problems, but $\beta = 0.3$ misses it on very few and, when it gets there, needs the
+fewest iterations of all. Its gain keeps swinging around the edge, and gradient descent converges anyway; we have not analysed
+why. The seed 3 above is therefore a typical case for $\beta = 0.1$, not evidence for a general threshold. $\beta$ is
+also a gain, not a measured ratio of timescales.
 
 ![Loss gap (left) and learning-rate trajectories (right); the dashed red line marks the stability edge of Eq. (3).](figures/fig4-adaptive-lr.png){width=100%}
 
@@ -617,8 +647,10 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
    making the controller more aggressive.
 3. **Integrate to remove offsets, and bound the integrator.** Use integral action where chronic error
    matters, with anti-windup wherever the actuator saturates (budgets, quotas, replica limits).
-4. **Separate timescales.** A meta-loop must be at least about ten times slower than the loop it tunes.
-   PoC 2 shows the failure at a ratio of ten.
+4. **Separate timescales.** Start with a meta-loop clearly slower than the loop it tunes, and speed it up only against
+   a measurement. "Ten times slower" is a rule of thumb, not a result of this paper: in PoC 2 slow controllers hold the
+   gain near the edge and fast ones do not, but the damage to the task is not monotonic (Section 7.2). For linear cascades the
+   limit can be computed ([`hierarchy.py`](../../algorithms/cybernetics/hierarchy.py)).
 5. **Match variety.** The regulator's repertoire must cover the disturbance repertoire (Section 3.3).
    When it cannot, add a second-order loop that changes the repertoire (Section 4.1).
 6. **Hunt for positive loops.** Retries, caches, recommendation feedback and synthetic training data
@@ -638,23 +670,25 @@ The theory and the PoCs condense into a checklist for anyone building a self-reg
 
 - **A unified "loop order" calculus.** Section 4.3 is a table, not a theory. Can stability of an
   $n$-level hierarchy be certified compositionally, for example with nested singular perturbation bounds
-  or small-gain arguments per level?
+  or small-gain arguments per level? For linear sampled cascades the module
+  [`hierarchy.py`](../../algorithms/cybernetics/hierarchy.py) has an exact stability check and small-gain
+  tests; nonlinear loops remain open.
 - **Stochastic version of PoC 2.** Do hypergradient and bold-driver controllers still locate the
   (noisier) edge with mini-batch gradients? How does the result relate to the edge-of-stability dynamics
   of neural networks?
 - **A homeostat for agents.** Implement ultrastability for LLM agents: essential variables (budget,
   error rate, test status), bounds, and a random or structured re-configuration step (prompt, tool set,
   model, effort) when they are violated. Compare it with hand-written retry logic.
-- **Analysis of the budget governor.** Model the governor of Section 5.5 with several workers sharing
-  one budget, which makes it a coupled multi-agent loop. Check for oscillation and for unfair starvation
-  between workers, an AIMD-style question.
+- **Coupled workers under the budget governor.** The simulation behind Section 5.5 treats the pool as one identical load.
+  Model several different workers sharing one budget, which makes it a coupled multi-agent loop. Check for
+  oscillation and for unfair starvation between workers, an AIMD-style question.
 - **Requisite variety in software testing.** Can the entropy form of Ashby's law give a useful lower
   bound on test-suite size or assertion diversity for a given fault model?
 
 ## 10. Status of this draft
 
 - **Done:** outline, core theory (Sections 2–4), software and ML mappings (Sections 5–6), three runnable
-  PoCs (plus a 200-seed robustness study) with 34 automated checks and five figures (Section 7), design rules (Section 8).
+  PoCs (plus two 200-seed studies) with 38 automated checks and five figures (Section 7), design rules (Section 8).
 - **References:** all 35 were checked on 2026-12-26. Authors, title, venue, year, volume and pages come
   from Crossref, DataCite, arXiv or the publisher, and for books without a DOI from library catalogues or
   published reviews. Smith 1957 was confirmed only through later papers that cite it. The full text was

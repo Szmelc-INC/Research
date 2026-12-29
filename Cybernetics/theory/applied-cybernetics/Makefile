@@ -1,7 +1,7 @@
 # Applied Cybernetics whitepaper: build and PoC runner.
 # All targets run from this directory; nothing is written outside it except $(BUILD).
 PY    := python3 -I
-POC   := poc/control_loops.py poc/adaptive_lr.py poc/aimd_fairness.py poc/homeostat_robustness.py
+POC   := poc/control_loops.py poc/adaptive_lr.py poc/lr_seed_sweep.py poc/aimd_fairness.py poc/homeostat_robustness.py
 SRC   := applied-cybernetics.md
 BUILD ?= /tmp/applied-cybernetics-build
 # Headings are numbered in the source; the leading H1 becomes the document title.

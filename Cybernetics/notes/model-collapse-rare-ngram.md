@@ -11,14 +11,16 @@ Survival is the share of the bottom-20% modes that occur in the last batch of 10
 a batch of purely real data misses some rare modes. The expected share is the mean of 1 − (1 − wᵢ)¹⁰⁰⁰ over those modes,
 **0.881**.
 
-| p    | survival (mean ± sd) | share of the ceiling |
-|------|----------------------|----------------------|
-| 0.00 | 0.155 ± 0.071        | 0.18                 |
-| 0.05 | 0.455 ± 0.078        | 0.52                 |
-| 0.10 | 0.580 ± 0.092        | 0.66                 |
-| 0.20 | 0.728 ± 0.112        | 0.83                 |
-| 0.50 | 0.835 ± 0.119        | 0.95                 |
-| 1.00 | 0.880 ± 0.070        | 1.00                 |
+<!-- table:rare-modes -->
+| p | survival (mean ± sd) | share of the ceiling |
+| --- | --- | --- |
+| 0.00 | 0.155 ± 0.071 | 0.18 |
+| 0.05 | 0.455 ± 0.078 | 0.52 |
+| 0.10 | 0.580 ± 0.092 | 0.66 |
+| 0.20 | 0.728 ± 0.112 | 0.83 |
+| 0.50 | 0.835 ± 0.119 | 0.95 |
+| 1.00 | 0.880 ± 0.070 | 1.00 |
+<!-- /table -->
 
 Without real data a rare mode never returns once its count hits zero. With p > 0 it can: absence from one batch is then
 not a permanent loss. About 20% real data keeps 83% of what is attainable.
@@ -27,12 +29,14 @@ The model's average probability mass on the rare modes would hide the loss. Resa
 every p: a few modes gain what the vanished ones lose.
 
 ## Character trigram (train 3500 chars per generation, 10 generations, held-out cross-entropy, 6 seeds)
-| p    | ce gen 0 | ce gen 10 (bits/char) |
-|------|----------|-----------------------|
-| 0.00 | 3.923    | 5.857 ± 0.044         |
-| 0.10 | 3.923    | 4.903 ± 0.023         |
-| 0.50 | 3.923    | 4.187 ± 0.020         |
-| 1.00 | 3.923    | 3.923 ± 0.000         |
+<!-- table:trigram -->
+| p | ce gen 0 | ce gen 10 (bits/char) |
+| --- | --- | --- |
+| 0.00 | 3.923 | 5.857 ± 0.044 |
+| 0.10 | 3.923 | 4.903 ± 0.023 |
+| 0.50 | 3.923 | 4.187 ± 0.020 |
+| 1.00 | 3.923 | 3.923 ± 0.000 |
+<!-- /table -->
 
 Pure self-training degrades held-out text by ~1.9 bits/char in 10 generations. Real data slow the loss down but do not
 stop it: at p = 0.5 it still rises by 0.26. Only p = 1 stays at the start value, and trivially so, because every generation
@@ -43,11 +47,13 @@ The signal is the share of distinct bigrams in a synthetic sample of 3500 charac
 collapses, because the text turns into noise: from about 0.37 to 0.54 at p = 0. So a share above the target must raise p:
 p ← clamp(p + 1.0 · (share − 0.45), 0, 1).
 
-| Run                         | ce gen 20 (bits/char) |
-|-----------------------------|-----------------------|
-| p = 0                       | 5.862 ± 0.037         |
-| controller, target 0.45     | 4.174 ± 0.011         |
-| constant p = 0.5            | 4.184 ± 0.012         |
+<!-- table:controller -->
+| Run | ce gen 20 (bits/char) |
+| --- | --- |
+| p = 0 | 5.862 ± 0.037 |
+| controller, target 0.45 | 4.174 ± 0.011 |
+| constant p = 0.5 | 4.184 ± 0.012 |
+<!-- /table -->
 
 The controller settles at p ≈ 0.50 (mean of the second half) and prevents the collapse, but it does not beat a constant
 p of the same size. What it adds is finding that p from a start of 0.05. The target was chosen with the healthy score

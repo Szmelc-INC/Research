@@ -3,7 +3,7 @@
 Stops unattended workers before the usage limit does, and lets them save their work first.
 
 **Order:** 1
-**Source:** `guard` in `internal/autopilot/engine.go`, limits in `config.go`, hold hook in `hook.go`, `Szmelc-INC/Agentic-101` @ `5b41971`; the regular phase is ported to [`budget.guard`](../algorithms/cybernetics/budget.py).
+**Source:** `guard` in `internal/autopilot/engine.go`, limits in `config.go`, hold hook in `hook.go`, `Szmelc-INC/Agentic` @ `71cf570`; the regular phase is ported to [`budget.guard`](../algorithms/cybernetics/budget.py).
 
 | Field | Value |
 |---|---|

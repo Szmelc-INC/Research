@@ -3,7 +3,7 @@
 Decides how many agents run, and at what effort, so that the weekly Claude allowance is used up near its reset and the 5-hour window never runs dry in the middle of a task.
 
 **Order:** 2 (sizes the worker pool)
-**Source:** `internal/budget/plan/plan.go` in `Szmelc-INC/Agentic-101` @ `5b41971`; ported to [`budget.plan`](../algorithms/cybernetics/budget.py) and tested against the Go golden cases.
+**Source:** `internal/budget/plan/plan.go` in `Szmelc-INC/Agentic` @ `71cf570`; ported to [`budget.plan`](../algorithms/cybernetics/budget.py) and tested against the Go golden cases.
 
 | Field | Value |
 |---|---|
@@ -16,8 +16,10 @@ Decides how many agents run, and at what effort, so that the weekly Claude allow
 | **Stability check** | N₅ predicts the burn, so u₅ stays below 0.89 while the true burn is at most 0.0043 per agent and minute |
 | **Stop rule** | No new agents at u₅ ≥ 0.80 or u₇ ≥ 0.90; PAUSE at u₅ ≥ 0.89; at most 1 agent on non-live data |
 
-The autopilot runs the same function with other constants: spawn stop 0.88, pause 0.97, burn 0.0054, and until
-2027-01-03 a ratio of 0.1 instead of 0.2 (the autopilot config, read on 2026-12-26).
+The autopilot runs the same function with other constants: spawn stop 0.88, pause 0.97, burn 0.0054 (defaults in
+`internal/autopilot/config.go`). The ratio of 0.2 is only the fallback: when a ratio measured from the limits is at most a day old, the
+planner uses that one, and a value set by hand beats both. On top the [pace regulator](pace-regulator.md) caps the pool, so the
+autopilot runs at most the smaller of the two numbers.
 
 ## Failure modes
 
@@ -30,5 +32,6 @@ The autopilot runs the same function with other constants: spawn stop 0.88, paus
   on the speed, not a forecast.
 - **The burn constant drifts.** If agents really burn three times the estimate, the cap fails and u₅ hits 1 (simulated).
   Recalibrating the constant from measured burn is a slower loop, and today a person runs it. In simulation a learned
-  forecast in its place cuts the overshoot ([note](../notes/forecasting.md)).
+  forecast in its place cuts the overshoot ([note](../notes/forecasting.md)). The planner already computes that
+  learned cap in shadow mode: it is logged next to the constant one and changes nothing yet.
 - **Stale sensor.** On snapshots the planner allows one agent only: it degrades instead of trusting old data.

@@ -33,8 +33,9 @@ of the maximum-likelihood variance.
 
 **Simulation.** 2000 chains, 8n generations, seed 20261226, true variance 1:
 
+<!-- table:collapse -->
 | n | real per generation | p | formula | simulated mean ± s.e. | median | 5–95 % of chains |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 10 | 0 | 0.00 | 0.0002 | 0.0001 ± 0.0000 | 0.0000 | 0.000–0.000 |
 | 10 | 1 | 0.10 | 0.6429 | 0.6441 ± 0.0163 | 0.4266 | 0.090–1.845 |
 | 10 | 2 | 0.20 | 0.7727 | 0.7868 ± 0.0149 | 0.6103 | 0.168–1.970 |
@@ -52,6 +53,7 @@ of the maximum-likelihood variance.
 | 100 | 5 | 0.05 | 0.9065 | 0.9123 ± 0.0098 | 0.8100 | 0.425–1.731 |
 | 100 | 10 | 0.10 | 0.9497 | 0.9505 ± 0.0070 | 0.8928 | 0.553–1.531 |
 | 100 | 100 | 1.00 | 0.9900 | 0.9875 ± 0.0031 | 0.9809 | 0.766–1.229 |
+<!-- /table -->
 
 **Reading the table.** The mean flatters the loop. With one real sample the median chain keeps less than half of the
 variance and the 5 % quantile less than a fifth, so judge a loop by its low quantiles, not by its average. Without
