@@ -2,7 +2,10 @@
 
 "Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration" — an evolving equation catalogue and whitepaper on steering autonomous agents by leverage instead of linear task order (v1.0 objective → v12.0 catalogue).
 
-**Latest: [v12.0 catalogue](final-equation-v12.html)** (also `latest.html`). Note: an earlier task note named v11 as the
+**Start here: [FINAL-EQUATION.md](FINAL-EQUATION.md)** — the consolidated statement: one operative form, all terms, derivation,
+assumptions, a solved example, changelog v5 → v12 and open problems ([LaTeX](FINAL-EQUATION.tex), built from the Markdown).
+
+**Latest catalogue: [v12.0 catalogue](final-equation-v12.html)** (also `latest.html`). Note: an earlier task note named v11 as the
 latest, but the local download `final-equation-v12.html` (title "Final Equation v12.0", 2026-12-17 09:03, after v11 at
 08:58) is newer, so v12 is marked latest and v11 sits in `versions/`.
 
@@ -16,6 +19,7 @@ v7.0 "The Numéraire Layer" → v8–v12 catalogue revisions.
 
 | path | what | modified |
 |---|---|---|
+| `FINAL-EQUATION.md`, `.tex` | consolidated statement of v12.0, numbers from `scripts/final_equation_example.py` | 2026-12-29 |
 | `final-equation-v12.html` | Final Equation v12.0 — Complete Equation Catalogue | 2026-12-17 |
 | `final-equation-v7_files/tex-svg.js` | MathJax renderer used by the v7–v12 HTML (shared, symlinked from versions/) | 2026-12-17 |
 | `versions/final-equation-v11.html` | Final Equation v11.0 — Complete Equation Catalogue | 2026-12-17 |
