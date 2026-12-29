@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Generate tasks.jsonl. Every answer is computed, never typed in. Fixed seed, so the set is reproducible."""
-import contextlib, io, json, random
+"""Generate tasks.jsonl. Every answer is computed, never typed in. Fixed seeds, so the set is reproducible.
+
+  make_tasks.py [E3_SEED [OUT.jsonl]]    another seed and file for pilots, so tuning never sees the published E3 tasks
+"""
+import contextlib, io, itertools, json, random, sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -94,10 +97,7 @@ for i in range(12):
     t, q, a = slowest(60)
     add("E2", "question_last", i, {"before": f"{q}{END}\n\n{t}", "after": f"{t}\n\n{q}{END}"}, a)
 
-    q, a = shop()
-    add("E2", "positive", i, {
-        "before": f"{q} Do not explain. Do not write a sentence. Do not add units or any other text.",
-        "after": f"{q} Reply with the number alone."}, a, "bare")
+    shop()  # was the retired family "positive" (invalid test, README §5); the draw keeps all later tasks unchanged
 
     q, a = shop()
     q2, extra = R.randint(3, 9), R.randint(100, 400)
@@ -144,5 +144,131 @@ for i in range(12):
         "before": f"List uses of {topic}.\n\nCRITICAL!!! YOU MUST OBEY THIS RULE OR YOU FAIL: {rule.upper()}!!!",
         "after": f"List uses of {topic}. {rule.capitalize()}."}, None, "bullets")
 
-Path(__file__).with_name("tasks.jsonl").write_text("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in OUT), encoding="utf-8")
+# Everything below has its own random streams: adding or tuning it never changes a task above.
+F = random.Random(338)
+for i in range(12):
+    ids = F.sample(range(1000, 9999), 6)
+    ms = F.sample(range(20, 990), 6)
+    k = F.randrange(6)
+    txt = "\n".join(f"r{a} svc={F.choice(SVC)} ms={b}" for a, b in zip(ids, ms))
+    q = f"{txt}\n\nHow long did request r{ids[k]} take, in milliseconds?"
+    add("E2", "format_only", i, {  # replaces "positive": a lookup needs no working, so only the wording is tested
+        "before": f"{q} Do not explain. Do not write a sentence. Do not add units or any other text.",
+        "after": f"{q} Reply with the number alone."}, ms[k], "bare")
+
+
+# --- E3: hard tasks that compare models; one prompt each, working allowed ---------------------------
+H = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 3380)
+WORK = "\nWork it out step by step." + END
+
+
+def trace_hard():
+    xs = [H.randint(1, 9) for _ in range(6)]
+    m, k, n, z = H.randint(3, 5), H.randint(2, 4), H.randint(12, 15), H.randint(20, 40)
+    code = (f"xs = {xs}\nt = 0\nfor i in range({n}):\n    j = (i * {k} + t) % len(xs)\n    if xs[j] % 2 == 0:\n"
+            f"        xs[j] = xs[j] // 2 + i\n    elif i % {m} == 0:\n        xs[j], xs[0] = xs[0], xs[j] + 1\n    else:\n"
+            f"        xs[j] += t % 7\n    t = (t + xs[j]) % {z}\nprint(sum(xs) * 10 + t)")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exec(code, {})
+    return f"What does this Python program print?\n\n{code}{WORK}", int(buf.getvalue()), "answer"
+
+
+def state():
+    things = H.sample("key coin ring stamp bolt chip dice pearl".split(), 8)
+    where = {t: H.randint(1, 5) for t in things}
+    lines = [f"The {t} starts in box {b}." for t, b in where.items()]
+    for _ in range(22):
+        a, b = H.sample(range(1, 6), 2)
+        kind = H.choice("move move swap pour".split())
+        if kind == "move":
+            t = H.choice(things)
+            b = H.choice([x for x in range(1, 6) if x != where[t]])
+            lines.append(f"Move the {t} to box {b}.")
+            where[t] = b
+        elif kind == "swap":
+            lines.append(f"Swap the whole contents of box {a} and box {b}.")
+            where = {t: {a: b, b: a}.get(x, x) for t, x in where.items()}
+        else:
+            lines.append(f"Pour everything from box {a} into box {b}.")
+            where = {t: b if x == a else x for t, x in where.items()}
+    ans = sum(where[t] * (k + 1) for k, t in enumerate(things[:4]))
+    ask = " + ".join(f"{k + 1} * (box of the {t})" for k, t in enumerate(things[:4]))
+    return "\n".join(lines) + f"\n\nTake the final box numbers and compute {ask}.{WORK}", ans, "answer"
+
+
+def join():
+    while True:
+        team = {n: H.choice(["red", "blue", "green"]) for n in NAMES}
+        rows = [(f"r{H.randint(1000, 9999)}", H.choice(SVC), H.choice(NAMES), H.randint(20, 990), H.choice([200, 200, 200, 404, 500]))
+                for _ in range(45)]
+        svc, col, lim = H.sample(SVC, 2), H.choice(["red", "blue", "green"]), H.randint(150, 400)
+        hit = [r for r in rows if r[1] in svc and team[r[2]] == col and r[3] > lim and r[4] == 200]
+        if 3 <= len(hit) <= 6:
+            break
+    txt = "\n".join(f"{a} svc={b} user={c} ms={d} status={e}" for a, b, c, d, e in rows)
+    return (f"Teams: {', '.join(f'{n}={t}' for n, t in team.items())}.\n\n{txt}\n\nAdd up the ms of all requests with status 200 that took "
+            f"more than {lim} ms, went to the service {svc[0]} or {svc[1]}, and came from a user of the {col} team.{WORK}",
+            sum(r[3] for r in hit), "answer")
+
+
+def clues():
+    people = H.sample(NAMES, 7)
+    order = people[:]
+    H.shuffle(order)
+    pos = {p: k for k, p in enumerate(order)}
+    pool = []
+    for a, b in itertools.permutations(people, 2):
+        gap = pos[b] - pos[a]
+        if gap > 0:
+            pool.append((f"{a} finished somewhere before {b}.", lambda p, a=a, b=b: p[a] < p[b]))
+        if abs(gap) == 1 and a < b:
+            pool.append((f"{a} and {b} finished next to each other.", lambda p, a=a, b=b: abs(p[a] - p[b]) == 1))
+        if gap > 1:
+            pool.append((f"Exactly {gap - 1} {'person' if gap == 2 else 'people'} finished between {a} and {b}.",
+                         lambda p, a=a, b=b, g=gap: abs(p[a] - p[b]) == g))
+    for a in people:
+        if pos[a] not in (0, 6):
+            pool.append((f"{a} was neither first nor last.", lambda p, a=a: p[a] not in (0, 6)))
+    H.shuffle(pool)
+    perms = [{p: k for k, p in enumerate(o)} for o in itertools.permutations(people)]
+    used, left = [], perms
+    for text, ok in pool:
+        keep = [p for p in left if ok(p)]
+        if len(keep) < len(left):
+            used.append((text, ok))
+            left = keep
+        if len(left) == 1:
+            break
+    for c in used[:]:  # drop clues that the others already imply
+        rest = [x for x in used if x is not c]
+        if sum(all(ok(p) for _, ok in rest) for p in perms) == 1:
+            used = rest
+    assert [p for p in perms if all(ok(p) for _, ok in used)] == [pos]
+    return (f"Seven people ran a race, with no ties: {', '.join(sorted(people))}.\n" + "\n".join(t for t, _ in used)
+            + f"\n\nGive the finishing order from first to last, names separated by commas.{WORK}", ",".join(order), "answer")
+
+
+def records():
+    want, notes = [], []
+    for _ in range(6):
+        d = datetime(2026, H.randint(1, 12), H.randint(1, 28), H.randint(13, 23), H.randint(0, 59))
+        host, gb, prio = f"{H.choice(SVC)}-{H.randint(1, 40)}", H.randint(2, 19), H.choice(["low", "high", None])
+        who, done = H.choice(NAMES), H.random() < .5
+        note = f"{who} {'replaced' if done else 'has yet to replace'} the {gb}.5 GB module in {host.upper()}, {d.day} {d:%b}, {d.hour - 12}:{d:%M}pm"
+        notes.append(note + (f" ({prio} priority)" if prio else ""))
+        want.append((d, dict(host=host, at=f"{d:%Y-%m-%dT%H:%M}", mb=gb * 1024 + 512, done=done, priority=prio, by=who.lower())))
+    want = [w for _, w in sorted(want, key=lambda x: x[0], reverse=True)]
+    return ("Notes from 2026:\n" + "\n".join(f"- {n}" for n in notes) + "\n\nReturn a JSON array and nothing else, no code fence: one object per "
+            "note, newest first. Keys: host (string, lower case), at (ISO 8601 with minutes, no seconds or zone), mb (integer, the module "
+            "size in MB, 1 GB = 1024 MB), done (boolean), priority (string, or null if not given), by (string, lower case).", want, "records")
+
+
+for i in range(12):
+    for fam in (trace_hard, state, join, clues, records):
+        q, a, g = fam()
+        add("E3", fam.__name__, i, {"base": q}, a, g)
+
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name("tasks.jsonl")
+out.write_text("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in OUT), encoding="utf-8")
 print(len(OUT), "tasks")

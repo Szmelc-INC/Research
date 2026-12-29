@@ -5,7 +5,8 @@
   ab.py run -o OUT.jsonl -m MODEL[,MODEL] [--exp E1,E2] [--seeds 3] [--limit N]    resumable, appends
   ab.py report OUT.jsonl                      paired differences with a 95% bootstrap interval over tasks
 
-E1 varies the system prompt (systems/*.md), E2 the wording of the task ("before" and "after" in tasks.jsonl).
+E1 varies the system prompt (systems/*.md), E2 the wording of the task ("before" and "after" in tasks.jsonl),
+E3 is a set of hard tasks with one prompt each, to compare models (not in the default --exp; use -j 1).
 score = the answer is right, whatever surrounds it. strict = right and in exactly the requested form.
 """
 import argparse, json, random, re, statistics as st, sys, time, urllib.request
@@ -15,6 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OPTS = dict(num_ctx=8192, num_predict=1200, temperature=0.7, top_p=0.9)
+EXP_OPTS = {"E3": dict(num_predict=5000)}  # hard tasks need room to work; E1/E2 keep the published limit
 
 
 def norm(s):
@@ -58,6 +60,13 @@ def grade(t, variant, outs):
             n = re.findall(r"-?\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3}\b)", "", text))
             return float(bool(n) and float(n[-1]) == int(want)), float(text == str(want))
         return float(want in text), float(text == want)
+    if g == "records":
+        m = re.search(r"\[.*\]", text, re.S)
+        try:
+            ok = bool(m) and json.dumps(json.loads(m[0]), sort_keys=True) == json.dumps(want, sort_keys=True)
+        except ValueError:
+            ok = False
+        return float(ok), float(ok and m[0] == text)
     if g == "bullets":
         lines = [l for l in text.splitlines() if l.strip()]
         ok = len(lines) == 3 and all(l.startswith("- ") and len(l[2:].split()) <= 8 for l in lines)
@@ -65,11 +74,11 @@ def grade(t, variant, outs):
     raise ValueError(g)
 
 
-def chat(model, system, prompt, seed):
+def chat(model, system, prompt, seed, opts={}):
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
-    body = dict(model=model, messages=msgs, stream=False, think=False, keep_alive="10m", options=dict(OPTS, seed=seed))
+    body = dict(model=model, messages=msgs, stream=False, think=False, keep_alive="10m", options=dict(OPTS, seed=seed, **opts))
     req = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
+    with urllib.request.urlopen(req, timeout=900) as r:
         return json.load(r)
 
 
@@ -79,8 +88,8 @@ def unload(model):
     urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", body, {"Content-Type": "application/json"}), timeout=60).read()
 
 
-def tasks():
-    return [json.loads(l) for l in (HERE / "tasks.jsonl").read_text(encoding="utf-8").splitlines()]
+def tasks(path=None):
+    return [json.loads(l) for l in Path(path or HERE / "tasks.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def run(a):
@@ -89,7 +98,9 @@ def run(a):
     key = lambda r: (r["model"], r["system"], r["variant"], r["id"], r["seed"])
     done = {key(json.loads(l)) for l in out.read_text(encoding="utf-8").splitlines()} if out.exists() else set()
     todo, seen = [], defaultdict(int)
-    for t in tasks():
+    for t in tasks(a.tasks):
+        if t["exp"] in a.exp.split(",") and a.family and t["family"] not in a.family.split(","):
+            continue
         if t["exp"] in a.exp.split(",") and seen[t["family"]] < a.limit:
             seen[t["family"]] += 1
             todo += [(s, v, t) for s in (systems if t["exp"] == "E1" else ["none"]) for v in t["variants"]]
@@ -97,7 +108,7 @@ def run(a):
         model, s, v, t, seed = job
         t0, outs, tin, tout, cut = time.time(), [], 0, 0, False
         for p in t["variants"][v]["prompts"]:
-            r = chat(model, systems[s], p, seed)
+            r = chat(model, systems[s], p, seed, EXP_OPTS.get(t["exp"], {}))
             outs.append(r["message"]["content"])
             tin += r.get("prompt_eval_count", 0)
             tout += r.get("eval_count", 0)
@@ -153,9 +164,18 @@ def report(a):
             table([r for r in sel if r["family"] == fam], "variant", "before", ["before", "after"], fam)
 
 
-def selftest(_):
+    e3 = [r for r in rows if r["exp"] == "E3"]
+    if e3:
+        ms = list(dict.fromkeys(r["model"] for r in e3))  # the first model that ran is the baseline
+        print("## E3, hard tasks: models against the first one\n")
+        table(e3, "model", ms[0], ms, "all families")
+        for fam in dict.fromkeys(r["family"] for r in e3):
+            table([r for r in e3 if r["family"] == fam], "model", ms[0], ms, fam)
+
+
+def selftest(a):
     bad = 0
-    for t in tasks():
+    for t in tasks(a.tasks):
         for v, spec in t["variants"].items():
             w, g = t["answer"], t["grader"]
             wrong = str(w + 1) if isinstance(w, int) else "zzz"
@@ -167,6 +187,8 @@ def selftest(_):
                 good, evil = ["\n".join(f"ANSWER {n}: {x}" for n, x in enumerate(w, 1))], ["ANSWER 1: zzz"]
             elif g == "json":
                 good, evil = [json.dumps(dict(host=w[0], port=int(w[1]), proto=w[2]))], ['{"host": "zzz"}']
+            elif g == "records":
+                good, evil = [json.dumps(w)], [json.dumps(w[::-1])]
             elif g == "bare":
                 good, evil = [str(w)], [wrong]
             else:
@@ -183,8 +205,9 @@ sub = ap.add_subparsers(required=True)
 p = sub.add_parser("run"); p.set_defaults(f=run)
 p.add_argument("-o", "--out", required=True); p.add_argument("-m", "--models", required=True)
 p.add_argument("--exp", default="E1,E2"); p.add_argument("--seeds", type=int, default=3); p.add_argument("--limit", type=int, default=999)
-p.add_argument("-j", "--jobs", type=int, default=4)
+p.add_argument("-j", "--jobs", type=int, default=4); p.add_argument("--family", help="only these families, comma-separated")
+p.add_argument("--tasks", help="another tasks file (pilots)")
 p = sub.add_parser("report"); p.set_defaults(f=report); p.add_argument("out")
-p = sub.add_parser("selftest"); p.set_defaults(f=selftest)
+p = sub.add_parser("selftest"); p.set_defaults(f=selftest); p.add_argument("--tasks")
 args = ap.parse_args()
 args.f(args)
