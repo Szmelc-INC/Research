@@ -27,6 +27,8 @@ Collect 3–5 real inputs and, if the prompt exists, its real failures. Read the
 
 1. **Code computes, the model extracts.** Sums, date arithmetic, sorting, counting, lookups and joins go to code. The model
    returns the parts. *Measured:* +14 points pooled and 70 % fewer output tokens; clear on two of three models.
+   Do not go further and read free text with patterns: finding a date or a name in any phrasing is what the model is
+   for, and a regex knows only the formats you have seen. Let the model find it, then let code parse and check it.
 2. **One job per call** when accuracy matters more than tokens. *Measured:* +14 points, for 3× the input tokens. Keep small,
    related fields of one record together; split jobs of different kinds.
 3. **Leave the model a way out.** Say what to return when a value is missing or unclear (`null`, `"unknown"`), or it has to

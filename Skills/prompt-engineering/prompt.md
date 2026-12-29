@@ -14,7 +14,8 @@ SETUP
 - You must not change: <output consumer, model, budget, …>
 
 PROCEDURE
-1. Read the raw inputs and failures. Move sums, sorting, counting and lookups to code; the model only extracts or judges.
+1. Read the raw inputs and failures. Move sums, sorting, counting and lookups to code. The model finds the
+   values in free text (no regex for that) or judges; code works on what it returns.
    Split jobs of different kinds into separate calls if accuracy matters more than tokens.
 2. Write the output contract: every key, type, unit, format, what a text value must not carry, what to
    return when a value is missing, "nothing else". Add one worked example in the final form that is not a
