@@ -136,6 +136,9 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
     - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.html) `html`
     - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.md) `md`
     - [Applied Cybernetics: Feedback, Self-Regulation and Meta-Regulation in Mathematics, Software and Machine Learning (Working draft v0)](Cybernetics/theory/applied-cybernetics/applied-cybernetics.tex) `tex`
+    - **[Applied Cybernetics — DRAFT v1 (unreviewed)](Cybernetics/theory/applied-cybernetics/draft-v1/)** — A second, independent draft of the Applied Cybernetics whitepaper, produced by a WrAPI agent and checked by the autopilot (SZTAB T-0088).
+      - [Applied Cybernetics — A Proof-of-Concept Whitepaper](Cybernetics/theory/applied-cybernetics/draft-v1/applied-cybernetics-v1.md) `md`
+      - poc/
     - figures/
     - poc/
     - results/

@@ -15,8 +15,9 @@ T_DIST, D_STEP = 30.0, -0.5      # load disturbance d(t) = D_STEP for t >= T_DIS
 NOISE = 0.005                    # measurement noise (std)
 
 
-def simulate_pid(kp: float, ki: float, kd: float, seed: int = 1, n_filter: float = 10.0):
-    """Euler simulation of a PID loop with derivative filter and anti-windup."""
+def simulate_pid(kp: float, ki: float, kd: float, seed: int = 1, n_filter: float = 10.0,
+                 u_max: float = U_MAX, anti_windup: bool = True):
+    """Euler simulation of a PID loop with derivative filter and anti-windup (switchable, to show what it does)."""
     rng = np.random.default_rng(seed)
     n = int(T_END / DT)
     t = np.arange(n) * DT
@@ -35,10 +36,10 @@ def simulate_pid(kp: float, ki: float, kd: float, seed: int = 1, n_filter: float
         d_state += DT * n_filter * (raw_d - d_state)
         y_meas_prev = y_meas
         u_unsat = kp * e + ki * integ + kd * d_state
-        u = max(-U_MAX, min(U_MAX, u_unsat))
+        u = max(-u_max, min(u_max, u_unsat))
         # conditional integration (anti-windup): freeze the integrator while
         # saturated in the direction that would wind it up further
-        if u == u_unsat or (u_unsat > U_MAX and e < 0) or (u_unsat < -U_MAX and e > 0):
+        if not anti_windup or u == u_unsat or (u_unsat > u_max and e < 0) or (u_unsat < -u_max and e > 0):
             integ += e * DT
         dist = D_STEP if t[k] >= T_DIST else 0.0
         z += DT / TAU * (-z + K_PLANT * (u + dist))

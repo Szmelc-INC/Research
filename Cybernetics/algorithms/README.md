@@ -11,6 +11,8 @@ The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one me
 | [`learning_rate`](cybernetics/learning_rate.py) | Controllers around the gain of gradient descent |
 | [`aimd`](cybernetics/aimd.py) | Fair sharing from one bit of feedback |
 | [`collapse`](cybernetics/collapse.py) | Model collapse: a Gaussian refitted to its own samples, with real data mixed in |
+| [`collapse_rare_ngram`](cybernetics/collapse_rare_ngram.py) | Model collapse, part 2: rare Zipf modes, a character trigram loop, and a controller of the real-data share |
+| [`hierarchy`](cybernetics/hierarchy.py) | Exact stability and small-gain checks for loops that tune loops |
 | [`final_equation`](cybernetics/final_equation.py) | The computable part of the Final Equation catalogue |
 | [`budget`](cybernetics/budget.py) | Budget planner and guard of the autopilot, with a closed-loop simulation |
 | [`forecast`](cybernetics/forecast.py) | Watch a flow, forecast it with uncertainty: EWMA, Bayes, Kalman, HMM, particle filter, quantile regression, conformal loop |

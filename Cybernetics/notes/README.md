@@ -5,6 +5,7 @@ Working notes and synthesis texts on control, agents and organisation. They are 
 - [RAPID: ordering work as a control problem](rapid.md): distilled here, with a measurement
 - [Forecasting a medium: a ladder from EWMA to a learned model](forecasting.md): scored on real series and in a closed loop
 - [Model collapse: how much real data holds the loop](model-collapse.md): a closed form, checked by simulation
+- [Model collapse, part 2: rare modes and a character trigram](model-collapse-rare-ngram.md): which modes survive, and a controller of the real-data share
 
 Imported research notes, unchanged. They came from `sernik77/ARTIFACTORY` through `sernik77/Research`
 (`Cybernetics/Notes`) and now live only here; [`MANIFEST.tsv`](MANIFEST.tsv) links each file to its source commit, and
