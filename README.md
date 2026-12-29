@@ -264,6 +264,11 @@ Research turned into agent skills: each folder is a working `SKILL.md` with a pr
   - [Prompt template: run a loop over a loop](Skills/meta-cybernetics/prompt.md) `md`
   - examples/
     - [Worked example: a loop whose knob changes strength](Skills/meta-cybernetics/examples/drifting-knob.md) `md`
+- prompt-engineering/
+  - [Prompt engineering](Skills/prompt-engineering/SKILL.md) `md`
+  - [Prompt template: write or repair a prompt](Skills/prompt-engineering/prompt.md) `md`
+  - examples/
+    - [Worked example: a loud prompt becomes a boring one](Skills/prompt-engineering/examples/expense-notes.md) `md`
 
 <!-- index:end -->
 
