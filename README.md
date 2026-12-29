@@ -195,6 +195,8 @@ Model design, training, inference engines and quantization.
 Formal models and equation catalogues: the Final Equation framework and its supporting notes.
 
 - **[Final Equation](Mathematics/Final-Equation/)** — "Final Equation: Second-Order Tensor-Synergy Control for Autonomous Capability Acceleration" — an evolving equation catalogue and whitepaper on steering autonomous agents by leverage instead of linear task order (v1.0 objective → v12.0 catalogue).
+  - [The Final Equation: consolidated statement (v12.0)](Mathematics/Final-Equation/FINAL-EQUATION.md) `md`
+  - [The Final Equation: consolidated statement (v12.0)](Mathematics/Final-Equation/FINAL-EQUATION.tex) `tex`
   - [Final Equation v12.0 — Complete Equation Catalogue](Mathematics/Final-Equation/final-equation-v12.html) `html` — **latest**
   - notes/
     - [DeepSeek Shared Conversation](Mathematics/Final-Equation/notes/deepseek-review-b9ltf0ae4b49d7ngp9.md) `md`
