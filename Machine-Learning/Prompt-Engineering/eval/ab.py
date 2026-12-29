@@ -5,6 +5,9 @@
   ab.py run -o OUT.jsonl -m MODEL[,MODEL] [--exp E1,E2] [--seeds 3] [--limit N]    resumable, appends
   ab.py report OUT.jsonl                      paired differences with a 95% bootstrap interval over tasks
 
+On a GPU shared with other programs, start `run` as `agentic gpu-gate run -- ab.py run …`: it waits for its turn, and
+nobody swaps the model in between.
+
 E1 varies the system prompt (systems/*.md), E2 the wording of the task ("before" and "after" in tasks.jsonl).
 score = the answer is right, whatever surrounds it. strict = right and in exactly the requested form.
 """
