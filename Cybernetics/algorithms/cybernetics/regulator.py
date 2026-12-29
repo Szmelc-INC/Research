@@ -24,6 +24,7 @@ class RegLimits:
     band5: float = 0.05
     max_workers: int = 0               # cuts the ladder off (0 = whole ladder)
     max_reversals: int = 2             # more than this many freeze the level (a constant in the Go code)
+    start_level: int = 1               # level at the start of every 5h window (1 in the Go code)
     fixed_target: bool = False         # experiment, not in the Go code: one budget per window, set at its start
 
     @property
@@ -65,7 +66,7 @@ def regulate_step(st: RegState, s: Sample, running: int, ratio: float, lim: RegL
     top = lim.top
     st = replace(st, level=max(0, min(st.level, top)))
     if st.last is None or abs(s.window - st.window) > 1800:
-        level, why = min(1, top), "first sample" if st.last is None else "new 5h window"
+        level, why = min(lim.start_level, top), "first sample" if st.last is None else "new 5h window"
         if speedrun > 0:
             level, why = top, "speedrun → top level"
         return RegState(level, s.window, s), why

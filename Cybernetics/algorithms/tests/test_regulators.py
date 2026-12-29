@@ -111,6 +111,7 @@ def test_pace_regulator_slows_the_week_but_only_a_fixed_target_paces_it():
     assert 48 < built < 96                                     # better than 26 h, far from an even 151 h
     assert any(why == "frozen" and level == 1 for _, level, _, why in reg.trace)
     assert built < hour(max_reversals=99)[0] < 96              # the freeze is not the main cause
+    assert 96 < hour(start_level=0)[0] < 144                   # the restart with a worker costs more than the freeze
     assert 144 < hour(fixed_target=True)[0] < 160
 
 

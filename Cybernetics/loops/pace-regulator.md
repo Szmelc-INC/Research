@@ -31,25 +31,27 @@ the planner's pace law cannot reach, and it corrects the pace from the measured 
 after 151 hours. Hours until 90 % of the week is gone:
 
 <!-- table:pace -->
-| Setting | No regulator | As built | Never freezes | Fixed target per window |
-| --- | --- | --- | --- | --- |
-| Planner defaults | 26 h | 75 h | 85 h | 150 h |
-| … true burn × 0.5 | 30 h | 125 h | 125 h | 149 h |
-| … true burn × 2 | 21 h | 40 h | 45 h | 85 h |
-| … ratio 0.1 | 52 h | 65 h | 90 h | 150 h |
-| Autopilot constants | 23 h | 70 h | 85 h | 150 h |
+| Setting | No regulator | As built | Never freezes | Starts at level 0 | Fixed target per window |
+| --- | --- | --- | --- | --- | --- |
+| Planner defaults | 26 h | 75 h | 85 h | 116 h | 150 h |
+| … true burn × 0.5 | 30 h | 125 h | 125 h | 164 h | 149 h |
+| … true burn × 2 | 21 h | 40 h | 45 h | 115 h | 85 h |
+| … ratio 0.1 | 52 h | 65 h | 90 h | 161 h | 150 h |
+| Autopilot constants | 23 h | 70 h | 85 h | 116 h | 150 h |
 <!-- /table -->
 
-The last two columns change one thing each:
+The last three columns change one thing each:
 
 - **Never freezes** removes the reversal limit. It gains between 0 and 25 hours.
+- **Starts at level 0** opens every 5h window without a worker instead of with one. It costs the built version a lot: the first half hour
+  alone is, at the defaults, most of a window's even share, and more than all of it at twice the burn, where this change helps most. It is no clean fix
+  alone: at half the burn the level freezes in nearly every window and the week ends later than an even pace would.
 - **Fixed target per window** is an experiment that the Go code does not have. The built target is u₅ + need₇ · t₅: it starts from what is
   already spent, so it moves up with every overspend. After a pause the measured rate is 0, the projection falls below that target, and the
   worker is let in again, even when the window has used several times its share. A target set once per window, the even share of
   what was left at its start, remembers the overspend. That alone brings the default case close to the even pace.
 
-At twice the burn the fixed target is not enough either: the half hour at level 1 that opens every window already costs more than the
-window's share.
+At twice the burn the fixed target is not enough either, because of that first half hour at level 1.
 
 The simulation favours the regulator in one point: a lower level stops workers at once, while real ones run on until they finish. It
 also leaves out the guard, the trickle worker and an empty queue, and it lets HIGH mode burn as much as NORMAL. The

@@ -407,11 +407,12 @@ example.
 
   **A finer actuator is not enough.** A later [pace regulator](../../loops/pace-regulator.md) can switch all workers off
   and steers by the measured burn. In the same simulation 90 % of the allowance is then gone after 75 hours instead of 26,
-  still far from the week. One cause is a guard against oscillation: after three reversals in a 5-hour window the level
-  freezes, sometimes with the worker on; without the freeze it is 85 hours. The larger cause is the setpoint. The target for
+  still far from the week. Changing one thing at a time shows three causes. The smallest is a guard against oscillation: after three reversals in a 5-hour window the level
+  freezes, sometimes with the worker on; without the freeze it is 85 hours. The second is the restart: every window
+  begins with one worker for half an hour, and a window that starts with no worker gives 116 hours. The largest cause is the setpoint. The target for
   the window is computed from the current usage, so every overspend raises it, and the error that should call for a longer
   pause disappears. With one fixed target per window, the even share of what was left at its start, it is 150 hours, close to the 151 of an even pace.
-  That variant is tested in simulation only, and at twice the burn it falls short too. The lesson: a
+  That variant is tested in simulation only, and at twice the burn it falls short too: there the restart matters most. The lesson: a
   setpoint that is recomputed from the measured state must not absorb the error.
 - **Third-order loop (board).** Tasks, questions and logs on a shared task board let the human set
   goals and correct the agents' direction. That is the System 5 of the arrangement.

@@ -137,14 +137,14 @@ def hours_to_90(c: budget.Consts, burn: float = budget.Consts.b5, lim: RegLimits
 
 AUTOPILOT = budget.Consts(b5=0.0054, spawn5=0.88, pause5=0.97)
 PACE = {"without": None, "as built": RegLimits(), "no freeze": RegLimits(max_reversals=10**6),
-        "fixed target": RegLimits(fixed_target=True)}
+        "start at 0": RegLimits(start_level=0), "fixed target": RegLimits(fixed_target=True)}
 
 
 def pace() -> str:
     c, b = budget.Consts(), budget.Consts.b5
     rows = {"Planner defaults": (c, b), "… true burn × 0.5": (c, b / 2), "… true burn × 2": (c, 2 * b),
             "… ratio 0.1": (budget.Consts(ratio=0.1), b), "Autopilot constants": (AUTOPILOT, b)}
-    return markdown(["Setting", "No regulator", "As built", "Never freezes", "Fixed target per window"],
+    return markdown(["Setting", "No regulator", "As built", "Never freezes", "Starts at level 0", "Fixed target per window"],
                     [[label, *(f"{hours_to_90(*r, lim)} h" for lim in PACE.values())] for label, r in rows.items()])
 
 
@@ -165,7 +165,7 @@ def claims() -> list[tuple[str, str]]:
     sweep = paper("lr_seed_sweep")
     default = budget.Consts()
     linear, tenth = hours_to_90(default), hours_to_90(budget.Consts(ratio=0.1))
-    built, thawed, fixed = (hours_to_90(default, lim=PACE[k]) for k in ("as built", "no freeze", "fixed target"))
+    built, thawed, idle, fixed = (hours_to_90(default, lim=PACE[k]) for k in PACE if k != "without")
     auto, auto_built = hours_to_90(AUTOPILOT), hours_to_90(AUTOPILOT, lim=RegLimits())
     shifted = hours_to_90(AUTOPILOT, lim=RegLimits(), phase=15)
     p = "theory/applied-cybernetics/applied-cybernetics.md"
@@ -189,6 +189,7 @@ def claims() -> list[tuple[str, str]]:
         (p, f"90 % of the weekly allowance is gone after {linear} hours"),
         (p, f"after {built} hours instead of {linear}"),
         (p, f"without the freeze it is {thawed} hours"),
+        (p, f"a window that starts with no worker gives {idle} hours"),
         (p, f"it is {fixed} hours, close to the 151 of an even pace"),
         (p, f"Over {sweep['seeds']} random problems"),
         (p, f"with {checks} automated checks"),
