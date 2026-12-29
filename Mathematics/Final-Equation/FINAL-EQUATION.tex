@@ -3,8 +3,8 @@
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 \documentclass[
-  10pt,
-]{article}
+  9pt,
+]{extarticle}
 \usepackage{xcolor}
 \usepackage[margin=2cm,a4paper]{geometry}
 \usepackage{amsmath,amssymb}
@@ -103,7 +103,7 @@ equation numbers are its numbers.
   unchanged.
 \end{itemize}
 
-\section{1. The operative form}\label{1-the-operative-form}
+\section{1. The operative form}\label{the-operative-form}
 
 \[
 \max_{\theta,\psi}\; \mathcal J =
@@ -121,9 +121,21 @@ plans that your later self will keep, and do not trip your own audit.
 Subject to:
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \toprule\noalign{}
-\# & Constraint & Statement & Source \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Constraint
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -162,9 +174,20 @@ tested separately, with tolerance
 \subsection{The seven repairs}\label{the-seven-repairs}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0435}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3478}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3478}}@{}}
 \toprule\noalign{}
-& Printed & Problem & Repair \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Printed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Problem
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Repair
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -190,7 +213,8 @@ already a mean; the relation holds for the value on each trajectory &
 use \(\sigma = \ln(P^F/P^R)\), \(\Sigma = \langle\sigma\rangle\) \\
 R6 & stake on the raw residual (Eq. 90) & an honest agent has mean
 residual \(T\Sigma \ge 0\), so it is convicted too & subtract the
-expected dissipation; bound the residual; stake at most 1/bound \\
+dissipation expected given the past; bound the residual; fix the stake,
+at most 1/bound, before the residual is seen \\
 R7 & \(\eta_{\mathrm{vis}}\,\mathrm{VisInfo}(\Pi(\delta_t))\) (Eq. 112)
 & no formula for the chart readings; paying for good-looking charts
 invites gaming & keep charts as constraint 5, not as reward \\
@@ -198,7 +222,7 @@ invites gaming & keep charts as constraint 5, not as reward \\
 }
 
 \section{2. The latest printed form and why it is not the operative
-one}\label{2-the-latest-printed-form-and-why-it-is-not-the-operative-one}
+one}\label{the-latest-printed-form-and-why-it-is-not-the-operative-one}
 
 \[
 \mathcal J_{v12} = \mathcal J_{v11} + \alpha_{\mathrm{hyp}}\mathcal H_{\mathrm{spec}} + \alpha_{\mathrm{curv}}\mathcal K + \alpha_{\mathrm{frac}}\dim_H F + \alpha_\phi\,\phi + \alpha_{\mathrm{prime}}\dim_H(\mathbb P) + \alpha_{\mathrm{tern}}\mathbb T_3 \qquad \text{(Eq. 203)}
@@ -240,13 +264,25 @@ contradictions.
 
 \subsection{Term by term}\label{term-by-term}
 
-"Constant" means that the term is the same for every plan, so it cannot
-change which plan is best.
+``Constant'' means that the term is the same for every plan, so it
+cannot change which plan is best.
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0870}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2609}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3913}}@{}}
 \toprule\noalign{}
-Since & Term & What it is & Verdict \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Since
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it is
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -271,7 +307,7 @@ v10 & \(\sum\langle\mathcal N,\mathcal N^\dagger\rangle\) & each summand
 is 1 by Eq. 154 & constant \\
 v10 & \(\sum\mathcal M(\mathcal R)\) & sum of proofs & not a number \\
 v10, v11 & indicators for a terminal object and arbitrage & 0 by the
-catalogue\textquotesingle s own claims & constant \\
+catalogue's own claims & constant \\
 v11 & \(\eta(\mathcal N)+\varepsilon(\mathcal N)\) & morphisms & not a
 number \\
 v11 & \(\sum P(\mathcal N)\) & Born probabilities & constant 1 over a
@@ -289,12 +325,21 @@ Three later terms could return with a definition or a sign fix:
 verification cost, market calibration, and complexity with a computable
 proxy such as compressed length.
 
-\section{3. Terms}\label{3-terms}
+\section{3. Terms}\label{terms}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3913}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5217}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0870}}@{}}
 \toprule\noalign{}
-Symbol & Meaning & Eq. \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Eq.
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -349,7 +394,7 @@ friction; growth needs \(\eta > 1\) & 36, 95 \\
 \end{longtable}
 }
 
-\section{4. Derivation}\label{4-derivation}
+\section{4. Derivation}\label{derivation}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -389,24 +434,25 @@ friction; growth needs \(\eta > 1\) & 36, 95 \\
   \(\lambda > 0\).
 \item
   \textbf{Interest on debt (v6, v7).} Discounting by \(\gamma\) is the
-  same as paying interest \(\iota = \gamma^{-1} - 1\) (Eq. 79).
-  Ramsey\textquotesingle s rule with log utility sets
-  \(\iota = \rho + g^\ast\) (Eq. 108). Charging it on the service left
-  to later steps gives \(-\iota\mathcal B\).
+  same as paying interest \(\iota = \gamma^{-1} - 1\) (Eq. 79). Ramsey's
+  rule with log utility sets \(\iota = \rho + g^\ast\) (Eq. 108).
+  Charging it on the service left to later steps gives
+  \(-\iota\mathcal B\).
 \item
   \textbf{Thermodynamic bookkeeping (v7).} Holding the entropy of the
   strategy mix at a target gives the Gibbs form, with \(T\) as the
   inverse multiplier (Eq. 86). Then
   \(\mathcal F^{\mathrm{neq}} - \mathcal F^{\mathrm{ref}} = T D_{\mathrm{KL}}\)
-  (Eq. 88). Since
-  \(\langle e^{-\sigma}\rangle = \sum P^F (P^R/P^F) = 1\),
-  Jensen\textquotesingle s inequality gives \(\Sigma \ge 0\) (Eq. 89).
+  (Eq. 88). With equal supports
+  \(\langle e^{-\sigma}\rangle = \sum P^F (P^R/P^F) = 1\), so Jensen's
+  inequality gives \(\Sigma \ge 0\) (Eq. 89).
 \item
-  \textbf{Audit (v7).} If the honest residual has mean at most 0 and
-  every factor is non-negative, \(W_n\) is a non-negative
-  supermartingale with \(W_0 = 1\). Ville\textquotesingle s inequality
-  bounds the chance that it ever reaches \(1/\alpha\) by \(\alpha\) (Eq.
-  90). By step 7 the raw residual has a mean of at least 0, hence R6.
+  \textbf{Audit (v7).} If the honest residual has mean at most 0 given
+  the past, the stake is fixed before the residual is seen and every
+  factor is non-negative, \(W_n\) is a non-negative supermartingale with
+  \(W_0 = 1\). Ville's inequality bounds the chance that it ever reaches
+  \(1/\alpha\) by \(\alpha\) (Eq. 90). By step 7 the raw residual has a
+  mean of at least 0, hence R6.
 \item
   \textbf{Commitment (v6).} A plan is worth its value only if later
   selves follow it: \(D^{\mathrm{dev}} \le \delta_{\mathrm{commit}}\)
@@ -416,29 +462,31 @@ friction; growth needs \(\eta > 1\) & 36, 95 \\
   optimises. Write its best response as
   \(\theta \mapsto g(B_{\mathrm{self}}(\theta))\). If \(g\) has
   Lipschitz constant \(L\) and \(B_{\mathrm{self}}\) has
-  \(\varepsilon\), the map has \(L\varepsilon\), and
-  Banach\textquotesingle s theorem needs \(L\varepsilon < 1\) (R4).
+  \(\varepsilon\), the map has \(L\varepsilon\), and Banach's theorem
+  needs \(L\varepsilon < 1\) (R4).
 \end{enumerate}
 
-\section{5. Assumptions}\label{5-assumptions}
+\section{5. Assumptions}\label{assumptions}
 
 \begin{itemize}
 \tightlist
 \item
   The state is measurable and \(\alpha\), \(B\), \(\kappa\), \(p\) are
-  known. In the example they are the catalogue\textquotesingle s
-  surrogate values, not estimates from a real project.
+  known. In the example they are the catalogue's surrogate values, not
+  estimates from a real project.
 \item
   \(\tilde\Phi > 0\) along every admissible plan.
 \item
-  The reversed process \(P^R\) is defined and has positive probability
-  wherever \(P^F\) has.
+  The reversed process \(P^R\) is defined and has the same support as
+  \(P^F\). If \(P^R\) were positive where \(P^F\) is 0,
+  \(\langle e^{-\sigma}\rangle\) would fall below 1; in the opposite
+  case \(\Sigma\) would be infinite.
 \item
   Audit residuals are bounded, and their honest mean is known.
 \item
   The outcome distribution behind the Kelly bound is known.
 \item
-  "Energy", "temperature" and "entropy" are bookkeeping over
+  ``Energy'', ``temperature'' and ``entropy'' are bookkeeping over
   probabilities. No physical claim is made.
 \item
   The weights \(\lambda, \varpi, \Theta, \omega, \beta, \rho_D, \chi\)
@@ -446,31 +494,36 @@ friction; growth needs \(\eta > 1\) & 36, 95 \\
   its reference code).
 \end{itemize}
 
-\section{6. Worked example}\label{6-worked-example}
+\section{6. Worked example}\label{worked-example}
 
-The environment is the catalogue\textquotesingle s surrogate project
-(section 3.1): five actions, six metrics. The
+The environment is the catalogue's surrogate project (section 3.1): five
+actions, six metrics. The
 \href{../../scripts/final_equation_example.py}{script} tries every plan
-of six steps, solves the operative form and then tests each claim made
-above. \texttt{make\ final-equation} refreshes the block below;
+of six steps, solves the operative form and then tests the numeric
+claims made above. The logical ones, such as the contradictions in
+section 2, are argued there and not computed.
+\texttt{make\ final-equation} refreshes the block below;
 \texttt{make\ check-final-equation} fails if it is stale or a claim
 stops holding.
 
 Chosen for illustration: \(H = 6\), \(\beta = 0.1\), \(\rho_D = 0.5\),
 \(\chi = 1\), \(u_t = 0.1\), \(C_{\mathrm{explore}} = 0.5\),
 \(\rho = 0.02\), \(\varpi = \Theta = \omega = 0.1\),
-\(\delta_{\mathrm{commit}} = 0.05\), \(q_{\min} = 1\),
-\(\alpha = 0.05\), \(D^{\mathrm{service}} = 0.65\,s_{\mathrm{debt}}\).
-The option value looks one step ahead and uses \(\Phi\), because Eqs. 11
-and 19 as printed define \(\tilde\Phi\) and \(O_t\) through each other.
-The free-energy, audit, Landauer and Kelly parts use small separate
-inputs that do not depend on the plan, so here they add to
-\(\mathcal J\) without influencing the choice. Constraints 3, 4 and 11
-are not exercised: this example has no self-coupling, concept field or
-internal market.
+\(\delta_{\mathrm{commit}} = 0.05\), \(q_{\min} = 1\), \(O_{\min} = 0\)
+(always met, since \(O_t \ge 0\)), \(\alpha = 0.05\),
+\(D^{\mathrm{service}} = 0.65\,s_{\mathrm{debt}}\). The option value
+looks one step ahead and uses \(\Phi\), because Eqs. 11 and 19 as
+printed define \(\tilde\Phi\) and \(O_t\) through each other. The
+free-energy, audit, Landauer and Kelly parts use small separate inputs
+that do not depend on the plan, so here they add to \(\mathcal J\)
+without influencing the choice. The free-energy row uses only the part
+\(T_t D_{\mathrm{KL}}\), with a uniform reference mix, and leaves out
+\(\Delta\mathcal F^{\mathrm{ref}}\). Constraints 3, 4, 5 and 11 are not
+exercised: this example has no self-coupling, concept field, telemetry
+log or internal market.
 
 \subsection{A. The equation solved on the surrogate
-environment}\label{a-the-equation-solved-on-the-surrogate-environment}
+environment}\label{a.-the-equation-solved-on-the-surrogate-environment}
 
 Rates: f* = 0.2000, g* = 0.020136, ι = ρ + g* = 0.040136, γ = 1/(1 + ι)
 = 0.961413. Start: s₀ = (1.0, 5.0, 2.0, 1.0, 0.5, 0.2), Φ(s₀) = 6.0690,
@@ -481,10 +534,45 @@ Of 5\^{}6 = 15625 plans, 12095 are admissible. The maximiser is
 → SHIP\_CORE}.
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llllllllllll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0357}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1786}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0952}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0833}}@{}}
 \toprule\noalign{}
-t & action & cap & res & qual & vel & reach & debt & Φ̃ after & r & Δr &
-D\_dev \\
+\begin{minipage}[b]{\linewidth}\raggedright
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+action
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+cap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+res
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+qual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+vel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+reach
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+debt
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Φ̃ after
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Δr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D\_dev
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -530,7 +618,7 @@ audit −ω (ln W)⁺ & +0.0000 \\
   and has no admissible action left after step 4.
 \item
   The maximiser is time-consistent: D\_dev = 0 at every step, as
-  Bellman\textquotesingle s principle demands.
+  Bellman's principle demands.
 \item
   Pointwise constraints hold: Φ̃ \textgreater{} 0, quality ≥ 1, debt at
   most 1.4 \% of its cliff.
@@ -550,7 +638,7 @@ audit −ω (ln W)⁺ & +0.0000 \\
 \end{itemize}
 
 \subsection{B. The v1--v7 core: where a repair was
-needed}\label{b-the-v1v7-core-where-a-repair-was-needed}
+needed}\label{b.-the-v1v7-core-where-a-repair-was-needed}
 
 \begin{itemize}
 \tightlist
@@ -588,7 +676,7 @@ needed}\label{b-the-v1v7-core-where-a-repair-was-needed}
   its expected value in 4.60 \%.
 \end{itemize}
 
-\subsection{C. The v8--v12 layers}\label{c-the-v8v12-layers}
+\subsection{C. The v8--v12 layers}\label{c.-the-v8v12-layers}
 
 \begin{itemize}
 \tightlist
@@ -612,9 +700,8 @@ needed}\label{b-the-v1v7-core-where-a-repair-was-needed}
   the primes below 2²² gives a slope of 0.724, and no subset of a line
   can exceed 1.
 \item
-  Eq. 199: the printed implication differs from
-  Łukasiewicz\textquotesingle s at U → F (printed F, Łukasiewicz U); it
-  is Gödel\textquotesingle s implication.
+  Eq. 199: the printed implication differs from Łukasiewicz's at U → F
+  (printed F, Łukasiewicz U); it is Gödel's implication.
 \item
   Eq. 199: ¬(A → B) = A ∧ ¬B fails at A = B = U: left F, right U.
 \item
@@ -625,18 +712,34 @@ needed}\label{b-the-v1v7-core-where-a-repair-was-needed}
 This shows that the equation can be evaluated and solved, not that it
 steers real projects well.
 
-\section{7. Changelog v5 → v12}\label{7-changelog-v5--v12}
+\section{7. Changelog v5 → v12}\label{changelog-v5-v12}
 
 From v6 on each version keeps the earlier equations and appends a part.
-A text comparison of the files confirms it: from v7 to v12 only the
-title and subtitle change besides the appended part. Corrections are
-therefore made by later equations, not by edits. "Why" is the
-catalogue\textquotesingle s own reason.
+A text comparison of the files confirms it: from v6 to v7 the front
+matter and the conclusion are updated and Part VII is added; from v7 to
+v12 only the title and subtitle change besides the appended part.
+Corrections are therefore made by later equations, not by edits. ``Why''
+is the catalogue's own reason.
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lllll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2917}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2083}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
-Version & Eqs. & Added & Why & Assessment \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Eqs.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Added
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Assessment
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -657,7 +760,7 @@ layer, halting oracle & a carrier for computation and complexity &
 mostly uncomputable; Eq. 129 inherits 11 of the 12 v7 conditions: it
 loses time consistency and turns market coherence into quantum
 coherence \\
-v9.0 & 131--152 & mathematical and cryptographic "ruptures" as state,
+v9.0 & 131--152 & mathematical and cryptographic ``ruptures'' as state,
 narration levels L0--L5 & record what broke; refuse to close (C20) &
 news items, reported by the catalogue and not checked here \\
 v10.0 & 153--160 & narration topos, duality, no terminal object & prove
@@ -690,8 +793,8 @@ subtitle.
   2004); only the formula is wrong.
 \item
   Eq. 126: convergence follows if \(\mathcal V\) shrinks at every step,
-  but that premise is assumed, not shown. "Failure has measure zero" is
-  not established.
+  but that premise is assumed, not shown. ``Failure has measure zero''
+  is not established.
 \item
   Eq. 188: the well-ordering of volumes holds for finite-volume
   hyperbolic 3-manifolds; the set defined there has infinite volume.
@@ -704,11 +807,10 @@ subtitle.
   sets. The cited estimates may measure something else, such as a
   derived signal; the source was not checked.
 \item
-  Eq. 199: the implication is Gödel\textquotesingle s, not
-  Łukasiewicz\textquotesingle s.
+  Eq. 199: the implication is Gödel's, not Łukasiewicz's.
 \end{itemize}
 
-\section{8. Open problems}\label{8-open-problems}
+\section{8. Open problems}\label{open-problems}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -721,9 +823,9 @@ subtitle.
   \textbf{Estimating \(L\)} for a learning controller, without which
   constraint 3 cannot be checked.
 \item
-  \textbf{Discounting.} \(\rho + g^\ast\) is Ramsey\textquotesingle s
-  rate for goods. Log growth is already utility, whose rate would be
-  \(\rho\) alone. Using the sum for both may count growth twice.
+  \textbf{Discounting.} \(\rho + g^\ast\) is Ramsey's rate for goods.
+  Log growth is already utility, whose rate would be \(\rho\) alone.
+  Using the sum for both may count growth twice.
 \item
   \textbf{Units.} The Landauer constraint compares a resource with nats
   times temperature. A conversion rate is missing.
@@ -744,13 +846,13 @@ subtitle.
   been reproduced here. The example uses the same surrogate and is no
   substitute for a test on real work.
 \item
-  \textbf{Openness.} Is there a consistent structure for "no last
-  version"? A preorder without greatest and least elements would do; a
+  \textbf{Openness.} Is there a consistent structure for ``no last
+  version''? A preorder without greatest and least elements would do; a
   topos cannot.
 \end{enumerate}
 
 Related: \href{../../Cybernetics/equations/README.md}{equations with
-code and tests}, which covers 21 of the catalogue\textquotesingle s
-equations and found the gaps in Eqs. 28, 90 and 95.
+code and tests}, which covers 21 of the catalogue's equations and found
+the gaps in Eqs. 28, 90 and 95.
 
 \end{document}

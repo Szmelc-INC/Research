@@ -194,7 +194,7 @@ def part_a() -> list[str]:
     out += [f"Of {len(ACTIONS)}^{H} = {len(ACTIONS) ** H} plans, {admissible_plans} are admissible. The maximiser is "
             f"**{names(plan)}**.", "",
             "| t | action | cap | res | qual | vel | reach | debt | Φ̃ after | r | Δr | D_dev |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            "|" + "|".join("-" * n for n in (3, 15, 6, 6, 6, 6, 7, 6, 7, 7, 8, 7)) + "|"]
     for w in rows:
         out.append(f"| {w['t']} | {ACTIONS[w['a']]} | " + " | ".join(f"{x:.3f}" for x in w["s"])
                    + f" | {extended_potential(w['s']):.3f} | {w['r']:.4f} | "
@@ -253,8 +253,7 @@ def part_a() -> list[str]:
     out.append(claim(f"Growth beats friction at the end state: η = {eta:.3f} > 1.", eta > 1))
     _, printed = Planner(gamma, iota, "printed").solve(S0)
     out.append(claim(f"The printed core (λr² instead of λΔr) picks "
-                     + ("the same plan here; the two forms differ under risk, see B." if printed == plan
-                        else f"another plan: {names(printed)}."), True))
+                     f"another plan: {names(printed)}.", printed != plan))
     return out + [""]
 
 

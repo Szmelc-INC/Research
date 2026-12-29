@@ -11,8 +11,8 @@ check: ## Verify index, manifests, symlinks and duplicates (merge gate)
 
 final-equation: ## Refresh the results in FINAL-EQUATION.md, the .tex built from it and their manifest rows (numpy, pandoc)
 	$(PY) scripts/final_equation_example.py --write
-	pandoc $(FE).md -s -f gfm+tex_math_dollars -t latex --shift-heading-level-by=-1 -V documentclass=article \
-	  -V geometry:margin=2cm,a4paper -V fontsize=10pt -V mainfont="DejaVu Serif" -V colorlinks=true -o $(FE).tex
+	sed -e 's/[$$]`/$$/g; s/`[$$]/$$/g; s/```math/$$$$/; s/```/$$$$/' $(FE).md | pandoc -s -f markdown -t latex --shift-heading-level-by=-1 \
+	  -V geometry:margin=2cm,a4paper -V fontsize=9pt -V documentclass=extarticle -V mainfont="DejaVu Serif" -V colorlinks=true -o $(FE).tex
 	$(PY) scripts/final_equation_example.py --manifest
 
 check-final-equation: ## Recompute the example and every claim, compare with FINAL-EQUATION.md (numpy)
