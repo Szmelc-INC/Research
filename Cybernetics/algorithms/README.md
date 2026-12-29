@@ -15,6 +15,7 @@ The Python package `cybernetics` (Python ≥ 3.10, numpy). Each module is one me
 | [`hierarchy`](cybernetics/hierarchy.py) | Exact stability and small-gain checks for loops that tune loops |
 | [`final_equation`](cybernetics/final_equation.py) | The computable part of the Final Equation catalogue |
 | [`budget`](cybernetics/budget.py) | Budget planner and guard of the autopilot, with a closed-loop simulation |
+| [`regulator`](cybernetics/regulator.py) | Pace regulator of the autopilot: a worker cap that follows the measured burn |
 | [`forecast`](cybernetics/forecast.py) | Watch a flow, forecast it with uncertainty: EWMA, Bayes, Kalman, HMM, particle filter, quantile regression, conformal loop |
 | [`forecast_usage`](cybernetics/forecast_usage.py) | Scores that ladder on real series and in the budget loop |
 | [`rapid`](cybernetics/rapid.py) | RAPID task ordering and its benchmark |

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .forecast import negative_binomial_quantiles
+from .regulator import PaceRegulator
 
 
 @dataclass(frozen=True)
@@ -134,22 +135,25 @@ class BurnForecast:
 
 def simulate(burn: Callable[[float], float], hours: float = 168.0, u7: float = 0.0, c: Consts | None = None,
              work: Callable[[float], bool] = lambda t: True,
-             cap: BurnForecast | None = None) -> list[tuple[float, float, float, int]]:
+             cap: BurnForecast | None = None,
+             regulator: PaceRegulator | None = None) -> list[tuple[float, float, float, int]]:
     """Closed loop: every ``check`` minutes the planner resizes the pool, which then burns allowance.
 
     ``burn(t)`` is the true 5h burn per agent and minute at hour t; the planner only knows ``c.b5``.
     ``work(t)`` says whether anybody runs agents at hour t. ``cap`` replaces the
-    constant-burn cap by a learning one. Rows: (hour, u5, u7, agents).
+    constant-burn cap by a learning one. ``regulator`` limits the pool on top, as in the autopilot; a lower cap stops
+    workers at once, while the real one waits until they finish. Rows: (hour, u5, u7, agents).
     """
     c = c or Consts()
-    rows, u5, steps = [], 0.0, round(hours * 60 / c.check)
+    rows, u5, n, steps = [], 0.0, 0, round(hours * 60 / c.check)
     for k in range(steps):
         minute = k * c.check
         t = minute / 60
         if minute % 300 == 0:
             u5 = 0.0
         n5 = cap.agents(u5, c.check) if cap else None
-        n = plan(u5, 300 - minute % 300, u7, hours - t, c, n5=n5).agents if work(t) else 0
+        limit = regulator.cap(minute, u5, 300 - minute % 300, u7, hours - t, n) if regulator else c.nmax
+        n = min(limit, plan(u5, 300 - minute % 300, u7, hours - t, c, n5=n5).agents) if work(t) else 0
         rows.append((t, u5, u7, n))
         spent = min(n * burn(t) * c.check, 1 - u5, (1 - u7) / c.ratio)
         if cap:

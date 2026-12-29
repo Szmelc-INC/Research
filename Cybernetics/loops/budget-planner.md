@@ -29,7 +29,8 @@ autopilot runs at most the smaller of the two numbers.
   ([`budget.simulate`](../algorithms/cybernetics/budget.py), steady work) it runs 1–3 agents until the 5h cutoffs stop them, and
   90 % of the week is gone after 26 hours; with the ratio at 0.1 it is 52 hours. The knob that could pace is *when*
   agents run (duty), which the formula treats as a constant. Real workers also wait and finish, so this is an upper bound
-  on the speed, not a forecast.
+  on the speed, not a forecast. The [pace regulator](pace-regulator.md) can stop all workers and stretches the 26 hours to 75,
+  which is still far from seven days.
 - **The burn constant drifts.** If agents really burn three times the estimate, the cap fails and u₅ hits 1 (simulated).
   Recalibrating the constant from measured burn is a slower loop, and today a person runs it. In simulation a learned
   forecast in its place cuts the overshoot ([note](../notes/forecasting.md)). The planner already computes that

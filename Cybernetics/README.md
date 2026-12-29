@@ -20,7 +20,8 @@ tested algorithms, and a catalogue of real loops.
   environment changes (200 seeds). The same system without the second loop cannot, by construction.
   [Paper, §7.1](theory/applied-cybernetics/applied-cybernetics.md)
 - **The budget planner cannot pace a week by counting agents.** In simulation with the default constants, steady work
-  spends 90 % of the weekly allowance in 26 hours. [Loop card](loops/budget-planner.md)
+  spends 90 % of the weekly allowance in 26 hours. The later pace regulator
+  moves that to 75 hours, and a fixed target per window to 150. [Loop card](loops/pace-regulator.md)
 - **Three Final Equation claims do not hold as stated:** the contraction bound (Eq. 28), λ_L = ln ρ(M_t) for changing
   matrices (Eq. 95), and the upper phase boundary, whose debt coupling is asserted but not given (Eq. 95). [Equations with status "gap"](equations/README.md)
 - **The best forecaster on past data was not the best on new data.** A hidden Markov model led on development data; on 8
