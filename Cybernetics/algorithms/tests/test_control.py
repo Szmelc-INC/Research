@@ -24,6 +24,21 @@ def test_controller_respects_saturation():
     assert np.abs(u).max() <= pid.U_MAX
 
 
+def test_anti_windup_limits_overshoot_after_saturation():
+    # u_max = 0.6 barely holds the setpoint (0.5 needed), so the loop saturates for seconds and the integral winds up
+    over = {}
+    for on in (True, False):
+        t, y, u = pid.simulate_pid(2.0, 0.5, 0.0, u_max=0.6, anti_windup=on)
+        assert (np.abs(u[t < 5]) >= 0.6).mean() > 0.5          # the case really saturates
+        over[on] = pid.step_metrics(t, y)["overshoot_pct"]
+    assert over[True] < 0.5 * over[False]
+
+
+def test_derivative_lowers_overshoot():
+    pi, pid_ = (pid.step_metrics(*pid.simulate_pid(2.0, 0.5, kd)[:2])["overshoot_pct"] for kd in (0.0, 1.0))
+    assert 0 < pid_ < 0.8 * pi
+
+
 def test_critical_gain_separates_decay_from_growth():
     ku, w = deadtime.critical_gain(pid.TAU, pid.K_PLANT, 1.0)
     assert w * 1.0 + math.atan(w * pid.TAU) == pytest.approx(math.pi)

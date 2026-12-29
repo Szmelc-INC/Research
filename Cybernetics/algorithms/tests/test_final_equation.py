@@ -105,6 +105,17 @@ def test_temperature_loop_reaches_the_entropy_target():
         assert fe.regulate_temperature(payoff, target)[1] == pytest.approx(target, abs=1e-6)
 
 
+def test_temperature_loop_refuses_what_it_cannot_reach():
+    payoff = np.array([1.0, 0.5, 0.2, 0.0])
+    for target in (2.0, math.log(4), 0.0, -1.0, math.nan):
+        with pytest.raises(ValueError):
+            fe.regulate_temperature(payoff, target)
+    with pytest.raises(ValueError):                             # two tied best payoffs: entropy never falls below ln 2
+        fe.regulate_temperature(np.array([1.0, 1.0, 0.0]), 0.5)
+    with pytest.raises(ArithmeticError):
+        fe.regulate_temperature(payoff, 0.7, steps=3)
+
+
 def test_entropy_production_is_nonnegative_and_fluctuates_to_one():
     for _ in range(50):
         f, r = RNG.dirichlet(np.ones(5)), RNG.dirichlet(np.ones(5))

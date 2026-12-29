@@ -114,6 +114,13 @@ def rare_modes_survival(p, seeds, k=100, n=1000, generations=NGEN_RARE,
     return surv
 
 
+def survival_ceiling(k=100, n=1000, rare_frac=0.2, s=1.0):
+    """Expected share of rare modes in one batch of n REAL samples. Survival counts the modes of the last
+    batch, so even p = 1 cannot score higher: some rare modes are simply not drawn."""
+    rare = zipf_weights(k, s)[int(round(k * (1 - rare_frac))):]
+    return statistics.mean(1 - (1 - w) ** n for w in rare)
+
+
 def run_rare_modes(p_values, seeds, **kw):
     out = {}
     for p in p_values:
@@ -227,13 +234,10 @@ class TrigramModel:
         return tot / cnt if cnt else float("nan")
 
 
-def trigram_diversity(text, order=2):
-    """Fraction of distinct n-grams among positions (a crude diversity proxy)."""
-    if len(text) <= order:
-        return 1.0
-    grams = {text[i:i + order] for i in range(len(text) - order + 1)}
-    return len(grams) / (len(text) - order + 1)
-
+def distinct_share(text, n=2):
+    """Distinct character n-grams per position. It falls with the length of the text, so compare equal lengths only."""
+    grams = [text[i:i + n] for i in range(len(text) - n + 1)]
+    return len(set(grams)) / len(grams)
 
 
 def run_ngram(p_values, seeds, gens=NGEN_NGRAM, train_len=TRAIN_LEN,
@@ -265,58 +269,77 @@ def run_ngram(p_values, seeds, gens=NGEN_NGRAM, train_len=TRAIN_LEN,
     return out
 
 
-def run_controller(seeds, gens=20, p0=0.05, target_div=0.30, gain=0.1,
+def run_controller(seeds, gens=20, p0=0.05, target=0.45, gain=1.0,
                    train_len=TRAIN_LEN, corpus=CORPUS, holdout=HOLDOUT):
-    """Adapt p each generation from the trigram diversity of the last synthetic text:
-    p <- clamp(p + gain * (target_div - div), 0, 1). Fresh model each generation."""
+    """Adapt p each generation from the distinct-bigram share of the last synthetic text:
+    p <- clamp(p + gain * (share - target), 0, 1). Fresh model each generation.
+
+    The share RISES when the model collapses (its text turns into noise), so a share above the target must
+    raise p. The scored sample always has `train_len` characters; only its first (1 - p) part is trained on."""
     alphabet = sorted(set(corpus) | set(holdout))
-    ce_final, p_track = [], []
+    ce_final, p_track, share_track = [], [], []
     for seed in seeds:
         rng = random.Random(seed)
         p = p0
         m = TrigramModel(alphabet)
         m.train(corpus[:train_len])
-        ps = [p]
+        ps, shares = [p], []
         for _ in range(gens):
             real_part = int(round(p * train_len))
-            syn_part = train_len - real_part
-            syn = m.generate(rng, syn_part) if syn_part > 0 else ""
-            div = trigram_diversity(syn) if syn else 1.0
+            syn = m.generate(rng, train_len)
+            share = distinct_share(syn)
             m = TrigramModel(alphabet)
-            m.train(corpus[:real_part] + syn)
-            p = min(1.0, max(0.0, p + gain * (target_div - div)))
+            m.train(corpus[:real_part] + syn[:train_len - real_part])
+            p = min(1.0, max(0.0, p + gain * (share - target)))
             ps.append(p)
+            shares.append(share)
         ce_final.append(m.cross_entropy_bits(holdout))
         p_track.append(ps)
+        share_track.append(shares)
     return {
         "ce_final_mean": statistics.mean(ce_final),
         "ce_final_std": statistics.stdev(ce_final) if len(ce_final) > 1 else 0.0,
         "per_seed_final": ce_final,
+        "p_second_half_mean": statistics.mean(p for ps in p_track for p in ps[gens // 2:gens]),
         "p_track": p_track,
+        "share_track": share_track,
     }
 
 
 def main():
     import json
-    import os
     import time
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
     t0 = time.time()
     rare_seeds = range(1001, 1021)
     ng_seeds = range(2001, 2007)
-    rare = run_rare_modes([0.0, 0.05, 0.1, 0.2, 0.5, 1.0], rare_seeds)
-    ng = run_ngram([0.0, 0.1, 0.5, 1.0], ng_seeds)
-    ctl = run_controller(ng_seeds)
-    res = {"rare": {str(k): v for k, v in rare.items()},
+    with ProcessPoolExecutor(4) as pool:             # every run has its own seed: the order does not matter
+        jobs = [pool.submit(run_controller, ng_seeds),
+                pool.submit(run_ngram, [0.0], ng_seeds, gens=20), pool.submit(run_ngram, [0.5], ng_seeds, gens=20),
+                *(pool.submit(run_ngram, [p], ng_seeds) for p in (0.0, 0.1, 0.5, 1.0))]
+        rare = run_rare_modes([0.0, 0.05, 0.1, 0.2, 0.5, 1.0], rare_seeds)
+        ctl, const0, const5, *parts = (j.result() for j in jobs)
+    ng = {p: r for part in parts for p, r in part.items()}
+    const = const0 | const5
+    ceiling = survival_ceiling()
+    for r in rare.values():
+        r["of_ceiling"] = r["sim_mean"] / ceiling
+    res = {"rare_ceiling": ceiling, "rare": {str(k): v for k, v in rare.items()},
            "ngram": {str(k): v for k, v in ng.items()},
-           "controller": ctl, "wall_s": round(time.time() - t0, 1)}
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "collapse_rare_ngram.json"), "w") as f:
-        json.dump(res, f, indent=2)
+           "controller": ctl, "constant_20_generations": {str(k): v for k, v in const.items()}}
+    out = Path(__file__).resolve().parent / "results" / "collapse_rare_ngram.json"
+    out.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    print(f"rare ceiling={ceiling:.3f}")
     for p, r in rare.items():
-        print(f"rare p={p:.2f} survival={r['sim_mean']:.3f}+-{r['sim_std']:.3f}")
-    for p, r in ng.items():
-        print(f"ngram p={p:.2f} ce0={r['ce0_mean']:.3f} ce_final={r['ce_final_mean']:.3f}+-{r['ce_final_std']:.3f}")
-    print(f"controller ce_final={ctl['ce_final_mean']:.3f}+-{ctl['ce_final_std']:.3f}")
+        print(f"rare p={p:.2f} survival={r['sim_mean']:.3f}+-{r['sim_std']:.3f} of ceiling={r['of_ceiling']:.3f}")
+    for name, runs in (("ngram", ng), ("20 generations", const)):
+        for p, r in runs.items():
+            print(f"{name} p={p:.2f} ce0={r['ce0_mean']:.3f} "
+                  f"ce_final={r['ce_final_mean']:.3f}+-{r['ce_final_std']:.3f}")
+    print(f"controller ce_final={ctl['ce_final_mean']:.3f}+-{ctl['ce_final_std']:.3f} "
+          f"late p={ctl['p_second_half_mean']:.3f}")
+    print(f"wrote {out} in {time.time() - t0:.0f} s")
 
 
 if __name__ == "__main__":

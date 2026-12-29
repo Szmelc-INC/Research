@@ -270,7 +270,8 @@ EQUATIONS = [
     Equation("fe-gibbs", FINAL, "Temperature as a regulated variable",
              r"\pi(r) = \frac{e^{\varepsilon_r / T}}{Z}, \quad \lambda_{t+1} = \lambda_t\, e^{\eta (H(\pi_t) - \bar H)}, "
              r"\quad T = 1 / \lambda",
-             "A feedback loop that holds the exploration level. Replaces Eq. 73.",
+             "A feedback loop that holds the exploration level. The target must lie strictly between ln m (m = number of tied "
+             "best payoffs) and ln n: a setpoint outside the reachable range drives T to 0 or infinity. Replaces Eq. 73.",
              "final_equation:regulate_temperature", "test_final_equation.py::test_temperature_loop_reaches_the_entropy_target",
              _gibbs, fe=(73, 86), status="corrected"),
     Equation("fe-entropy-production", FINAL, "Entropy production and its fluctuation relation",

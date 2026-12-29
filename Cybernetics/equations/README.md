@@ -328,7 +328,7 @@ $$
 \pi(r) = \frac{e^{\varepsilon_r / T}}{Z}, \quad \lambda_{t+1} = \lambda_t\, e^{\eta (H(\pi_t) - \bar H)}, \quad T = 1 / \lambda
 $$
 
-A feedback loop that holds the exploration level. Replaces Eq. 73.
+A feedback loop that holds the exploration level. The target must lie strictly between ln m (m = number of tied best payoffs) and ln n: a setpoint outside the reachable range drives T to 0 or infinity. Replaces Eq. 73.
 
 - **Worked number:** payoffs (1, 0.5, 0.2, 0), target 1 nat: T = 0.4229, entropy 1.0000
 - **Code:** [`final_equation.regulate_temperature`](../algorithms/cybernetics/final_equation.py) · **Test:** [`test_temperature_loop_reaches_the_entropy_target`](../algorithms/tests/test_final_equation.py)

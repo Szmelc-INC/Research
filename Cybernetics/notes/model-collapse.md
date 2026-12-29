@@ -59,8 +59,9 @@ real data the late mean is carried by a few rare chains; its standard error is u
 p = 0 only up to generation n.
 
 **Limits.** One Gaussian with two parameters, unbiased sampling, and real data that is fresh in every generation.
-A Gaussian has no rare modes, so this says nothing yet about how many real samples keep the tails of a richer
+A Gaussian has no rare modes, so this model says nothing about the tails of a richer
 distribution.
 
-**Next.** Rare modes (mixture or Zipf, share still present after 20 generations), then a character n-gram model scored
-on held-out real text.
+**Rare modes** are the subject of [part 2](model-collapse-rare-ngram.md): with 100 Zipf modes and 1000 samples per
+generation, 20 % real data keeps about 83 % of the rare modes that a batch of purely real data shows, and none keeps
+about 18 %. It also scores a character trigram model on held-out real text.

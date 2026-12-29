@@ -133,11 +133,21 @@ def nats(p: np.ndarray) -> float:
 
 
 def regulate_temperature(payoff: np.ndarray, target: float, rate: float = 0.5, steps: int = 500) -> tuple[float, float]:
-    """Eq. 86, the dual loop: lambda <- lambda exp(rate (H - target)). Returns temperature and entropy."""
+    """Eq. 86, the dual loop: lambda <- lambda exp(rate (H - target)). Returns temperature and entropy.
+
+    Entropy runs from ln(number of tied best payoffs) at T = 0 to ln n at infinite T; a target outside is refused.
+    """
+    payoff = np.asarray(payoff, dtype=float)
+    low, high = math.log((payoff == payoff.max()).sum()), math.log(len(payoff))
+    if not low < target < high:
+        raise ValueError(f"entropy target {target} is outside the reachable range ({low:.4f}, {high:.4f})")
     lam = 1.0
     for _ in range(steps):
         lam *= math.exp(rate * (nats(gibbs(payoff, 1 / lam)) - target))
-    return 1 / lam, nats(gibbs(payoff, 1 / lam))
+    entropy = nats(gibbs(payoff, 1 / lam))
+    if not abs(entropy - target) <= 1e-6:
+        raise ArithmeticError(f"no convergence after {steps} steps: entropy {entropy}, target {target}")
+    return 1 / lam, entropy
 
 
 def entropy_production(forward: np.ndarray, reverse: np.ndarray) -> tuple[float, float]:
