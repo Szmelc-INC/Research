@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OPTS = dict(num_ctx=8192, num_predict=1200, temperature=0.7, top_p=0.9)
-EXP_OPTS = {"E3": dict(num_predict=5000)}  # hard tasks need room to work; E1/E2 keep the published limit
+EXP_OPTS = {"E3": dict(num_ctx=16384, num_predict=10000)}  # hard tasks need room to work; E1/E2 keep the published limit
 
 
 def norm(s):
@@ -61,12 +61,17 @@ def grade(t, variant, outs):
             return float(bool(n) and float(n[-1]) == int(want)), float(text == str(want))
         return float(want in text), float(text == want)
     if g == "records":
-        m = re.search(r"\[.*\]", text, re.S)
+        tail = re.split(r"ANSWER\W*?:", text)[-1]  # the working may hold brackets and draft arrays too
         try:
-            ok = bool(m) and json.dumps(json.loads(m[0]), sort_keys=True) == json.dumps(want, sort_keys=True)
+            got, end = json.JSONDecoder().raw_decode(tail[tail.index("["):])
         except ValueError:
-            ok = False
-        return float(ok), float(ok and m[0] == text)
+            return 0.0, 0.0
+        dump = lambda x: json.dumps(x, sort_keys=True)
+        exact = dump(got) == dump(want)
+        for r in got:  # added seconds are the right time in the wrong form
+            if isinstance(r, dict) and isinstance(r.get("at"), str):
+                r["at"] = re.sub(r"(T\d\d:\d\d):00$", r"\1", r["at"])
+        return float(dump(got) == dump(want)), float(exact and "ANSWER:" in text and tail.strip()[end:] == "" and tail.strip()[0] == "[")
     if g == "bullets":
         lines = [l for l in text.splitlines() if l.strip()]
         ok = len(lines) == 3 and all(l.startswith("- ") and len(l[2:].split()) <= 8 for l in lines)
@@ -188,7 +193,11 @@ def selftest(a):
             elif g == "json":
                 good, evil = [json.dumps(dict(host=w[0], port=int(w[1]), proto=w[2]))], ['{"host": "zzz"}']
             elif g == "records":
-                good, evil = [json.dumps(w)], [json.dumps(w[::-1])]
+                good, evil = [f"Sorted [by date]: [1, 2]\nANSWER: {json.dumps(w)}"], [f"{json.dumps(w)}\nANSWER: {json.dumps(w[::-1])}"]
+                loose = json.dumps([dict(x, at=x["at"] + ":00") for x in w])
+                if grade(t, v, [f"ANSWER: {loose}"]) != (1.0, 0.0) or grade(t, v, [f"ANSWER:\n```json\n{json.dumps(w, indent=1)}\n```"]) != (1.0, 0.0):
+                    bad += 1
+                    print("FAIL loose form", t["id"])
             elif g == "bare":
                 good, evil = [str(w)], [wrong]
             else:

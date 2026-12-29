@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate tasks.jsonl. Every answer is computed, never typed in. Fixed seeds, so the set is reproducible.
 
-  make_tasks.py [E3_SEED [OUT.jsonl]]    another seed and file for pilots, so tuning never sees the published E3 tasks
+  make_tasks.py [E3_SEED [OUT.jsonl [LEVEL]]]    another seed and file for pilots, so tuning never sees the published E3 tasks
 """
 import contextlib, io, itertools, json, random, sys
 from datetime import datetime, timedelta
@@ -160,6 +160,8 @@ for i in range(12):
 # --- E3: hard tasks that compare models; one prompt each, working allowed ---------------------------
 H = random.Random(int(sys.argv[1]) if len(sys.argv) > 1 else 3380)
 WORK = "\nWork it out step by step." + END
+LEVEL = int(sys.argv[3]) if len(sys.argv) > 3 else 1  # difficulty picked by pilots on other seeds
+STEPS, BOXES, ROWS, HITS, BEFORE, NOTES = [(35, 6, 90, (5, 9), .5, 8), (50, 7, 140, (8, 13), .15, 12)][LEVEL]
 
 
 def trace_hard():
@@ -176,14 +178,14 @@ def trace_hard():
 
 def state():
     things = H.sample("key coin ring stamp bolt chip dice pearl".split(), 8)
-    where = {t: H.randint(1, 5) for t in things}
+    where = {t: H.randint(1, BOXES) for t in things}
     lines = [f"The {t} starts in box {b}." for t, b in where.items()]
-    for _ in range(22):
-        a, b = H.sample(range(1, 6), 2)
-        kind = H.choice("move move swap pour".split())
+    for _ in range(STEPS):
+        a, b = H.sample(range(1, BOXES + 1), 2)
+        kind = H.choice("move move move move swap swap swap pour".split())  # pours merge boxes, which makes it easier
         if kind == "move":
             t = H.choice(things)
-            b = H.choice([x for x in range(1, 6) if x != where[t]])
+            b = H.choice([x for x in range(1, BOXES + 1) if x != where[t]])
             lines.append(f"Move the {t} to box {b}.")
             where[t] = b
         elif kind == "swap":
@@ -201,26 +203,27 @@ def join():
     while True:
         team = {n: H.choice(["red", "blue", "green"]) for n in NAMES}
         rows = [(f"r{H.randint(1000, 9999)}", H.choice(SVC), H.choice(NAMES), H.randint(20, 990), H.choice([200, 200, 200, 404, 500]))
-                for _ in range(45)]
-        svc, col, lim = H.sample(SVC, 2), H.choice(["red", "blue", "green"]), H.randint(150, 400)
-        hit = [r for r in rows if r[1] in svc and team[r[2]] == col and r[3] > lim and r[4] == 200]
-        if 3 <= len(hit) <= 6:
+                for _ in range(ROWS)]
+        zone = {s: H.choice(["north", "south"]) for s in SVC}
+        side, col, lim = H.choice(["north", "south"]), H.choice(["red", "blue", "green"]), H.randint(150, 400)
+        hit = [r for r in rows if zone[r[1]] == side and team[r[2]] == col and r[3] > lim and r[4] == 200]
+        if HITS[0] <= len(hit) <= HITS[1]:
             break
     txt = "\n".join(f"{a} svc={b} user={c} ms={d} status={e}" for a, b, c, d, e in rows)
-    return (f"Teams: {', '.join(f'{n}={t}' for n, t in team.items())}.\n\n{txt}\n\nAdd up the ms of all requests with status 200 that took "
-            f"more than {lim} ms, went to the service {svc[0]} or {svc[1]}, and came from a user of the {col} team.{WORK}",
+    return (f"Teams: {', '.join(f'{n}={t}' for n, t in team.items())}.\nZones: {', '.join(f'{s}={z}' for s, z in zone.items())}.\n\n{txt}\n\nAdd up the ms of all requests with status 200 that took "
+            f"more than {lim} ms, went to a service in the {side} zone, and came from a user of the {col} team.{WORK}",
             sum(r[3] for r in hit), "answer")
 
 
 def clues():
-    people = H.sample(NAMES, 7)
+    people = H.sample(NAMES, 8)
     order = people[:]
     H.shuffle(order)
     pos = {p: k for k, p in enumerate(order)}
     pool = []
     for a, b in itertools.permutations(people, 2):
         gap = pos[b] - pos[a]
-        if gap > 0:
+        if gap > 0 and H.random() < BEFORE:
             pool.append((f"{a} finished somewhere before {b}.", lambda p, a=a, b=b: p[a] < p[b]))
         if abs(gap) == 1 and a < b:
             pool.append((f"{a} and {b} finished next to each other.", lambda p, a=a, b=b: abs(p[a] - p[b]) == 1))
@@ -228,8 +231,8 @@ def clues():
             pool.append((f"Exactly {gap - 1} {'person' if gap == 2 else 'people'} finished between {a} and {b}.",
                          lambda p, a=a, b=b, g=gap: abs(p[a] - p[b]) == g))
     for a in people:
-        if pos[a] not in (0, 6):
-            pool.append((f"{a} was neither first nor last.", lambda p, a=a: p[a] not in (0, 6)))
+        if pos[a] not in (0, 7):
+            pool.append((f"{a} was neither first nor last.", lambda p, a=a: p[a] not in (0, 7)))
     H.shuffle(pool)
     perms = [{p: k for k, p in enumerate(o)} for o in itertools.permutations(people)]
     used, left = [], perms
@@ -240,18 +243,20 @@ def clues():
             left = keep
         if len(left) == 1:
             break
+    else:
+        return clues()  # these clues leave more than one order
     for c in used[:]:  # drop clues that the others already imply
         rest = [x for x in used if x is not c]
         if sum(all(ok(p) for _, ok in rest) for p in perms) == 1:
             used = rest
     assert [p for p in perms if all(ok(p) for _, ok in used)] == [pos]
-    return (f"Seven people ran a race, with no ties: {', '.join(sorted(people))}.\n" + "\n".join(t for t, _ in used)
+    return (f"Eight people ran a race, with no ties: {', '.join(sorted(people))}.\n" + "\n".join(t for t, _ in used)
             + f"\n\nGive the finishing order from first to last, names separated by commas.{WORK}", ",".join(order), "answer")
 
 
 def records():
     want, notes = [], []
-    for _ in range(6):
+    for _ in range(NOTES):
         d = datetime(2026, H.randint(1, 12), H.randint(1, 28), H.randint(13, 23), H.randint(0, 59))
         host, gb, prio = f"{H.choice(SVC)}-{H.randint(1, 40)}", H.randint(2, 19), H.choice(["low", "high", None])
         who, done = H.choice(NAMES), H.random() < .5
@@ -259,9 +264,10 @@ def records():
         notes.append(note + (f" ({prio} priority)" if prio else ""))
         want.append((d, dict(host=host, at=f"{d:%Y-%m-%dT%H:%M}", mb=gb * 1024 + 512, done=done, priority=prio, by=who.lower())))
     want = [w for _, w in sorted(want, key=lambda x: x[0], reverse=True)]
-    return ("Notes from 2026:\n" + "\n".join(f"- {n}" for n in notes) + "\n\nReturn a JSON array and nothing else, no code fence: one object per "
+    return ("Notes from 2026:\n" + "\n".join(f"- {n}" for n in notes) + "\n\nTurn them into a JSON array: one object per "
             "note, newest first. Keys: host (string, lower case), at (ISO 8601 with minutes, no seconds or zone), mb (integer, the module "
-            "size in MB, 1 GB = 1024 MB), done (boolean), priority (string, or null if not given), by (string, lower case).", want, "records")
+            "size in MB, 1 GB = 1024 MB), done (boolean), priority (string, or null if not given), by (string, lower case).\n"
+            "Work out the sizes and the order first." + END.replace("<answer>", "<the array on one line, no code fence>"), want, "records")
 
 
 for i in range(12):
