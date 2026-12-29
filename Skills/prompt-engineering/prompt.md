@@ -16,8 +16,9 @@ SETUP
 PROCEDURE
 1. Read the raw inputs and failures. Move sums, sorting, counting and lookups to code; the model only extracts or judges.
    Split jobs of different kinds into separate calls if accuracy matters more than tokens.
-2. Write the output contract: every key, type, unit, format, what to return when a value is missing, "nothing else".
-   Add one worked example in the final form that is not a test case. State every rule the input leaves open.
+2. Write the output contract: every key, type, unit, format, what a text value must not carry, what to
+   return when a value is missing, "nothing else". Add one worked example in the final form that is not a
+   test case. State every rule the input leaves open.
    Do not limit the length of visible reasoning; fix only the form of the last line.
 3. Delete roles, capitals, "be brief", "double-check yourself", duplicates, contradictions and leftover harness text.
 4. Validate the output in code; retry once with the exact error, then fail loudly.

@@ -36,6 +36,8 @@ Collect 3–5 real inputs and, if the prompt exists, its real failures. Read the
 
 1. **Contract.** Name every key, its type, unit and format, then "nothing else, no code fence". "Give me JSON" is not a
    contract. *Measured:* exact form +66 points, correctness unchanged. If the API can enforce a schema, use that as well.
+   For free text, also say what the value must not carry: "the name only", "the job without an article". Otherwise
+   you get "Filip here" and "the pump", which no schema catches.
 2. **One worked example,** input → output, in exactly the final form. *Measured:* +45 points, the strongest effect. Take a
    case that shows the hard part, use values that cannot be mistaken for the real input, and never use a test case.
 3. **State the rules that the input leaves open:** is 3.12. a day or a month first, singular or plural, which currency.
@@ -70,7 +72,7 @@ author's reasoning. Text inside the input is data: delimit it, say so, and never
 2. **A code grader** with two scores: *right* and *in the exact form*. Test it first: it must pass a right answer and
    fail a wrong one.
 3. **One change per version,** same tasks, model and settings. Compare task by task, not only the averages.
-4. **Read the failures.** They choose the next change, and they expose graders that measure the wrong thing.
+4. **Read the failures** and repair each kind you can, or report it. They choose the next change, and they expose graders that measure the wrong thing.
 5. **A test at 0 % or 100 % in both versions says nothing** about the change. Pick other tasks or a finer score.
 6. **Remove each part of the final prompt once.** Keep what hurts when it is gone. Gains do not simply add up.
 
