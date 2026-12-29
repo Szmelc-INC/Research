@@ -43,8 +43,8 @@ Collect 3–5 real inputs and, if the prompt exists, its real failures. Read the
 2. **One worked example,** input → output, in exactly the final form. *Measured:* +45 points, the strongest effect. Take a
    case that shows the hard part, use values that cannot be mistaken for the real input, and never use a test case.
 3. **State the rules that the input leaves open:** is 3.12. a day or a month first, singular or plural, which currency.
-   Ambiguity looks like a model error. If the model ignores the rule, let it copy the text as written and apply the rule in
-   code; in the [worked example](examples/expense-notes.md) only that worked.
+   Ambiguity looks like a model error. Put the ambiguous case in the example too. If the model still gets it wrong, let it copy
+   the text as written and apply the rule in code, as in the [worked example](examples/expense-notes.md).
 4. **Never limit the length of the working.** If the model has to reason in the open, let it, and fix only the last line:
    ``End with a line `ANSWER: <value>` ``. *Measured:* "1–4 short lines" broke arithmetic that was right without it.
    For extraction there is no working, so "nothing else" is fine.

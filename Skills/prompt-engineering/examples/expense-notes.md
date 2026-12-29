@@ -58,12 +58,13 @@ Held-out notes, used once:
 
 ## What the log teaches
 
-- **The arithmetic was the real fault.** With a perfect form, the model still got 0 of 20 totals right. No wording repairs
-  that; one line of code does.
+- **The arithmetic was the real fault.** Replying with JSON only, the model got 0 of 20 totals right. Room for
+  working might help and was not tested; one line of code makes the question moot.
 - **`usable` alone hid two useful steps.** It stayed at 0 % while `fields` went from 0 to 75 to 90 %. A score stuck at
   the floor says nothing about a change, so look for a finer one.
-- **Telling the model the rule failed.** It read `2.08.2025` as 8 February with and without "day.month.year". Copying the
-  date as written and parsing it in code repaired that note.
+- **The rule alone did not repair the one ambiguous date that was left.** The model read `2.08.2025` as 8 February with and
+  without "day.month.year". Copying the date as written and parsing it in code repaired that note. The example in the
+  prompt shows no dotted date; rule plus a dotted example is the cheaper fix to try first, and was not tested here.
 - **Step 6 did not raise the score.** It repaired one note and broke another (`paid_by: "Filip here"`). It was kept because its
   target failure is gone and a parser is predictable, not because the number proves it.
 - **Loud or plain made no difference** to the result. Plain is shorter by 30 tokens.
