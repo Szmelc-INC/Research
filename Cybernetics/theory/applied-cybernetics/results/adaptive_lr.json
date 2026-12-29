@@ -84,7 +84,7 @@
     "fixed-1/L reaches the target (baseline is not vacuous)": true,
     "hd-slow gain settles within 10% of 2/lambda_max(H*)": true,
     "bold-driver gain settles within 10% of 2/lambda_max(H*)": true,
-    "hd-fast (outer loop too fast) misses the target": true,
+    "hd-fast misses the target on this problem": true,
     "bold-driver reaches the target": true,
     "both controllers need fewer iterations than fixed-1/L": true,
     "both controllers within 2x of the oracle step (which needs H*)": true,

@@ -24,30 +24,34 @@ were held out while the ladder was built.
 
 Relative CRPS. "Active" = something flowed in the last 30 minutes and usage is below 0.89, where the planner decides.
 
+<!-- table:forecast-scores -->
 | Rung | Nile | Usage, development | Development, active | Usage, held out | Held out, active |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Persistence: nothing more flows | 11.23 | 1.22 | 1.31 | 1.36 | 1.42 |
 | Climatology | 1 | 1 | 1 | 1 | 1 |
 | EWMA mean and variance | 0.75 | 0.97 | 0.84 | 0.77 | 0.64 |
-| Bayes: gamma-Poisson with forgetting | 0.73 | 0.92 | 0.82 | 0.78 | 0.71 |
-| Kalman, rate drifts | 0.77 | 1.04 | 0.93 | **0.75** | **0.62** |
+| Bayes: gamma-Poisson with forgetting | 0.73 | 0.92 | 0.82 | 0.78 | 0.70 |
+| Kalman, rate drifts | 0.77 | 1.04 | 0.92 | **0.75** | **0.62** |
 | Kalman, rate reverts to its mean | 0.77 | 0.97 | 0.82 | 0.75 | 0.69 |
 | Hidden Markov model, 3 regimes | **0.71** | 0.87 | **0.80** | 0.85 | 0.83 |
 | Particle filter, log rate wanders | 0.78 | 0.90 | 0.82 | 0.91 | 0.89 |
 | Quantile regression | 0.91 | 0.88 | 0.81 | 0.81 | 0.79 |
 | Quantile regression + calibration loop | 0.93 | 0.88 | 0.83 | 0.78 | 0.74 |
 | Hidden Markov model + calibration loop | 0.74 | **0.87** | 0.81 | 0.80 | 0.76 |
+<!-- /table -->
 
 Share of outcomes inside the 80 % interval, held-out usage, all origins:
 
+<!-- table:forecast-cover -->
 | Rung | 5 min | 15 min | 30 min | 60 min | 120 min |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | EWMA | 0.90 | 0.75 | 0.64 | 0.51 | 0.39 |
 | Bayes | 0.95 | 0.88 | 0.89 | 0.84 | 0.77 |
 | Kalman, rate drifts | 0.90 | 0.81 | 0.77 | 0.64 | 0.68 |
 | Hidden Markov model | 0.85 | 0.86 | 0.85 | 0.88 | 0.76 |
 | Quantile regression | 0.85 | 0.84 | 0.83 | 0.69 | 0.45 |
 | Quantile regression + calibration loop | 0.89 | 0.88 | 0.86 | 0.79 | 0.63 |
+<!-- /table -->
 
 ## What it says
 
@@ -71,13 +75,15 @@ The [budget planner](../loops/budget-planner.md) caps the number of agents with 
 under the pause line (0.89). Simulated, with an ample weekly allowance so that only the cap decides, 33 windows (20 seeds for bursts).
 Each cell: share of windows that crossed the line / mean use at the end of a window.
 
+<!-- table:forecast-loop -->
 | True burn | Constant | Learned mean | Learned 95 % quantile | Quantile + calibration loop |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | As estimated | 0.00 / 0.84 | 0.00 / 0.84 | 0.00 / 0.84 | 0.00 / 0.84 |
 | 3× the estimate | 1.00 / 1.00 | 0.36 / 0.85 | 0.09 / 0.79 | 0.03 / 0.73 |
 | Drifts from 0.5× to 3× | 0.67 / 0.93 | 0.70 / 0.92 | 0.00 / 0.80 | 0.00 / 0.80 |
 | Bursts, mean 1× | 0.60 / 0.92 | 0.63 / 0.93 | 0.49 / 0.90 | 0.18 / 0.77 |
 | Bursts, mean 2× | 0.87 / 0.97 | 0.82 / 0.96 | 0.64 / 0.92 | 0.12 / 0.61 |
+<!-- /table -->
 
 - **Learning and the quantile fix different things.** Learning alone repairs a constant that is simply wrong (3×: from 1.00 to 0.36).
   Under drift and bursts a learned mean overshoots about as often as the constant; there the quantile is needed too.

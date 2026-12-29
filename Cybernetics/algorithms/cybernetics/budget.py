@@ -1,6 +1,6 @@
 """The budget governor of the autopilot: planner, guard, and a closed-loop simulation.
 
-``plan`` and ``guard`` port the decision rules of Szmelc-INC/Agentic-101 at 5b41971
+``plan`` and ``guard`` port the decision rules of Szmelc-INC/Agentic at 71cf570
 (internal/budget/plan/plan.go and internal/autopilot/engine.go); see loops/budget-planner.md.
 ``BurnForecast`` is an experiment on top (simulation only): it learns the burn that the planner takes as a constant.
 """

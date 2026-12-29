@@ -30,5 +30,6 @@ The PoCs use fixed seeds, so `results/*.json` is reproducible bit for bit on the
 |---|---|---|
 | `poc/control_loops.py` | P/PI/PID with load disturbance, gain ceiling set by dead time, Ashby homeostat (ultrastability) | 15 |
 | `poc/adaptive_lr.py` | Learning rate as a regulated variable: hypergradient and bold-driver controllers vs fixed, safe and oracle rates | 12 |
+| `poc/lr_seed_sweep.py` | The same learning-rate controllers over 200 random problems: slow ones hold the gain at the edge, fast ones do not | 6 |
 | `poc/aimd_fairness.py` | AIMD congestion control (Chiu–Jain): fairness out of one-bit feedback | 4 |
 | `poc/homeostat_robustness.py` | The homeostat over 200 seeds: it recovers from about 72 % of single changes | 3 |

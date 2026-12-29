@@ -1,0 +1,50 @@
+{
+  "seeds": 200,
+  "max_iterations": 3000,
+  "rules": {
+    "beta=0.003": {
+      "missed_target": 0.0,
+      "median_iterations_when_reached": 1434.0,
+      "late_gain_within_10pct_of_edge": 0.995,
+      "median_peak_gain_over_edge": 1.32
+    },
+    "beta=0.01": {
+      "missed_target": 0.0,
+      "median_iterations_when_reached": 775.0,
+      "late_gain_within_10pct_of_edge": 1.0,
+      "median_peak_gain_over_edge": 1.75
+    },
+    "beta=0.03": {
+      "missed_target": 0.02,
+      "median_iterations_when_reached": 470.5,
+      "late_gain_within_10pct_of_edge": 0.985,
+      "median_peak_gain_over_edge": 2.67
+    },
+    "beta=0.1": {
+      "missed_target": 0.635,
+      "median_iterations_when_reached": 369.0,
+      "late_gain_within_10pct_of_edge": 0.13,
+      "median_peak_gain_over_edge": 5.12
+    },
+    "beta=0.3": {
+      "missed_target": 0.01,
+      "median_iterations_when_reached": 181.0,
+      "late_gain_within_10pct_of_edge": 0.0,
+      "median_peak_gain_over_edge": 5.65
+    },
+    "bold-driver": {
+      "missed_target": 0.0,
+      "median_iterations_when_reached": 303.0,
+      "late_gain_within_10pct_of_edge": 1.0,
+      "median_peak_gain_over_edge": 5.43
+    }
+  },
+  "checks": {
+    "slow controllers and the bold driver settle within 10 % of the edge on nearly every problem": true,
+    "fast controllers rarely do": true,
+    "beta=0.01 reaches the target on every problem": true,
+    "bold driver reaches the target on every problem": true,
+    "beta=0.1 misses it on many problems, not on all": true,
+    "a faster outer loop is not always worse: beta=0.3 misses less often than beta=0.1": true
+  }
+}

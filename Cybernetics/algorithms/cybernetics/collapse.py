@@ -42,20 +42,23 @@ def simulate(n: int, real: int, generations: int, chains: int = 4000, seed: int 
     return np.array(out)
 
 
-def table() -> str:
-    """Markdown table of the note: formula against simulation after ``8 n`` generations."""
-    rows = [
-        "| n | real per generation | p | formula | simulated mean ± s.e. | median | 5–95 % of chains |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for n in (10, 30, 100):
-        for real in sorted({0, 1, 2, 5, 10, n}):
-            v = simulate(n, real, 8 * n, 2000)[-1]
-            lo, mid, hi = np.quantile(v, (0.05, 0.5, 0.95))
-            rows.append(f"| {n} | {real} | {real / n:.2f} | {expected_variance(n, real, 8 * n)[-1]:.4f} | "
-                        f"{v.mean():.4f} ± {v.std(ddof=1) / len(v) ** 0.5:.4f} | {mid:.4f} | {lo:.3f}–{hi:.3f} |")
-    return "\n".join(rows)
+def score(case: tuple[int, int]) -> dict[str, float]:
+    """One row of the note: formula against 2000 simulated chains after ``8 n`` generations."""
+    n, real = case
+    v = simulate(n, real, 8 * n, 2000)[-1]
+    lo, mid, hi = np.quantile(v, (0.05, 0.5, 0.95))
+    return {"n": n, "real": real, "formula": float(expected_variance(n, real, 8 * n)[-1]), "mean": float(v.mean()),
+            "se": float(v.std(ddof=1) / len(v) ** 0.5), "median": float(mid), "q05": float(lo), "q95": float(hi)}
 
 
 if __name__ == "__main__":
-    print(table())
+    import json
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
+
+    cases = [(n, real) for n in (10, 30, 100) for real in sorted({0, 1, 2, 5, 10, n})]
+    with ProcessPoolExecutor(4) as pool:                 # every case seeds its own generator
+        rows = list(pool.map(score, cases))
+    out = Path(__file__).resolve().parent / "results" / "collapse.json"
+    out.write_text(json.dumps({"rows": rows}, indent=1) + "\n")
+    print(f"wrote {out}; make build puts it into the note")

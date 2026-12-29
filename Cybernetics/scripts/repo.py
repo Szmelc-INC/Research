@@ -2,9 +2,10 @@
 """Repository maintenance.
 
 Usage:
-  scripts/repo.py build    regenerate equations/README.md, the loop index in loops/README.md and the md5 sums of our own notes
+  scripts/repo.py build    regenerate equations/README.md, the loop index in loops/README.md and the md5 sums of our own notes,
+                           and the tables that come from results/*.json
   scripts/repo.py check    verify: generated files fresh, every equation has code and a test that calls it,
-                           loop cards complete, every module and note indexed, notes match their manifest, relative links resolve
+                           loop cards complete, every module and note indexed, quoted numbers equal to the results, notes match their manifest, relative links resolve
 """
 from __future__ import annotations
 
@@ -13,10 +14,12 @@ import hashlib
 import importlib
 import re
 import sys
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "algorithms"))
+sys.path[:0] = [str(ROOT / "algorithms"), str(ROOT / "scripts")]
+import tables  # noqa: E402
 from cybernetics.equations import EQUATIONS, STATUSES  # noqa: E402
 
 LAST_V7, LAST = 113, 208
@@ -104,7 +107,7 @@ def manifest_tsv() -> str:
     return "\n".join(lines) + "\n"
 
 
-GENERATED = {"equations/README.md": equations_md, "loops/README.md": loops_md, "notes/MANIFEST.tsv": manifest_tsv}
+GENERATED = {**{path: partial(tables.with_tables, path) for path in tables.FILES}, "equations/README.md": equations_md, "loops/README.md": loops_md, "notes/MANIFEST.tsv": manifest_tsv}
 
 
 def check() -> list[str]:
@@ -113,6 +116,7 @@ def check() -> list[str]:
         path = ROOT / name
         if not path.exists() or path.read_text(encoding="utf-8") != make():
             bad.append(f"{name} is stale: run make build")
+    bad += tables.problems()
     ids = [e.id for e in EQUATIONS]
     bad += [f"duplicate equation id {i}" for i in set(ids) if ids.count(i) > 1]
     for e in EQUATIONS:

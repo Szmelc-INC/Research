@@ -87,5 +87,11 @@ def benchmark(plans: int = 500, n: int = 20, seed: int = 0) -> dict[str, tuple[f
 
 
 if __name__ == "__main__":
-    for rule, (mean, better) in benchmark().items():
+    import json
+    from pathlib import Path
+
+    scores = benchmark()
+    out = Path(__file__).resolve().parent / "results" / "rapid.json"
+    out.write_text(json.dumps({k: {"cost": m, "better": b} for k, (m, b) in scores.items()}, indent=1) + "\n")
+    for rule, (mean, better) in scores.items():
         print(f"{rule:22} delay cost {mean:.3f} of the linear order, better in {better:.1%} of plans")

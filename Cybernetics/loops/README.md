@@ -15,6 +15,7 @@ the unit file named under *Source*, not from memory, and uses the eight fields o
 | [Budget planner](budget-planner.md) | Decides how many agents run, and at what effort, so that the weekly Claude allowance is used up near its reset and the 5-hour window never runs dry in the middle of a task. | 2 (sizes the worker pool) |
 | [Budget watch](budget-watch.md) | Tells a person when the weekly allowance crosses a threshold or is about to run out early. | 2 (watches the budget regulators) |
 | [Nightly CI](nightly-ci.md) | Runs CI once a day, and only in repositories whose default branch moved, so that regressions surface without paying for idle runs. | 1 |
+| [Pace regulator](pace-regulator.md) | Moves the autopilot's worker cap up or down so that the 5-hour window lands near its target at the reset and the weekly allowance is neither wasted nor gone early. | 2 (sets the worker cap that the scheduler obeys) |
 | [Session watchdog](session-watchdog.md) | Keeps the polkit agent alive, because without it every password prompt hangs, and reports a dead desktop portal. | 1 |
 | [SZTAB board](sztab-board.md) | Lets one person steer many unattended workers: goals go in as tasks, open decisions come back as closed questions. | 3 (sets the goals of the other loops) |
 
@@ -24,7 +25,7 @@ the unit file named under *Source*, not from memory, and uses the eight fields o
 
 ```
 order 3   Sernik + SZTAB board          sets goals, answers questions          hours to days
-order 2   ranker, planner, watchers     reorder, resize, judge the regulators  15 min to 5 h
+order 2   ranker, planner, pace, watch  reorder, resize, judge the regulators  1 min to 5 h
 order 1   guard, watchdog, nightly CI   hold one quantity inside its bounds    1 min to 1 day
 order 0   workers                       do the task, check it, fix it          seconds to minutes
 ```

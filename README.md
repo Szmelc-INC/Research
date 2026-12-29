@@ -111,6 +111,7 @@ The **Artifactory** is a git-backed store of knowledge artifacts: research notes
   - [Budget planner](Cybernetics/loops/budget-planner.md) `md`
   - [Budget watch](Cybernetics/loops/budget-watch.md) `md`
   - [Nightly CI](Cybernetics/loops/nightly-ci.md) `md`
+  - [Pace regulator](Cybernetics/loops/pace-regulator.md) `md`
   - [Session watchdog](Cybernetics/loops/session-watchdog.md) `md`
   - [SZTAB board](Cybernetics/loops/sztab-board.md) `md`
 - **[meta-cybernetics — Applied Meta-Cybernetics in Math & Machine Learning](Cybernetics/meta-cybernetics/)** — Five-step ladder of self-referential algorithms. Location: `Cybernetics/meta-cybernetics/`
